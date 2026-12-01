@@ -1,16 +1,16 @@
 ---
 band:
   tag: section
-  deep: false
+  deep: true
   anchor: essay
 sections:
 - id: entwurf_essay-1
   type: kopf
   column: full
   settings:
-    kick: 7 · Ein kurzer Essay
-    titel: Rails und KI
-    lead: Beobachtungen an einem kleinen Shop, keine These. Was davon für größere Applikationen gilt, lässt sich hier nicht ablesen.
+    kick: 5 · Rails und KI
+    titel: Gute Karten, vielleicht
+    lead: Beobachtungen an einem kleinen Shop. Was davon für größere Applikationen gilt, lässt sich hier nicht ablesen.
   blocks: []
 - id: entwurf_essay-2
   type: text
@@ -18,92 +18,74 @@ sections:
   settings:
     stil: normal
     titel: Tippen wird billig, Lesen nicht
-    text: '<p>Wenn Agenten den Code schreiben, kostet Tippen fast nichts mehr. Teuer bleibt der Rest: verstehen, prüfen, betreiben, ändern. Prüfen muss jemand, ein Mensch oder der nächste Agent. Beide lesen.</p><p>Hier helfen die Konventionen von Rails. Wo ein Model, ein Controller oder eine Migration liegt, muss weder ein Agent noch ein neuer Kollege nachschlagen. Und die 1.516 Zeilen Ruby des Shops passen auf einmal in das Kontextfenster eines Agenten. Er muss nicht raten, was in Dateien steht, die er nicht gesehen hat.</p><p>Die Regeln selbst gehören in Tests und Linter, nicht nur in eine Anleitung für Agenten. Das sagte auch ein Vortrag auf der Rails World 2026, <a href="https://blog.superails.com/rails-world-2026-talks-summarized">laut Zusammenfassung</a>. Ein Agent darf raten. Der Shop, den er baut, soll es nicht.</p>'
+    text: '<p>Wenn Agenten den Code schreiben, kostet Tippen fast nichts mehr. Teuer bleibt der Rest: verstehen, prüfen, betreiben, ändern. Dafür liest jemand den Code, ein Mensch oder der nächste Agent.</p><p>Dabei helfen feste Konventionen und wenig Code. Wo ein Model oder eine Migration liegt, muss niemand nachschlagen. Die 1.516 Zeilen Ruby des Shops passen auf einmal in das Kontextfenster eines Agenten.</p>'
   blocks: []
 - id: entwurf_essay-3
-  type: karten
-  column: full
-  settings:
-    titel: Zwei Gedanken, die oft fallen
-    zusatz: und eine Gegenfrage zu jedem
-  blocks:
-  - id: entwurf_essay-3-1
-    settings:
-      titel: Komplexität und Sicherheit
-      text: "<p>Eine Applikation, eine Datenbank, ein offener Port, und den erreicht nur CloudFront. Was man überblickt, kann man absichern.</p>"
-      zitat: The worst enemy of security is complexity.
-      quelle: Bruce Schneier, <a href="https://www.schneier.com/essays/archives/1999/11/a_plea_for_simplicit.html">A Plea for Simplicity</a>, 1999
-      notiz: 'Gegenfrage: Ist eine kleine Applikation sicherer, oder nur leichter zu prüfen?'
-  - id: entwurf_essay-3-2
-    settings:
-      titel: Ein Framework für eine Person
-      text: '<p>DHH nennt Rails ein <a href="https://world.hey.com/dhh/the-one-person-framework-711e6318">One Person Framework</a>: Eine Person baut damit eine ganze Applikation, mit Datenbank, Jobs, Mails und Frontend.</p>'
-      notiz: 'Gegenfrage: Bleibt das so einfach, wenn zehn Teams daran arbeiten?'
-- id: entwurf_essay-4
   type: text
   column: full
   settings:
     stil: normal
-    titel: Und Shopify?
-    text: '<p>Shopify setzt seit seinem Start auf Rails. Im Dezember 2026 beschrieb Shopify, wie es seinen Storefront Renderer in 90 Tagen in Rust neu gebaut hat, mit Agenten. Der Renderer liefert die Seiten der Shops aus und war über Jahre aus dem Rails-Monolithen herausgelöst worden. Der Monolith selbst ist nicht Teil des Umbaus.</p><p>Die Gründe stehen im Artikel: Das Tuning von Ruby hatte die Latenz um über 20 % gesenkt und war ausgereizt. Fast die Hälfte der CPU-Zeit steckte im Objektmodell von Ruby und in Lock Contention. Das Verhalten des Ruby-Renderers diente als Spezifikation, mit über 34.000 Specs und mehr als einer Milliarde Vergleichen im Live-Betrieb. Danach brauchte der Renderer weniger als die Hälfte der CPU, <a href="https://shopify.engineering/rust">laut Shopify Engineering</a>.</p>'
+    titel: Was dagegen spricht
+    text: <p>Ohne statische Typen findet erst ein Test einen Fehler, den ein Compiler sofort melden würde. Konventionen muss man kennen, sonst wirkt Rails wie Magie. Und eine Datei als Datenbank trägt einen Server, keine zehn.</p>
   blocks: []
-- id: entwurf_essay-5
-  type: tabelle
-  column: full
-  settings:
-    spalte1: ''
-    spalte2: Shopify
-    spalte3: Dieser Shop
-  blocks:
-  - id: entwurf_essay-5-1
-    settings:
-      a: Händler
-      b: Millionen, in über 175 Ländern
-      c: eine Firma, ein Shop
-  - id: entwurf_essay-5-2
-    settings:
-      a: Umsatz der Händler
-      b: 378 Mrd. $ im Jahr 2025
-      c: Verrechnung mit dem Gehalt
-  - id: entwurf_essay-5-3
-    settings:
-      a: Spitze auf den App-Servern
-      b: über 117 Mio. Requests pro Minute, BFCM 2025, also rund 2 Mio. pro Sekunde
-      c: etwa 60 Seitenaufrufe pro Sekunde auf einer t3.small
-  - id: entwurf_essay-5-4
-    settings:
-      a: Was dahinter steckt
-      b: Steuern, Währungen, Sprachen, Zahlungsarten und Versand für jedes Land, dazu Themes, Apps und APIs
-      c: ein Warenkorb, ein Bestand, keine Bezahlung
-  - id: entwurf_essay-5-5
-    settings:
-      a: Der neu gebaute Teil
-      b: Millionen Zeilen Ruby, rund 140 Endpunkte
-      c: 1.516 Zeilen Ruby in <code>app/</code>
-- id: entwurf_essay-6
+- id: entwurf_essay-4
   type: text
-  column: full
+  column: left
   settings:
-    stil: notiz
-    titel: Zum Größenverhältnis
-    text: '<p>Grob gerechnet verarbeitet Shopify an der Spitze das 30.000-Fache. Die Zahlen messen nicht genau dasselbe: Bei Shopify zählen alle Anwendungen auf den App-Servern, hier nur die Seitenaufrufe eines Servers. Shopify hat Probleme, die ein Mitarbeiter-Shop nicht hat. Der Rust-Umbau zeigt vor allem, wie lange Ruby eine Last dieser Größe getragen hat. Dass Shopify Ruby oder Rails aufgibt, steht nicht im Artikel.</p><p>Quellen: <a href="https://www.shopify.com/news/shopify-q4-2025-financial-results">Shopify, Gesamtjahr 2025</a>, <a href="https://sec.gov/Archives/edgar/data/1594805/000159480525000090/a2025bfcmpressrelease.htm">BFCM 2025</a>.</p>'
+    stil: normal
+    titel: Und Shopify?
+    text: <p>Shopify, seit seinem Start auf Rails, hat 2026 seinen Storefront Renderer in 90 Tagen in Rust neu gebaut, mit Agenten. Das Verhalten der Ruby-Version diente als Spezifikation. Danach brauchte der Renderer weniger als die Hälfte der CPU, <a href="https://shopify.engineering/rust">laut Shopify Engineering</a>. Der Rails-Monolith ist nicht Teil des Umbaus.</p><p>Shopify bedient Millionen Händler in über 175 Ländern, mit grob dem 30.000-Fachen der Last dieses Shops. Es hat Probleme, die ein Mitarbeiter-Shop nicht hat.</p>
   blocks: []
 - id: entwurf_essay-7
   type: text
-  column: left
+  column: right
   settings:
     stil: normal
     titel: 'Ausblick: Spinel und Roundhouse'
     text: '<p>Matz, der Erfinder von Ruby, arbeitet an Spinel. Es übersetzt Ruby in eine native ausführbare Datei, ohne Interpreter. In seinen Benchmarks ist es im Mittel etwa 9,6-mal so schnell wie Ruby mit YJIT. Dafür verzichtet es auf Teile von Ruby, etwa <code>eval</code> und <code>method_missing</code>. Rails läuft darauf nur über Roundhouse, <a href="https://github.com/matz/spinel">laut README</a>.</p><p>Roundhouse von Sam Ruby liest eine Rails-Applikation so, wie Rails sie liest, und schreibt sie als einfachen Code wieder heraus: für Ruby auf Spinel, aber auch für Rust, Go, TypeScript und andere. Ein kleines Blog läuft damit auf Spinel mit 10.064 Requests pro Sekunde statt 3.596 auf CRuby. Der Autor sagt selbst: „Not ready for production yet“, <a href="https://roundhouse-rb.dev/">roundhouse-rb.dev</a>.</p><p>Ob dieser Shop sich übersetzen lässt, ist nicht geprüft [N].</p>'
   blocks: []
-- id: entwurf_essay-8
-  type: platzhalter
-  column: right
+- id: entwurf_essay-short
+  type: drehbuch
+  column: full
   settings:
-    art: Short · Platzhalter
-    variante: hoch
-    text: "<p><b>Platz für einen Short zum Essay.</b> Inhalt noch offen.</p>"
-  blocks: []
+    nummer: '5'
+    name: Rails und KI
+    titel: Gute Karten, vielleicht
+    botschaft: Wenig Code und feste Konventionen helfen beim Lesen. Ob das reicht, ist offen.
+    ziel: Der Text wägt ab. Der Short zeigt je ein Argument dafür und eins dagegen, am Code des Shops.
+    laenge: etwa 50 s
+    schluss: Link auf die Erklärseite, Abschnitt Rails und KI.
+  blocks:
+  - id: entwurf_essay-short-1
+    settings:
+      zeit: 0–8
+      aufnahme: Editor, Dateibaum von <code>app/</code>.
+      sagt: 'Ich bin ein KI-Avatar. Es geht um eine Frage: Hat ein einfaches Rails-System in Zeiten von KI gute Karten?'
+  - id: entwurf_essay-short-2
+    settings:
+      zeit: 8–17
+      aufnahme: Terminal, <code>wc -l</code> über alle Ruby-Dateien in <code>app/</code>, Zoom auf die Summe.
+      sagt: Der ganze Shop hat rund 1.500 Zeilen Ruby. Das passt auf einmal in das Kontextfenster eines KI-Agenten.
+  - id: entwurf_essay-short-3
+    settings:
+      zeit: 17–25
+      aufnahme: Dateibaum, <code>app/models/order.rb</code> öffnen.
+      sagt: Dazu kommen feste Orte für alles. Ein Agent muss nicht suchen, wo eine Regel steht.
+  - id: entwurf_essay-short-4
+    settings:
+      zeit: 25–35
+      aufnahme: Editor, ein Tippfehler in einem Methodennamen, dann im Terminal ein roter Test.
+      sagt: 'Dagegen spricht: Ohne statische Typen findet erst ein Test einen Tippfehler, den ein Compiler sofort melden würde.'
+  - id: entwurf_essay-short-5
+    settings:
+      zeit: 35–44
+      aufnahme: Die Erklärseite, Abschnitt „Und Shopify?“.
+      sagt: Shopify hat einen Teil seiner Plattform in Rust neu gebaut. Es trägt aber grob das 30.000-Fache der Last dieses Shops.
+  - id: entwurf_essay-short-6
+    settings:
+      zeit: 44–50
+      aufnahme: Die Erklärseite, Abschnitt „Rails und KI“.
+      sagt: Die Argumente stehen im Text. Der Link steht unter dem Video.
 - id: entwurf_essay-frage
   type: frage
   column: full

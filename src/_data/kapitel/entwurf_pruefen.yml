@@ -1,33 +1,29 @@
 ---
 band:
   tag: section
-  deep: true
+  deep: false
   anchor: pruefen
 sections:
 - id: entwurf_pruefen-1
   type: kopf
   column: full
   settings:
-    kick: 6 · Prüfungen
-    titel: Was jeder Commit bestehen muss
-    lead: Kurzer Code hilft nur, wenn etwas ihn prüft. Der Shop nimmt dafür, was Rails ohnehin mitbringt, und ändert fast nichts daran.
+    kick: 3 · CI/CD
+    titel: Wie die Entwicklung abgesichert ist
+    lead: Ein Befehl prüft jeden Commit, lokal und in GitHub Actions. Ausgerollt wird nur, was grün ist.
+  blocks: []
+- id: entwurf_pruefen-4
+  type: fest
+  column: full
+  settings:
+    vorlage: cicd
   blocks: []
 - id: entwurf_pruefen-2
   type: code
   column: full
   settings:
     titel: bin/ci, lokal und in GitHub Actions
-    code: |-
-      CI.run do
-        step "Setup", "bin/setup --skip-server"
-
-        step "Style: Ruby", "bin/rubocop"
-
-        step "Security: Gem audit", "bin/bundler-audit"
-        step "Security: Importmap vulnerability audit", "bin/importmap audit"
-        step "Security: Brakeman code analysis", "bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error"
-        step "Tests: Rails", "bin/rails test"
-        step "Tests: Seeds", "env RAILS_ENV=test bin/rails db:seed:replant"
+    code: "CI.run do\n  step \"Setup\", \"bin/setup --skip-server\"\n\n  step \"Style: Ruby\", \"bin/rubocop\"\n\n  step \"Security: Gem audit\", \"bin/bundler-audit\"\n  step \"Security: Importmap vulnerability audit\", \"bin/importmap audit\"\n  step \"Security: Brakeman code analysis\", \"bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error\"\n  step \"Tests: Rails\", \"bin/rails test\"\n  step \"Tests: Seeds\", \"env RAILS_ENV=test bin/rails db:seed:replant\""
     datei: <a href="shop:config/ci.rb#L3-L12">config/ci.rb · Zeile 3–12</a>
     text: So erzeugt <code>rails new</code> die Datei. Ein Befehl, und jeder Schritt muss grün sein.
   blocks: []
@@ -36,79 +32,70 @@ sections:
   column: full
   settings:
     titel: Was geprüft wird
-    zusatz: mehr dazu im README des Shops
+    zusatz: ''
   blocks:
   - id: entwurf_pruefen-3-1
     settings:
       titel: Stil
-      text: "<p>RuboCop mit <code>rubocop-rails-omakase</code>, dem Stil, den Rails selbst vorschlägt. Eigene Regeln hat der Shop nicht.</p>"
+      text: <p>RuboCop mit <code>rubocop-rails-omakase</code>, dem Stil, den Rails selbst vorschlägt. Eigene Regeln hat der Shop nicht.</p>
   - id: entwurf_pruefen-3-2
     settings:
       titel: Sicherheit im Code
-      text: "<p>Brakeman sucht nach typischen Lücken in Rails-Code, etwa SQL-Injection oder ungeprüften Redirects. Schon eine Warnung macht den Lauf rot.</p>"
+      text: <p>Brakeman sucht nach typischen Lücken in Rails-Code, etwa SQL-Injection oder ungeprüften Redirects. Schon eine Warnung macht den Lauf rot.</p>
   - id: entwurf_pruefen-3-3
     settings:
       titel: Sicherheit der Abhängigkeiten
-      text: "<p><code>bundler-audit</code> prüft die Gems gegen bekannte Lücken, <code>importmap audit</code> die JavaScript-Pakete.</p>"
+      text: <p><code>bundler-audit</code> prüft die Gems gegen bekannte Lücken, <code>importmap audit</code> die JavaScript-Pakete.</p>
   - id: entwurf_pruefen-3-4
     settings:
       titel: Tests
-      text: "<p>112 Tests mit Minitest, dem Standard von Rails: Models, Controller, die MCP-Schnittstelle, Jobs und Mails. Dazu ein Test, der jeden deutschen Text gegen das Glossar prüft.</p>"
+      text: '<p>112 Tests mit Minitest, dem Standard von Rails: Models, Controller, die MCP-Schnittstelle, Jobs und Mails.</p>'
   - id: entwurf_pruefen-3-5
     settings:
       titel: Deploy nur nach grüner CI
       text: <p>Der Deploy sieht nach, ob es für genau diesen Commit einen grünen CI-Lauf gibt. Sonst bricht er ab, <a href="shop:.github/workflows/deploy.yml#L30-L33">deploy.yml</a>.</p>
-- id: entwurf_pruefen-4
-  type: code
+- id: entwurf_pruefen-short
+  type: drehbuch
   column: full
   settings:
-    titel: Ein Test für die Sprache
-    code: |-
-      test "German text keeps the technical terms" do
-        hits = Dir.glob(SOURCES, base: Rails.root).excluding("docs/GLOSSAR.md").flat_map do |path|
-          Rails.root.join(path).readlines.each_with_index.filter_map do |line, index|
-            "#{path}:#{index + 1}: #{line[CALQUE]}" if line.match?(CALQUE)
-          end
-        end
-
-        assert_empty hits, "Nimm den Begriff aus docs/GLOSSAR.md:\n#{hits.join("\n")}"
-      end
-    datei: <a href="shop:test/glossary_test.rb#L16-L24">test/glossary_test.rb · Zeile 16–24</a>
-    text: Steht irgendwo „Werkzeug“ statt „Tool“, wird CI rot. Die Regel steht damit nicht nur in einer Anleitung für Agenten, sondern in einem Test.
-  blocks: []
-- id: entwurf_pruefen-5
-  type: gespraech
-  column: full
-  settings: {}
+    nummer: '3'
+    name: CI/CD
+    titel: Bevor eine Änderung live geht
+    botschaft: Jede Änderung wird geprüft, und nur Grünes geht live.
+    ziel: Der Text zeigt die Konfiguration. Der Short zeigt einen Lauf und den Deploy, im Terminal und im Editor.
+    laenge: etwa 50 s
+    schluss: Link auf die Erklärseite, Abschnitt CI/CD.
   blocks:
-  - id: entwurf_pruefen-5-1
+  - id: entwurf_pruefen-short-1
     settings:
-      sprecher: java
-      text: Ohne statische Typen findet der Compiler nichts. Wer findet hier einen Tippfehler im Methodennamen?
-  - id: entwurf_pruefen-5-2
+      zeit: 0–8
+      aufnahme: Editor, eine kleine Änderung an einem Text in einem Template.
+      sagt: Ich bin ein KI-Avatar. Ich zeige, was passiert, bevor eine Änderung im Shop live geht.
+  - id: entwurf_pruefen-short-2
     settings:
-      sprecher: ruby
-      text: Die Tests. Ruby merkt erst beim Ausführen, dass es eine Methode nicht gibt. Deshalb läuft ohne grüne CI kein Deploy.
-  - id: entwurf_pruefen-5-3
+      zeit: 8–20
+      aufnahme: Terminal, <code>bin/ci</code> läuft, Schritt für Schritt grün.
+      sagt: Ein Befehl prüft alles. Er prüft den Stil mit RuboCop, die Gems auf bekannte Lücken und den Code mit Brakeman. Dann laufen die Tests.
+  - id: entwurf_pruefen-short-3
     settings:
-      sprecher: angular
-      text: Mit <code>strict</code> in TypeScript bekomme ich das im Editor, bevor ein Test läuft.
-  - id: entwurf_pruefen-5-4
+      zeit: 20–28
+      aufnahme: Editor, <code>.github/workflows/ci.yml</code>, kurz zeigen.
+      sagt: Denselben Befehl führt GitHub Actions bei jedem Commit aus.
+  - id: entwurf_pruefen-short-4
     settings:
-      sprecher: ruby
-      text: Stimmt, das fehlt hier. Dafür gibt es weniger Code, den die Tests abdecken müssen.
-  - id: entwurf_pruefen-5-5
+      zeit: 28–37
+      aufnahme: Editor, <code>.github/workflows/deploy.yml</code>, Zoom auf den Schritt „Require a green CI run of this commit“.
+      sagt: Der Deploy startet nur, wenn genau dieser Commit grün ist.
+  - id: entwurf_pruefen-short-5
     settings:
-      sprecher: java
-      text: Ob das reicht, würde ich an einem größeren Projekt sehen wollen.
-- id: entwurf_pruefen-6
-  type: platzhalter
-  column: full
-  settings:
-    art: Screenshot · Terminal
-    variante: normal
-    text: "<p><b>Ein grüner Lauf von <code>bin/ci</code></b> im Terminal, von „Setup“ bis „Tests: Seeds“, mit der Dauer jedes Schritts.</p>"
-  blocks: []
+      zeit: 37–45
+      aufnahme: Dieselbe Datei, die Schritte „Build and push the image“, „Start it on the host“, „Ask the public address“.
+      sagt: Dann baut er das Image, startet es auf dem Server und fragt, ob der Shop antwortet.
+  - id: entwurf_pruefen-short-6
+    settings:
+      zeit: 45–50
+      aufnahme: Die Erklärseite, Diagramm „Vom Commit in Produktion“.
+      sagt: Der Link steht unter dem Video. Im nächsten Video zeige ich, wie ein KI-Agent den Shop betreibt.
 - id: entwurf_pruefen-frage
   type: frage
   column: full

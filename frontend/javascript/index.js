@@ -1,6 +1,6 @@
 import "$styles/index.css"
 import { questions } from "./fragen.js"
-import { heygen } from "./heygen.js"
+import { shorts } from "./shorts.js"
 
 // On small screens a table row becomes a card. Each cell gets its column name as a label.
 function labelStackedCells() {
@@ -77,4 +77,4 @@ function themeToggle() {
 themeToggle()
 
 questions()
-heygen()
+shorts()

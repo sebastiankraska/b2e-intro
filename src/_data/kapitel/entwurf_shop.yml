@@ -9,28 +9,9 @@ sections:
   column: full
   settings:
     kick: 1 · Der Shop
-    titel: Ein Shop, eine Verwaltung, ein Agent
-    lead: Mitarbeiter kaufen Handys und Tablets. Der Betrag wird mit dem Gehalt verrechnet. Eine Bezahlung gibt es nicht, und keine Kaufregel außer dem Bestand.
+    titel: Was er ist und wie er aufgebaut ist
+    lead: Mitarbeiter bestellen Handys und Tablets, der Betrag wird mit dem Gehalt verrechnet. Die Verwaltung pflegt Produkte und sieht, wie es dem Shop geht. Der Administrator erledigt das auch aus seinem KI-Agenten.
   blocks: []
-- id: entwurf_shop-2
-  type: karten
-  column: full
-  settings:
-    titel: Drei Wege hinein
-    zusatz: ''
-  blocks:
-  - id: entwurf_shop-2-1
-    settings:
-      titel: Mitarbeiter
-      text: "<p>Im Browser, meist am Handy: Geräte ansehen, in den Warenkorb legen, bestellen, Bestellungen verfolgen und stornieren. Eine Mail kommt, wenn eine Bestellung eingegangen ist, und eine, wenn ein Gerät wieder da ist.</p>"
-  - id: entwurf_shop-2-2
-    settings:
-      titel: Verwaltung
-      text: "<p>Auch im Browser: Produkte pflegen, Bestellungen versenden. Dazu sieben Seiten über den Betrieb: Zustand, Importe, Bestand, Bestellungen, Bestelltests, Lasttests und KI-Aktivität.</p>"
-  - id: entwurf_shop-2-3
-    settings:
-      titel: Der KI-Agent des Administrators
-      text: "<p>Über MCP, ohne Browser. Er bekommt 12 Tools und ruft damit dieselben Models auf wie die Seiten der Verwaltung. Jeder Aufruf steht danach unter „KI-Aktivität“.</p>"
 - id: entwurf_shop-3
   type: galerie
   column: full
@@ -57,20 +38,147 @@ sections:
       text: jeder Tool-Aufruf des Agenten, mit Zeit und Dauer
 - id: entwurf_shop-4
   type: text
-  column: left
+  column: full
   settings:
     stil: normal
     titel: Wo er läuft
-    text: '<p>Auf AWS in Frankfurt, hinter CloudFront. Eine EC2-Instanz vom Typ t3.small, also 2 vCPU und 2 GB Speicher, startet zwei Container aus einem Image: die Applikation und ihre Jobs. Die Datenbank ist SQLite, eine Datei auf einem Volume. Einen Datenbank-Server gibt es nicht. Die ganze Infrastruktur steht als Code im Repo, <a href="shop:infra/README.md">infra/README.md</a>.</p><p>Wer sich umsehen will: Der Shop liegt auf derselben Domain wie diese Seite, <a href="/">zur Startseite</a>.</p>'
+    text: '<p>AWS in Frankfurt: CloudFront, eine EC2-Instanz t3.small mit 2 vCPU, zwei Container aus einem Image, einer für die Seiten und einer für die Jobs. Die Datenbank ist SQLite, eine Datei auf einem Volume. Die Infrastruktur steht als Code im Repo, <a href="shop:infra/README.md">infra/README.md</a>.</p>'
   blocks: []
 - id: entwurf_shop-5
-  type: platzhalter
-  column: right
+  type: fest
+  column: full
   settings:
-    art: Diagramm
-    variante: normal
-    text: "<p><b>Aufbau:</b> Browser und KI-Agent → CloudFront → eine EC2-Instanz, t3.small → zwei Container aus einem Image: <code>app</code> und <code>jobs</code> → SQLite-Dateien und Bilder auf einem Volume.</p><p>Als HTML und CSS, wie die Diagramme der Hauptseite.</p>"
+    vorlage: aufbau
   blocks: []
+- id: entwurf_shop-8
+  type: tabelle
+  column: full
+  settings:
+    spalte1: Bereich
+    spalte2: Drin
+    spalte3: Nicht drin
+    stil: umfang
+  blocks:
+  - id: entwurf_shop-8-1
+    settings:
+      a: Einkaufen
+      b: Katalog, Warenkorb, Bestellung, Storno, Mail bei Eingang und wenn ein Gerät wieder da ist
+      c: Bezahlung, Tarife, Steuern, Rechnungen, Rücksendungen
+  - id: entwurf_shop-8-2
+    settings:
+      a: Anmeldung
+      b: E-Mail und Passwort, Rollen Mitarbeiter und Administrator
+      c: Single Sign-on, feinere Rechte
+  - id: entwurf_shop-8-3
+    settings:
+      a: Verwaltung
+      b: Produkte, Bestellungen, Importe der Lieferanten, Bestand, Bestell- und Lasttests, KI-Aktivität
+      c: Anbindung an Versanddienstleister oder Lohnabrechnung
+  - id: entwurf_shop-8-4
+    settings:
+      a: Betrieb
+      b: Infrastruktur als Code, Deploy nur nach grüner CI, Kostenalarme
+      c: Backups, Alarme bei Ausfall, Staging, ein zweiter Server
+  - id: entwurf_shop-8-5
+    settings:
+      a: Tests
+      b: 112 Tests für Models, Controller, MCP, Jobs und Mails
+      c: Tests im echten Browser
+  - id: entwurf_shop-8-6
+    settings:
+      a: KI
+      b: 12 Tools für den Agenten des Administrators
+      c: KI für Mitarbeiter, ein eingebauter Chat
+- id: entwurf_shop-6
+  type: kacheln
+  column: full
+  settings: {}
+  blocks:
+  - id: entwurf_shop-6-1
+    settings:
+      wert: '1.516'
+      was: Zeilen Ruby in <code>app/</code>
+      woher: <code>wc -l</code>, mit Kommentaren
+  - id: entwurf_shop-6-2
+    settings:
+      wert: '112'
+      was: Tests, 375 Assertions
+      woher: <code>bin/rails test</code>
+  - id: entwurf_shop-6-3
+    settings:
+      wert: '3'
+      was: Gems über <code>rails new</code> hinaus, kein npm-Paket
+      woher: <a href="shop:README.md">README</a>
+  - id: entwurf_shop-6-4
+    settings:
+      wert: '966'
+      was: Zeilen OpenTofu
+      woher: <code>infra/</code>
+  - id: entwurf_shop-6-5
+    settings:
+      wert: 60/s
+      was: Seitenaufrufe mit p95 unter 100 ms, bei 80/s p95 um 15 s
+      woher: Lasttest auf EC2, am [N]
+  - id: entwurf_shop-6-6
+    settings:
+      wert: < 45 ms
+      was: pro Bestellung unter Last
+      woher: derselbe Lasttest
+  - id: entwurf_shop-6-7
+    settings:
+      wert: '[N] $'
+      was: im Monat, Alarm ab 30 $ im Monat oder 3 $ am Tag
+      woher: <a href="shop:infra/variables.tf#L82-L92">infra/variables.tf</a>
+- id: entwurf_shop-7
+  type: text
+  column: full
+  settings:
+    stil: kasten
+    titel: Warum bei 80 Aufrufen pro Sekunde Schluss ist
+    text: '<p>Gecacht wird fast nichts. CloudFront speichert keine Seiten, und im Shop ist nur die Detailseite eines Geräts als Fragment gecacht. Jeder Aufruf rendert seine Seite neu.</p><p>Der Engpass ist vermutlich die CPU. Ein Puma-Prozess mit drei Threads rendert alle Seiten, und in einem Ruby-Prozess läuft immer nur ein Thread Ruby-Code. Auf derselben Instanz laufen die Jobs, im Lasttest auch der Lastgenerator selbst.</p><p>Was helfen würde, in dieser Reihenfolge: Seiten und Fragmente cachen, die für alle Mitarbeiter gleich sind, etwa Startseite und Gerätelisten. Ein zweiter Puma-Prozess für den zweiten Kern. Der Lastgenerator auf eine eigene Maschine. Dann eine größere Instanz. Gemessen ist davon noch nichts.</p>'
+  blocks: []
+- id: entwurf_shop-short
+  type: drehbuch
+  column: full
+  settings:
+    nummer: '1'
+    name: Der Shop
+    titel: Ein Mitarbeiter-Shop, einmal durchgeklickt
+    botschaft: 'Ein kleiner Shop, einfach gebaut: Mitarbeiter bestellen, die Verwaltung sieht, wie es ihm geht.'
+    ziel: Der Text zeigt den Aufbau. Der Short zeigt den Shop in Benutzung, als Mitarbeiter und als Administrator.
+    laenge: etwa 50 s
+    schluss: Link auf die Erklärseite, Abschnitt Der Shop.
+  blocks:
+  - id: entwurf_shop-short-1
+    settings:
+      zeit: 0–7
+      aufnahme: Handy, Startseite des Shops, als Mitarbeiter angemeldet. Langsam nach unten scrollen.
+      sagt: Guten Tag, ich bin ein KI-Avatar. Ich zeige dir den Mitarbeiter-Shop der Firma Nordfunk. Shop und Firma sind erfunden.
+  - id: entwurf_shop-short-2
+    settings:
+      zeit: 7–15
+      aufnahme: Ein Gerät antippen, die Detailseite mit Preis und Bestand.
+      sagt: Mitarbeiter kaufen hier Handys und Tablets. Der Betrag wird mit dem Gehalt verrechnet.
+  - id: entwurf_shop-short-3
+    settings:
+      zeit: 15–24
+      aufnahme: „In den Warenkorb“, dann im Warenkorb „Jetzt bestellen“. Zoom auf die Bestätigung.
+      sagt: Ich lege ein Gerät in den Warenkorb und bestelle. Der Bestand sinkt dabei um eins.
+  - id: entwurf_shop-short-4
+    settings:
+      zeit: 24–33
+      aufnahme: Oben in der gelben Leiste zum Administrator wechseln. Die Seite „Zustand“ öffnet sich.
+      sagt: Oben in der gelben Leiste wechsle ich zum Administrator. Die Seite Zustand zeigt, wie schnell der Shop gerade liest und schreibt.
+  - id: entwurf_shop-short-5
+    settings:
+      zeit: 33–42
+      aufnahme: „Importe“ anklicken, dann „Bestelltests“. Je kurz stehen lassen.
+      sagt: Unter Importe stehen die Dateien der Lieferanten. Unter Bestelltests steht jede Probebestellung mit ihrer Dauer.
+  - id: entwurf_shop-short-6
+    settings:
+      zeit: 42–50
+      aufnahme: Die Erklärseite, Diagramm „Aufbau“.
+      sagt: Das alles läuft auf einem kleinen Server, mit einer Datei als Datenbank. Der Link steht unter dem Video. Im nächsten Video zeige ich, wie Rails eine Bestellung verarbeitet.
 - id: entwurf_shop-frage
   type: frage
   column: full
@@ -80,6 +188,6 @@ sections:
     b: Zwei Container aus einem Image auf einem Host. Die Datenbank ist eine Datei.
     c: Ein einziger Prozess. Die Jobs laufen als Threads im Webserver.
     richtig: b
-    warum: "<code>compose.production.yaml</code> startet <code>app</code> und <code>jobs</code> aus demselben Image auf einer EC2-Instanz. Die SQLite-Dateien liegen auf einem Volume, einen Datenbank-Server gibt es nicht."
+    warum: <code>compose.production.yaml</code> startet <code>app</code> und <code>jobs</code> aus demselben Image auf einer EC2-Instanz. Die SQLite-Dateien liegen auf einem Volume, einen Datenbank-Server gibt es (noch) nicht.
     tipp: SQLite ist eine Datei, kein Server. Und ein Lasttest soll nicht mit den Seiten konkurrieren, die er misst.
   blocks: []

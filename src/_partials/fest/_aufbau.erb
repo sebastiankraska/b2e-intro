@@ -1,0 +1,7 @@
+<%= render "fest/flow", titel: "Aufbau", text: "Ein Server, zwei Container, eine Datei als Datenbank.", schritte: [
+  [ "Browser und Agent", "Mitarbeiter, Verwaltung, KI-Agent", "Seiten im Browser, Tools über MCP." ],
+  [ "CloudFront", "vorne, mit HTTPS", "Nur CloudFront erreicht den Server." ],
+  [ "EC2, t3.small", "2 vCPU, 2 GB", "Docker Compose startet beide Container." ],
+  [ "app und jobs", "ein Image, zwei Container", "Seiten in app, Importe und Lasttests in jobs." ],
+  [ "SQLite", "Dateien auf einem Volume", "Ein Schreiber zur selben Zeit." ]
+] %>

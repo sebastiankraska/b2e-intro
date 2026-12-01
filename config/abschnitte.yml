@@ -148,6 +148,10 @@ fazit:
 tabelle:
   name: Tabelle
   fields:
+    - id: stil
+      label: Stil
+      kind: select
+      options: { normal: Normal, umfang: "Drin ✓ und nicht drin ✗" }
     - { id: spalte1, label: Spalte 1, kind: text, limit: 60 }
     - { id: spalte2, label: Spalte 2, kind: text, limit: 60 }
     - { id: spalte3, label: Spalte 3, kind: text, limit: 60 }
@@ -164,6 +168,21 @@ tabelle:
     spalte3: Was es bräuchte
     blocks:
       - { a: Neu, b: "", c: "" }
+
+# Numbers as tiles: the value large, what it counts and where it comes from small.
+kacheln:
+  name: Zahlen als Kacheln
+  fields: []
+  block:
+    name: Kachel
+    limit: 12
+    fields:
+      - { id: wert, label: Wert, kind: text, limit: 40 }
+      - { id: was, label: Was, kind: inline, limit: 120 }
+      - { id: woher, label: Woher, kind: inline, limit: 200 }
+  sample:
+    blocks:
+      - { wert: "112", was: Tests, woher: <code>bin/rails test</code> }
 
 inhalt:
   name: Inhaltsverzeichnis
@@ -212,11 +231,13 @@ frage:
     warum: Ein, zwei Sätze, warum sie stimmt.
     tipp: Ein Hinweis, wo man nachsehen kann.
 
-# The script of a Short: what the screen shows and what the avatar says, scene by scene.
+# The script of a section's Short: what the screen shows and what the avatar says, scene by
+# scene. Only the editor shows it; it hands out the orders for recording, HeyGen and the cut.
 drehbuch:
   name: Drehbuch
   fields:
     - { id: nummer, label: Nummer, kind: text, limit: 4 }
+    - { id: botschaft, label: Botschaft, kind: inline, limit: 300 }
     - { id: name, label: Name, kind: text, limit: 60 }
     - { id: titel, label: Titel, kind: text, limit: 120 }
     - { id: ziel, label: Ziel, kind: inline, limit: 400 }
@@ -246,6 +267,6 @@ fest:
     - id: vorlage
       label: Vorlage
       kind: select
-      options: { checkout: Diagramm Checkout, regeln: Diagramm Regeln, workflow: Diagramm Workflow, direktlinks: Direktlinks, ausprobieren: Selbst ausprobieren, legende: Legende der Platzhalter }
+      options: { links: Links oben, aufbau: Diagramm Aufbau, anfrage: Diagramm Anfrage, cicd: Diagramm CI/CD, mcp: Diagramm MCP, checkout: Diagramm Checkout, regeln: Diagramm Regeln, workflow: Diagramm Workflow, direktlinks: Direktlinks, ausprobieren: Selbst ausprobieren, legende: Legende der Platzhalter }
   sample:
     vorlage: direktlinks

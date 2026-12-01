@@ -1,10 +1,12 @@
 # Link helpers. Addresses come from the environment at build time, so none is in a file:
-# SHOP_URL is the shop itself, SOURCE_URL the earlier shop the long text describes,
+# SHOP_URL is the shop itself, DEMO_URL the KI demo, SOURCE_URL the earlier shop the long text describes,
 # SHOP_SOURCE_URL the new shop the other pages quote.
 class Builders::Links < SiteBuilder
   def build
     helper(:shop_url) { |path = "/"| address("SHOP_URL") + path }
-    helper(:repo_url) { source_url }
+    helper(:demo_url) { address("DEMO_URL") }
+    # The public repositories sit next to the shop's, under the same owner.
+    helper(:repo_url) { |name = nil| name ? address("SHOP_SOURCE_URL").sub(%r{[^/]+\z}, name) : source_url }
     helper(:code_url) { |path| "#{source_url}/blob/master/#{path}" }
     helper(:tree_url) { |path| "#{source_url}/tree/master/#{path}" }
     # A chapter from src/_data/kapitel. In development its texts carry the marks for the editor.

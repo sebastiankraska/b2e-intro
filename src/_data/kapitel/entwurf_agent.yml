@@ -1,124 +1,90 @@
 ---
 band:
   tag: section
-  deep: false
-  anchor: agent
+  deep: true
+  anchor: mcp
 sections:
 - id: entwurf_agent-1
   type: kopf
   column: full
   settings:
-    kick: 3 · Der Agent
-    titel: Der Administrator meldet sich nicht an. Er fragt.
-    lead: Der Shop ist auch ein MCP-Server. Das Model Context Protocol ist ein offener Standard, über den ein KI-Agent die Tools einer Applikation findet und aufruft.
+    kick: 4 · MCP
+    titel: Was die MCP-Anbindung bringt
+    lead: Der Administrator betreibt den Shop aus seinem KI-Agenten heraus. Er fragt, der Agent ruft Tools des Shops auf und antwortet mit dem, was der Shop meldet.
   blocks: []
 - id: entwurf_agent-2
   type: text
   column: full
   settings:
     stil: normal
-    titel: Wie das zusammenhängt
-    text: '<p>Der Administrator trägt den Shop einmal in seinem Agenten ein, etwa in Claude Code, mit dem Token von der Seite „KI-Zugang“. Danach sieht der Agent 12 Tools. Jedes hat einen Namen, eine Beschreibung auf Deutsch und ein Schema für seine Argumente. Sieben Tools lesen nur. Fünf ändern etwas, drei davon dauerhaft: einen Import stoppen, einen Import zurücksetzen, den Status einer Bestellung ändern. Vor diesen dreien fragt der Client des Agenten nach.</p><p>Kein Tool rechnet selbst. Jedes ruft ein Model auf, das auch eine Seite der Verwaltung benutzt. Mitarbeiter bekommen keinen KI-Zugang. Über MCP lässt der Shop nur den Administrator herein, <a href="shop:app/controllers/mcp_controller.rb#L16-L23">mcp_controller.rb</a>.</p>'
+    titel: Wie es funktioniert
+    text: '<p>Der Shop ist auch ein MCP-Server. Der Administrator trägt ihn einmal in seinem Agenten ein, mit dem Token von der Seite „KI-Zugang“. Danach sieht der Agent 12 Tools: Zustand, Fehler, Importe, Bestell- und Lasttest, Bestellungen, Bestand. Jedes Tool ruft ein Model auf, das auch die Verwaltung benutzt. Jeder Aufruf steht danach unter „KI-Aktivität“.</p>'
   blocks: []
 - id: entwurf_agent-3
-  type: platzhalter
+  type: fest
   column: full
   settings:
-    art: Diagramm
-    variante: normal
-    text: "<p><b>Vom Satz zum Model:</b> Der Administrator tippt eine Frage → sein KI-Agent wählt ein Tool → <code>POST /mcp</code> mit Token → <code>McpController</code> → das Tool, etwa <code>shop_health</code> → das Model <code>ShopHealth</code>, dasselbe wie für die Seite „Zustand“ → ein Satz und eine Tabelle zurück. Daneben ein Eintrag in „KI-Aktivität“.</p>"
-  blocks: []
-- id: entwurf_agent-4
-  type: code
-  column: full
-  settings:
-    titel: Alle Tools an einer Stelle
-    code: |-
-      # The shop as an MCP server, reached over HTTP (McpController). It is the
-      # administrator's: their agent runs the shop with these tools. Employees shop in the browser.
-      module ShopServer
-        TOOLS = [
-          ShopHealthTool, RecentErrorsTool, ListImportsTool, ImportChangesTool, StopImportTool, UndoImportTool,
-          RunOrderTestTool, RunLoadTestTool, LoadTestResultTool,
-          ListAllOrdersTool, UpdateOrderStatusTool, ListLowStockTool
-        ]
-
-        # Locally and in tests, every answer is checked against its tool's output schema.
-        CONFIGURATION = MCP::Configuration.new(validate_tool_call_results: Rails.env.local?)
-
-        def self.build = MCP::Server.new(name: "nordfunk", tools: TOOLS, configuration: CONFIGURATION)
-      end
-    datei: <a href="shop:app/tools/shop_server.rb">app/tools/shop_server.rb</a>
-    text: Zustand, Fehler, Importe, Bestell- und Lasttest, Bestellungen, Bestand. Das Gem <code>mcp</code> ist das offizielle Ruby-SDK für MCP.
+    vorlage: mcp
   blocks: []
 - id: entwurf_agent-5
   type: code
   column: full
   settings:
     titel: Ein Tool, das etwas ändert
-    code: |-
-      class StopImportTool < ApplicationTool
-        tool_name "stop_import"
-        description "Stoppt einen laufenden Produktimport nach dem Block, den er gerade schreibt. " \
-          "Was er bis dahin gelesen hat, bleibt im Shop. Frag vorher den Menschen, ob du stoppen sollst."
-        input_schema properties: { import_id: { type: "integer" } }, required: [ "import_id" ]
-        changes destructive: true
-
-        def self.call(import_id:)
-          import = ProductImport.find(import_id)
-          return reply "#{import.summary} Er läuft nicht mehr, es gibt nichts zu stoppen." unless import.running?
-
-          import.stop!
-          reply "#{import.summary} Er schreibt nur noch den Block zu Ende, den er gerade hat, höchstens #{ProductImport::BATCH.to_fs(:delimited)} Zeilen. " \
-            "Danach ist die Datenbank wieder frei."
-        rescue ActiveRecord::RecordNotFound
-          refuse "Diesen Import gibt es nicht."
-        end
-      end
+    code: "class StopImportTool < ApplicationTool\n  tool_name \"stop_import\"\n  description \"Stoppt einen laufenden Produktimport nach dem Block, den er gerade schreibt. \" \\\n    \"Was er bis dahin gelesen hat, bleibt im Shop. Frag vorher den Menschen, ob du stoppen sollst.\"\n  input_schema properties: { import_id: { type: \"integer\" } }, required: [ \"import_id\" ]\n  changes destructive: true\n\n  def self.call(import_id:)\n    import = ProductImport.find(import_id)\n    return reply \"#{import.summary} Er läuft nicht mehr, es gibt nichts zu stoppen.\" unless import.running?\n\n    import.stop!\n    reply \"#{import.summary} Er schreibt nur noch den Block zu Ende, den er gerade hat, höchstens #{ProductImport::BATCH.to_fs(:delimited)} Zeilen. \" \\\n      \"Danach ist die Datenbank wieder frei.\"\n  rescue ActiveRecord::RecordNotFound\n    refuse \"Diesen Import gibt es nicht.\"\n  end\nend"
     datei: <a href="shop:app/tools/stop_import_tool.rb">app/tools/stop_import_tool.rb</a>
-    text: "<code>stop!</code> und <code>summary</code> gibt es schon für den Button „Stoppen“ in der Verwaltung. Das Tool ist eine Tür mehr. <code>changes destructive: true</code> sagt dem Client, dass er vorher fragen soll."
+    text: 'Eine Beschreibung für den Agenten, ein Schema für die Argumente, ein Aufruf ans Model. <code>changes destructive: true</code> sagt dem Client, dass er vorher fragen soll.'
   blocks: []
 - id: entwurf_agent-6
-  type: platzhalter
-  column: left
-  settings:
-    art: Screenshot · Desktop
-    variante: normal
-    text: "<p><b>Seite:</b> KI-Zugang (<code>/ai_access</code>), als Administrator, 1280 px.</p><p><b>Hervorheben:</b> den Befehl <code>claude mcp add …</code>, den Token unkenntlich, und die Liste der Tools.</p>"
-  blocks: []
-- id: entwurf_agent-7
-  type: platzhalter
-  column: right
-  settings:
-    art: Screenshot · Desktop
-    variante: normal
-    text: "<p><b>Seite:</b> Verwaltung · KI-Aktivität (<code>/admin/ki-aktivitaet</code>), 1280 px, direkt nach der KI-Demo.</p><p><b>Hervorheben:</b> die Zeile mit <code>stop_import</code> und ihrem Argument <code>import_id</code>.</p>"
-  blocks: []
-- id: entwurf_agent-8
-  type: gespraech
+  type: text
   column: full
-  settings: {}
+  settings:
+    stil: normal
+    titel: Die KI-Demo
+    text: '<p>Ein Ticket meldet: Bestellen im Mitarbeiter-Shop hängt. Der Administrator fragt seinen Agenten, was los ist. Die Demo spielt das Gespräch ab. Die Antworten des Shops sind echt aufgenommen, Jira, GitHub, CheckMK und Selenium sind nachgestellt. Der Link steht oben.</p>'
+  blocks: []
+- id: entwurf_agent-short
+  type: drehbuch
+  column: full
+  settings:
+    nummer: '4'
+    name: MCP
+    titel: Den Shop aus dem Agenten betreiben
+    botschaft: Der Administrator fragt, der Agent ruft Tools des Shops, und vor jeder Änderung fragt er nach.
+    ziel: Der Text erklärt den Aufbau. Der Short zeigt Ausschnitte aus der KI-Demo, ohne die Auflösung zu verraten.
+    laenge: etwa 50 s
+    schluss: Link auf die KI-Demo.
   blocks:
-  - id: entwurf_agent-8-1
+  - id: entwurf_agent-short-1
     settings:
-      sprecher: java
-      text: Spring AI kann inzwischen auch MCP. Eine Methode mit <code>@Tool</code>, dazu der Server-Starter.
-  - id: entwurf_agent-8-2
+      zeit: 0–8
+      aufnahme: KI-Demo, leerer Chat. Die erste Frage des Administrators wird abgeschickt.
+      sagt: Ich bin ein KI-Avatar. Ich zeige, wie ein Administrator den Shop aus seinem KI-Agenten heraus betreibt.
+  - id: entwurf_agent-short-2
     settings:
-      sprecher: angular
-      text: Im TypeScript-SDK schreibe ich das Schema mit Zod und habe die Typen im Editor.
-  - id: entwurf_agent-8-3
+      zeit: 8–18
+      aufnahme: Der Aufruf von <code>shop_health</code> klappt auf, Zoom auf die Tabelle.
+      sagt: 'Der Agent fragt den Shop über MCP. Das Tool shop_health antwortet mit Zahlen: wie schnell der Shop liest und schreibt.'
+  - id: entwurf_agent-short-3
     settings:
-      sprecher: ruby
-      text: Hier ist das Schema ein Ruby-Hash, Typen im Editor gibt es nicht. Lokal und in den Tests prüft das SDK jede Antwort gegen ihr Schema.
-  - id: entwurf_agent-8-4
+      zeit: 18–27
+      aufnahme: Die Freigabe im Eingabefeld, der Administrator klickt auf „Erlauben“.
+      sagt: Bevor der Agent etwas ändert, fragt er. Der Administrator gibt frei oder lehnt ab.
+  - id: entwurf_agent-short-4
     settings:
-      sprecher: java
-      text: 'Dann sieht ein Tool bei allen dreien ähnlich aus: Beschreibung, Schema, Methode.'
-  - id: entwurf_agent-8-5
+      zeit: 27–37
+      aufnahme: Editor, <code>app/tools/stop_import_tool.rb</code>, ganze Datei.
+      sagt: 'Ein Tool ist kurz: eine Beschreibung, ein Schema für die Argumente und ein Aufruf an dasselbe Model, das auch die Verwaltung benutzt.'
+  - id: entwurf_agent-short-5
     settings:
-      sprecher: ruby
-      text: Ja. Der Unterschied liegt eher darin, wie viel Code hinter der Methode steht.
+      zeit: 37–45
+      aufnahme: Verwaltung, Seite „KI-Aktivität“, die letzten Aufrufe.
+      sagt: Jeder Aufruf des Agenten steht danach in der Verwaltung unter KI-Aktivität.
+  - id: entwurf_agent-short-6
+    settings:
+      zeit: 45–50
+      aufnahme: Die Erklärseite, Diagramm „Vom Satz zum Model“.
+      sagt: Die ganze Demo kannst du selbst abspielen. Der Link steht unter dem Video. Im nächsten Video geht es um Rails in Zeiten von KI.
 - id: entwurf_agent-frage
   type: frage
   column: full

@@ -1,11 +1,20 @@
+<%# The section's Short. Only in development: the public page shows the video once there is one. %>
+<% if Bridgetown.env.development? %>
 <%# Divs, not a table: the editor puts its tools for a scene inside the scene. %>
-<article class="drehbuch" data-drehbuch>
+<article class="drehbuch" data-drehbuch data-nummer="<%= a["nummer"] %>">
 <span class="kick">Short <%= a.field :span, "nummer" %> · <%= a.field :span, "name" %> · <%= a.field :span, "laenge" %></span>
 <%= a.field :h3, "titel" %>
+<p><b>Botschaft:</b> <%= a.field :span, "botschaft", class: "botschaft" %></p>
 <%= a.field :p, "ziel" %>
 <div class="szene is-kopf" aria-hidden="true"><span>Zeit</span><span>Aufnahme</span><span>Avatar sagt</span></div>
-<% a.blocks.each do |b| %><div class="szene"<%= b.attributes %>><%= b.field :span, "zeit", class: "zeit" %><%= b.field :div, "aufnahme", "data-l": "Aufnahme" %><%= b.field :div, "sagt", "data-l": "Avatar sagt", class: "sagt" %></div>
+<% a.blocks.each do |b| %><div class="szene"<%= b.attributes %>><%= b.field :span, "zeit", class: "zeit" %><%= b.field :div, "aufnahme", "data-l": "Aufnahme", class: "aufnahme" %><%= b.field :div, "sagt", "data-l": "Avatar sagt", class: "sagt" %></div>
 <% end %>
 <p class="schluss"><b>Schluss:</b> <%= a.field :span, "schluss" %></p>
-<p class="heygen"><button type="button" data-heygen>Für HeyGen kopieren</button> <span data-heygen-status>Kopiert den Auftrag und den ganzen gesprochenen Text, so wie er hier gerade steht.</span></p>
+<p class="heygen">
+<button type="button" data-auftrag="aufnahme">Aufnahme-Auftrag kopieren</button>
+<button type="button" data-auftrag="heygen">HeyGen-Auftrag kopieren</button>
+<button type="button" data-auftrag="schnitt">Schnitt-Auftrag kopieren</button>
+<span data-auftrag-status>Kopiert wird, was hier gerade steht.</span>
+</p>
 </article>
+<% end %>

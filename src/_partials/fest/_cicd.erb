@@ -1,0 +1,7 @@
+<%= render "fest/flow", titel: "Vom Commit in Produktion", text: "Ausgerollt wird nur ein Commit, dessen CI grün ist.", schritte: [
+  [ "Commit", "auf main", nil ],
+  [ "bin/ci", "GitHub Actions", "RuboCop, Gem- und Importmap-Audit, Brakeman, Tests." ],
+  [ "Deploy", "von Hand gestartet", "bricht ab ohne grünen CI-Lauf desselben Commits." ],
+  [ "Image", "nach ECR", "Anmeldung bei AWS über OIDC, ohne gespeicherten Schlüssel." ],
+  [ "Host", "über SSM", "startet die Container neu und fragt /up." ]
+] %>

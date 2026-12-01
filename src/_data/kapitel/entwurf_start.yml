@@ -8,9 +8,15 @@ sections:
   type: hero
   column: full
   settings:
-    titel: Ein kleiner Shop, <b>betrieben aus dem KI-Agenten.</b>
-    sub: Ein Mitarbeiter-Shop für die Firma Nordfunk, gebaut mit Ruby on Rails und KI-Agenten. Eine SQLite-Datei, ein Server. Der Administrator meldet sich nirgends an. Er fragt seinen KI-Agenten, und der spricht über MCP mit dem Shop.
-    frage: Was muss eine Applikation mitbringen, damit man sie so betreiben kann? Und wie viel Code ist das?
+    titel: Ein kleiner Shop
+    sub: Ein Mitarbeiter-Shop für die fiktive Firma Nordfunk – gebaut mit Ruby on Rails und KI-Agenten. Und ja, da wir Ende 2026 haben, gibt es auch eine MCP-Anbindung für Developer, System Owner und Ops.
+    frage: Lies weiter, um zu erfahren, warum Rails in Zeiten von KI punkten könnte. Und was man konkret von der MCP-Anbindung hat.
     ph_art: Short · Platzhalter
-    ph_text: "<p><b>Platz für einen Short zum Einstieg</b>, 9:16, mit Untertiteln. Inhalt noch offen. Passen würde etwa „Übersicht“ von der Shorts-Seite: Shop, Verwaltung, Code und KI-Demo in einer Minute.</p>"
+    ph_text: '<p><b>Platz für einen Short zum Einstieg</b>, 9:16, mit Untertiteln. Inhalt noch offen. Passen würde etwa „Übersicht“ von der Shorts-Seite: Shop, Verwaltung, Code und KI-Demo in einer Minute.</p>'
+  blocks: []
+- id: entwurf_start-2
+  type: fest
+  column: full
+  settings:
+    vorlage: links
   blocks: []
