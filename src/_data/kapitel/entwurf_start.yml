@@ -1,0 +1,16 @@
+---
+band:
+  tag: header
+  deep: false
+  anchor: ''
+sections:
+- id: entwurf_start-1
+  type: hero
+  column: full
+  settings:
+    titel: Ein kleiner Shop, <b>betrieben aus dem KI-Agenten.</b>
+    sub: Ein Mitarbeiter-Shop für die Firma Nordfunk, gebaut mit Ruby on Rails und KI-Agenten. Eine SQLite-Datei, ein Server. Der Administrator meldet sich nirgends an. Er fragt seinen KI-Agenten, und der spricht über MCP mit dem Shop.
+    frage: Was muss eine Applikation mitbringen, damit man sie so betreiben kann? Und wie viel Code ist das?
+    ph_art: Short · Platzhalter
+    ph_text: "<p><b>Platz für einen Short zum Einstieg</b>, 9:16, mit Untertiteln. Inhalt noch offen. Passen würde etwa „Übersicht“ von der Shorts-Seite: Shop, Verwaltung, Code und KI-Demo in einer Minute.</p>"
+  blocks: []

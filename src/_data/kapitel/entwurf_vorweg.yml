@@ -1,0 +1,75 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: vorweg
+sections:
+- id: entwurf_vorweg-1
+  type: text
+  column: left
+  settings:
+    stil: kasten
+    titel: Ein Experiment
+    text: "<p>Wie weit kommt ein Shop mit Rails, einer Datei als Datenbank und einem kleinen Server? Wie viel davon können KI-Agenten schreiben, und wie fühlt es sich an, ihn aus einem KI-Agenten heraus zu betreiben?</p><p>Diese Seite zeigt, was dabei entstanden ist: Zahlen, Code, Prüfungen und eine KI-Demo. Sie empfiehlt nichts. Shop und Firma sind erfunden.</p>"
+  blocks: []
+- id: entwurf_vorweg-2
+  type: text
+  column: right
+  settings:
+    stil: notiz
+    titel: So liest sich die Seite
+    text: "<p>Der rote Faden braucht etwa sieben Minuten. Code-Ausschnitte, Gespräche und die Frage am Ende jedes Abschnitts sind zum Vertiefen. Jede Zahl hat eine Quelle und ein Datum. Was noch nicht gemessen ist, steht als [N] da.</p>"
+  blocks: []
+- id: entwurf_vorweg-3
+  type: inhalt
+  column: full
+  settings: {}
+  blocks:
+  - id: entwurf_vorweg-3-1
+    settings:
+      ziel: "#shop"
+      nummer: '1'
+      titel: Der Shop
+      text: was es gibt und wer es benutzt
+  - id: entwurf_vorweg-3-2
+    settings:
+      ziel: "#rails"
+      nummer: '2'
+      titel: Rails, kurz erklärt
+      text: Konventionen, mit Spring und Angular verglichen
+  - id: entwurf_vorweg-3-3
+    settings:
+      ziel: "#agent"
+      nummer: '3'
+      titel: Der Agent
+      text: wie der Shop über MCP mit einem KI-Agenten spricht
+  - id: entwurf_vorweg-3-4
+    settings:
+      ziel: "#demo"
+      nummer: '4'
+      titel: Die KI-Demo
+      text: Bestellen hängt, und der Agent findet heraus, warum
+  - id: entwurf_vorweg-3-5
+    settings:
+      ziel: "#zahlen"
+      nummer: '5'
+      titel: Zahlen
+      text: Zeilen, Tests, Last und Kosten
+  - id: entwurf_vorweg-3-6
+    settings:
+      ziel: "#pruefen"
+      nummer: '6'
+      titel: Prüfungen
+      text: was jeder Commit bestehen muss
+  - id: entwurf_vorweg-3-7
+    settings:
+      ziel: "#essay"
+      nummer: '7'
+      titel: Rails und KI
+      text: ein kurzer Essay, mit Shopify, Roundhouse und Spinel
+  - id: entwurf_vorweg-3-8
+    settings:
+      ziel: "#weiter"
+      nummer: '8'
+      titel: Weiterlesen
+      text: die READMEs der Repos

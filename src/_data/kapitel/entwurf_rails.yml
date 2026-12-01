@@ -1,0 +1,143 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: rails
+sections:
+- id: entwurf_rails-1
+  type: kopf
+  column: full
+  settings:
+    kick: 2 · Rails, kurz erklärt
+    titel: Ein Framework, das vieles vorher festlegt
+    lead: Ruby on Rails gibt es seit 2004. Es legt fest, wo was liegt und wie es heißt. Wer diese Konventionen kennt, findet sich in jedem Rails-Projekt zurecht. Wer sie nicht kennt, muss sie einmal lernen.
+  blocks: []
+- id: entwurf_rails-2
+  type: text
+  column: full
+  settings:
+    stil: normal
+    titel: Convention over Configuration
+    text: '<p>Eine Adresse in <code>config/routes.rb</code> führt zu einem Controller mit passendem Namen. Der ruft ein Model auf, das seine Spalten aus der Tabelle liest, und rendert ein Template aus dem Ordner mit demselben Namen. Nichts davon wird konfiguriert. Rails nennt das Convention over Configuration, Kritiker nennen es Magie. Beide meinen dasselbe.</p><p>Rails bringt auch mit, wofür man sonst einzelne Bausteine zusammensucht: Datenbank, Jobs, Cache, Mails, Login und ein Frontend mit Turbo und Stimulus, ohne npm. Dieser Shop braucht über <code>rails new</code> hinaus drei Gems, <a href="shop:README.md">laut README</a>.</p>'
+  blocks: []
+- id: entwurf_rails-3
+  type: platzhalter
+  column: full
+  settings:
+    art: Diagramm
+    variante: normal
+    text: "<p><b>Ein Request durch Rails:</b> <code>POST /checkout</code> → <code>config/routes.rb</code> → <code>CheckoutsController#create</code> → <code>User#check_out</code> → <code>Order</code> und <code>OrderItem</code> → Redirect auf die Bestellung. Unter jedem Kasten der Dateiname, den die Konvention vorgibt.</p>"
+  blocks: []
+- id: entwurf_rails-4
+  type: code
+  column: full
+  settings:
+    titel: Warenkorb, Kasse, Bestellungen, KI
+    code: |-
+      resource :cart, only: :show
+      resources :cart_items, only: %i[ create update destroy ]
+      resource :checkout, only: :create
+      resources :orders, only: %i[ index show ] do
+        resource :cancellation, only: :create, module: :orders
+      end
+
+      resource :ai_access, only: %i[ show create ]
+      post "mcp" => "mcp#create"
+    datei: <a href="shop:config/routes.rb#L9-L17">config/routes.rb · Zeile 9–17</a>
+    text: ''
+  blocks: []
+- id: entwurf_rails-6
+  type: code
+  column: full
+  settings:
+    titel: Bestellen, vollständig
+    code: |-
+      # What the administrator orders is always a test: they try the shop, they do not shop.
+      def check_out(test: admin?)
+        transaction do
+          orders.create!(items: cart_items.map(&:to_order_item), test:).tap { cart_items.destroy_all }
+        end
+      end
+    datei: <a href="shop:app/models/user.rb#L17-L22">app/models/user.rb · Zeile 17–22</a>
+    text: Eine Transaktion, eine Bestellung aus dem Warenkorb, danach ist der Warenkorb leer. Dass der Bestand sinkt, steht nicht hier, sondern in einem Callback im Model <code>OrderItem</code>, <a href="shop:app/models/order_item.rb#L5">Zeile 5</a>.
+  blocks: []
+- id: entwurf_rails-7
+  type: gespraech
+  column: full
+  settings: {}
+  blocks:
+  - id: entwurf_rails-7-1
+    settings:
+      sprecher: java
+      text: In Spring stünde das in einem Service mit <code>@Transactional</code>. Mehr Zeilen, aber der ganze Ablauf liegt an einer Stelle.
+  - id: entwurf_rails-7-2
+    settings:
+      sprecher: ruby
+      text: Hier steckt ein Teil im Model, als Callback. Kürzer, dafür muss man wissen, dass es ihn gibt. Ob das der richtige Ort ist, darüber streiten Rails-Leute selbst.
+  - id: entwurf_rails-7-3
+    settings:
+      sprecher: angular
+      text: In Angular wäre so ein Ablauf ein Service, über den Konstruktor injiziert. Dann sehe ich sofort, wovon er abhängt.
+  - id: entwurf_rails-7-4
+    settings:
+      sprecher: ruby
+      text: Das sieht man hier nicht. Einen DI-Container gibt es nicht. Leichter zu schreiben, schwerer im Test auszutauschen.
+  - id: entwurf_rails-7-5
+    settings:
+      sprecher: java
+      text: Dafür gilt die Regel immer, egal wer bestellt. Das hat auch etwas.
+- id: entwurf_rails-8
+  type: tabelle
+  column: full
+  settings:
+    spalte1: Java, Spring
+    spalte2: Angular, TypeScript
+    spalte3: Rails
+  blocks:
+  - id: entwurf_rails-8-1
+    settings:
+      a: JPA-Entity mit <code>@Entity</code>
+      b: Interface für die Daten aus der API
+      c: Active-Record-Model, Spalten aus der Tabelle
+  - id: entwurf_rails-8-2
+    settings:
+      a: Flyway oder Liquibase
+      b: kommt vom Backend
+      c: Migration in <code>db/migrate</code>
+  - id: entwurf_rails-8-3
+    settings:
+      a: "<code>@Service</code> per Dependency Injection"
+      b: "<code>@Injectable()</code> Service"
+      c: Methode am Model oder einfaches Ruby-Objekt, kein DI-Container
+  - id: entwurf_rails-8-4
+    settings:
+      a: "<code>@PostMapping</code> an der Methode"
+      b: Routes im Angular-Router
+      c: alle Adressen in <code>config/routes.rb</code>
+  - id: entwurf_rails-8-5
+    settings:
+      a: Bean Validation, <code>@NotNull</code>
+      b: Validators in Reactive Forms
+      c: "<code>validates :name, presence: true</code>"
+  - id: entwurf_rails-8-6
+    settings:
+      a: Thymeleaf oder eine SPA
+      b: Komponenten mit Template und Klasse
+      c: ERB-Templates mit Turbo und Stimulus
+  - id: entwurf_rails-8-7
+    settings:
+      a: Der Compiler findet Typfehler
+      b: "<code>tsc</code> findet Typfehler"
+      c: Die Tests finden sie, sonst niemand
+- id: entwurf_rails-frage
+  type: frage
+  column: full
+  settings:
+    frage: Wo sinkt der Bestand, wenn ein Mitarbeiter bestellt?
+    a: In <code>check_out</code>, direkt nach dem Anlegen der Bestellung.
+    b: In einem Service, den der <code>CheckoutsController</code> aufruft.
+    c: Im Model <code>OrderItem</code>, in einem Callback nach dem Anlegen.
+    richtig: c
+    warum: "<code>OrderItem</code> sagt <code>after_create { product.decrement!(:inventory_count, quantity) }</code>. Jede neue Position senkt den Bestand, egal ob die Kasse im Browser bestellt oder der Bestelltest."
+    tipp: Die Zeilen von <code>check_out</code> stehen oben vollständig. Steht der Bestand darin?
+  blocks: []

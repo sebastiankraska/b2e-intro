@@ -1,0 +1,4 @@
+<div class="guide">
+<% a.blocks.each do |b| %><a href="<%= b["ziel"] %>"<%= b.attributes %>><%= b.field :i, "nummer" %><%= b.field :b, "titel" %><%= b.field :span, "text" %></a>
+<% end %>
+</div>

@@ -1,0 +1,11 @@
+<div class="hero">
+<div>
+<%= a.field :h1, "titel" %>
+<%= a.field :p, "sub", class: "sub" %>
+<%= a.field :p, "frage", class: "q" %>
+<div class="figs">
+<% a.blocks.each do |b| %><div<%= b.attributes %>><%= b.field :b, "wert" %><%= b.field :span, "text" %></div><% end %>
+</div>
+</div>
+<div class="ph short tall"><%= a.field :span, "ph_art", class: "k" %><%= a.field :div, "ph_text" %></div>
+</div>

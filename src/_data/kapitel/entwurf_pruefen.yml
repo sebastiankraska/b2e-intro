@@ -1,0 +1,123 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: pruefen
+sections:
+- id: entwurf_pruefen-1
+  type: kopf
+  column: full
+  settings:
+    kick: 6 · Prüfungen
+    titel: Was jeder Commit bestehen muss
+    lead: Kurzer Code hilft nur, wenn etwas ihn prüft. Der Shop nimmt dafür, was Rails ohnehin mitbringt, und ändert fast nichts daran.
+  blocks: []
+- id: entwurf_pruefen-2
+  type: code
+  column: full
+  settings:
+    titel: bin/ci, lokal und in GitHub Actions
+    code: |-
+      CI.run do
+        step "Setup", "bin/setup --skip-server"
+
+        step "Style: Ruby", "bin/rubocop"
+
+        step "Security: Gem audit", "bin/bundler-audit"
+        step "Security: Importmap vulnerability audit", "bin/importmap audit"
+        step "Security: Brakeman code analysis", "bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error"
+        step "Tests: Rails", "bin/rails test"
+        step "Tests: Seeds", "env RAILS_ENV=test bin/rails db:seed:replant"
+    datei: <a href="shop:config/ci.rb#L3-L12">config/ci.rb · Zeile 3–12</a>
+    text: So erzeugt <code>rails new</code> die Datei. Ein Befehl, und jeder Schritt muss grün sein.
+  blocks: []
+- id: entwurf_pruefen-3
+  type: karten
+  column: full
+  settings:
+    titel: Was geprüft wird
+    zusatz: mehr dazu im README des Shops
+  blocks:
+  - id: entwurf_pruefen-3-1
+    settings:
+      titel: Stil
+      text: "<p>RuboCop mit <code>rubocop-rails-omakase</code>, dem Stil, den Rails selbst vorschlägt. Eigene Regeln hat der Shop nicht.</p>"
+  - id: entwurf_pruefen-3-2
+    settings:
+      titel: Sicherheit im Code
+      text: "<p>Brakeman sucht nach typischen Lücken in Rails-Code, etwa SQL-Injection oder ungeprüften Redirects. Schon eine Warnung macht den Lauf rot.</p>"
+  - id: entwurf_pruefen-3-3
+    settings:
+      titel: Sicherheit der Abhängigkeiten
+      text: "<p><code>bundler-audit</code> prüft die Gems gegen bekannte Lücken, <code>importmap audit</code> die JavaScript-Pakete.</p>"
+  - id: entwurf_pruefen-3-4
+    settings:
+      titel: Tests
+      text: "<p>112 Tests mit Minitest, dem Standard von Rails: Models, Controller, die MCP-Schnittstelle, Jobs und Mails. Dazu ein Test, der jeden deutschen Text gegen das Glossar prüft.</p>"
+  - id: entwurf_pruefen-3-5
+    settings:
+      titel: Deploy nur nach grüner CI
+      text: <p>Der Deploy sieht nach, ob es für genau diesen Commit einen grünen CI-Lauf gibt. Sonst bricht er ab, <a href="shop:.github/workflows/deploy.yml#L30-L33">deploy.yml</a>.</p>
+- id: entwurf_pruefen-4
+  type: code
+  column: full
+  settings:
+    titel: Ein Test für die Sprache
+    code: |-
+      test "German text keeps the technical terms" do
+        hits = Dir.glob(SOURCES, base: Rails.root).excluding("docs/GLOSSAR.md").flat_map do |path|
+          Rails.root.join(path).readlines.each_with_index.filter_map do |line, index|
+            "#{path}:#{index + 1}: #{line[CALQUE]}" if line.match?(CALQUE)
+          end
+        end
+
+        assert_empty hits, "Nimm den Begriff aus docs/GLOSSAR.md:\n#{hits.join("\n")}"
+      end
+    datei: <a href="shop:test/glossary_test.rb#L16-L24">test/glossary_test.rb · Zeile 16–24</a>
+    text: Steht irgendwo „Werkzeug“ statt „Tool“, wird CI rot. Die Regel steht damit nicht nur in einer Anleitung für Agenten, sondern in einem Test.
+  blocks: []
+- id: entwurf_pruefen-5
+  type: gespraech
+  column: full
+  settings: {}
+  blocks:
+  - id: entwurf_pruefen-5-1
+    settings:
+      sprecher: java
+      text: Ohne statische Typen findet der Compiler nichts. Wer findet hier einen Tippfehler im Methodennamen?
+  - id: entwurf_pruefen-5-2
+    settings:
+      sprecher: ruby
+      text: Die Tests. Ruby merkt erst beim Ausführen, dass es eine Methode nicht gibt. Deshalb läuft ohne grüne CI kein Deploy.
+  - id: entwurf_pruefen-5-3
+    settings:
+      sprecher: angular
+      text: Mit <code>strict</code> in TypeScript bekomme ich das im Editor, bevor ein Test läuft.
+  - id: entwurf_pruefen-5-4
+    settings:
+      sprecher: ruby
+      text: Stimmt, das fehlt hier. Dafür gibt es weniger Code, den die Tests abdecken müssen.
+  - id: entwurf_pruefen-5-5
+    settings:
+      sprecher: java
+      text: Ob das reicht, würde ich an einem größeren Projekt sehen wollen.
+- id: entwurf_pruefen-6
+  type: platzhalter
+  column: full
+  settings:
+    art: Screenshot · Terminal
+    variante: normal
+    text: "<p><b>Ein grüner Lauf von <code>bin/ci</code></b> im Terminal, von „Setup“ bis „Tests: Seeds“, mit der Dauer jedes Schritts.</p>"
+  blocks: []
+- id: entwurf_pruefen-frage
+  type: frage
+  column: full
+  settings:
+    frage: Ein Tippfehler in einem Methodennamen. Wer findet ihn in diesem Shop?
+    a: Der Compiler, wenn das Image für den Deploy gebaut wird.
+    b: RuboCop, weil er die Typen prüft.
+    c: Die Tests in CI, und ohne grüne CI gibt es keinen Deploy.
+    richtig: c
+    warum: Ruby merkt erst beim Ausführen, dass es eine Methode nicht gibt. <code>bin/ci</code> lässt RuboCop, Brakeman und die Tests laufen, und der Deploy verlangt einen grünen CI-Lauf desselben Commits.
+    tipp: Ruby wird nicht kompiliert, und RuboCop prüft den Stil.
+  blocks: []

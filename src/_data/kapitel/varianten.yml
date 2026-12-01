@@ -1,0 +1,37 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: ''
+sections:
+- id: varianten-1
+  type: kopf
+  column: full
+  settings:
+    kick: Entwürfe
+    titel: Drei Varianten einer kurzen Erklärseite
+    lead: Jede liest sich in etwa drei Minuten und erklärt denselben Shop anders. Sie sind Material zum Auswählen, kein fertiger Text.
+  blocks: []
+- id: varianten-2
+  type: inhalt
+  column: full
+  settings: {}
+  blocks:
+  - id: varianten-2-1
+    settings:
+      ziel: eins/
+      nummer: '1'
+      titel: Die Frage
+      text: Ein Essay in fünf Fragen. Jedes Argument mit seiner Gegenfrage, am Ende eine Tabelle der härtesten Einwände.
+  - id: varianten-2-2
+    settings:
+      ziel: zwei/
+      nummer: '2'
+      titel: Der Incident
+      text: Eine Reportage entlang der KI-Demo. Zu jeder Antwort der Code dahinter, dann, was der Fehler über den Shop verrät.
+  - id: varianten-2-3
+    settings:
+      ziel: drei/
+      nummer: '3'
+      titel: Erster Kontakt
+      text: Drei Entwickler öffnen drei Dateien. Gespräche, ein Ratespiel, eine Vergleichstabelle und eine Notiz in eigener Sache.

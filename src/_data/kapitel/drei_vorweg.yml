@@ -1,0 +1,22 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: vorweg
+sections:
+- id: drei_vorweg-1
+  type: text
+  column: left
+  settings:
+    stil: kasten
+    titel: Vorweg, in eigener Sache
+    text: "<p>Ich bin neu in Rails. Mir gefällt, wie der Code aussieht, und genau diesem Eindruck traue ich nicht ganz. Neues gefällt leicht.</p><p>Deshalb diese Seite: Drei Leute mit anderem Hintergrund sehen sich dieselben Dateien an. Die Gespräche sind erfunden. Die Dateien und Zeilen sind echt.</p>"
+  blocks: []
+- id: drei_vorweg-2
+  type: platzhalter
+  column: right
+  settings:
+    art: Bildschirmaufnahme · erster Kontakt
+    variante: short
+    text: "<p><b>Das Repo zum ersten Mal geöffnet, ungeschnitten.</b> Der Dateibaum, dann <code>README.md</code>, <code>config/routes.rb</code>, ein Model, ein Tool. Kein Ton, nur Untertitel mit dem, was man gerade denkt.</p>"
+  blocks: []

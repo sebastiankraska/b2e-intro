@@ -1,0 +1,32 @@
+---
+band:
+  tag: header
+  deep: false
+  anchor: ''
+sections:
+- id: eins_start-1
+  type: hero
+  column: full
+  settings:
+    titel: Wie viel Code braucht <b>ein Shop?</b>
+    sub: Ein Mitarbeiter-Shop für die erfundene Firma Nordfunk, gebaut mit Rails und KI-Agenten. Eine SQLite-Datei, ein Server. Der Administrator betreibt ihn aus seinem KI-Agenten heraus.
+    frage: Passt ein Framework von 2004 in eine Zeit, in der KI den Code schreibt? Diese Seite stellt die Frage. Die Antwort gibt sie nicht.
+    ph_art: Short · KI-Avatar
+    ph_text: "<p><b>30 Sekunden, 9:16, mit Untertiteln.</b> Ein KI-Avatar stellt die Frage dieser Seite. Neben ihm erscheinen nacheinander drei Zeilen Code aus dem Shop. Letzter Satz: „Lies selbst.“</p>"
+  blocks:
+  - id: eins_start-1-1
+    settings:
+      wert: "≈ 1.400"
+      text: Zeilen Ruby in app/
+  - id: eins_start-1-2
+    settings:
+      wert: '12'
+      text: Tools für den KI-Agenten
+  - id: eins_start-1-3
+    settings:
+      wert: '105'
+      text: Tests
+  - id: eins_start-1-4
+    settings:
+      wert: '0'
+      text: npm-Pakete

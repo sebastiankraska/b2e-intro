@@ -1,0 +1,2 @@
+<%= a.field :p, "hinweis", class: "note gal-note" %>
+<div class="gal" tabindex="0" aria-label="<%= a["label"] %>"><% a.blocks.each.with_index(1) do |b, number| %><figure class="ph"<%= b.attributes %>><span class="k"><%= a["art"] %> <%= number %>/<%= a.blocks.size %></span><p><%= b.field :b, "titel" %><br><%= b.field :span, "text" %></p></figure><% end %></div>

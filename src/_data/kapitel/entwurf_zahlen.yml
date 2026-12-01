@@ -1,0 +1,108 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: zahlen
+sections:
+- id: entwurf_zahlen-1
+  type: kopf
+  column: full
+  settings:
+    kick: 5 · Zahlen
+    titel: Was sich zählen und messen lässt
+    lead: Gezählt am 20. Dezember 2026 im Repository des Shops. Was noch nicht gemessen oder geprüft ist, steht als [N] da.
+  blocks: []
+- id: entwurf_zahlen-2
+  type: tabelle
+  column: full
+  settings:
+    spalte1: Was
+    spalte2: Wert
+    spalte3: Woher
+  blocks:
+  - id: entwurf_zahlen-2-1
+    settings:
+      a: Ruby in <code>app/</code>
+      b: 1.516 Zeilen
+      c: "<code>wc -l</code> über alle <code>.rb</code>-Dateien, mit Kommentaren"
+  - id: entwurf_zahlen-2-2
+    settings:
+      a: Templates, CSS, JavaScript
+      b: 877, 836 und 86 Zeilen
+      c: "<code>app/views</code>, <code>app/assets</code>, <code>app/javascript</code>"
+  - id: entwurf_zahlen-2-3
+    settings:
+      a: Tests
+      b: 112 Tests mit 375 Assertions, 1.105 Zeilen
+      c: Ausgabe von <code>bin/rails test</code>
+  - id: entwurf_zahlen-2-4
+    settings:
+      a: Tools für den KI-Agenten
+      b: 12, davon 7 nur lesend
+      c: <a href="shop:app/tools/shop_server.rb">shop_server.rb</a>
+  - id: entwurf_zahlen-2-5
+    settings:
+      a: Gems über <code>rails new</code> hinaus
+      b: 3, kein npm-Paket
+      c: <a href="shop:README.md">README</a>, Abschnitt Abhängigkeiten
+  - id: entwurf_zahlen-2-6
+    settings:
+      a: Infrastruktur als Code
+      b: 966 Zeilen OpenTofu
+      c: "<code>infra/*.tf</code>"
+  - id: entwurf_zahlen-2-7
+    settings:
+      a: Last auf einer t3.small
+      b: bis etwa 60 Seitenaufrufe/s mit p95 unter etwa 100 ms. Bei 80/s liegt das p95 um 15 s.
+      c: Lasttest auf EC2, am [N]
+  - id: entwurf_zahlen-2-8
+    settings:
+      a: Bestellungen unter Last
+      b: unter 45 ms
+      c: derselbe Lasttest
+  - id: entwurf_zahlen-2-9
+    settings:
+      a: Kosten
+      b: "[N] $ im Monat"
+      c: AWS-Rechnung, Monat [N]
+  - id: entwurf_zahlen-2-10
+    settings:
+      a: Kostenalarme
+      b: bei 30 $ im Monat und 3 $ am Tag
+      c: <a href="shop:infra/variables.tf#L82-L92">infra/variables.tf</a>
+- id: entwurf_zahlen-3
+  type: text
+  column: left
+  settings:
+    stil: normal
+    titel: Was die Lastzahlen sagen
+    text: '<p>60 Seitenaufrufe pro Sekunde sind gut 200.000 in der Stunde. Bis dahin antwortet der Shop schnell. Zwischen 60 und 80 kippt es: Der eine Server mit 2 vCPU kommt nicht mehr nach, und das p95 springt von unter 100 ms auf etwa 15 s.</p><p>Der Lasttest ist in den Shop eingebaut. Der Administrator startet ihn in der Verwaltung oder lässt ihn seinen Agenten starten, <a href="shop:app/models/load_test.rb">load_test.rb</a>.</p>'
+  blocks: []
+- id: entwurf_zahlen-4
+  type: platzhalter
+  column: right
+  settings:
+    art: Diagramm
+    variante: normal
+    text: "<p><b>p95 über Seitenaufrufe pro Sekunde:</b> flach bis etwa 60/s, dann der Sprung auf etwa 15 s bei 80/s. Eine zweite Linie für Bestellungen, unter 45 ms. Messpunkte aus dem Lasttest vom [N].</p>"
+  blocks: []
+- id: entwurf_zahlen-5
+  type: platzhalter
+  column: full
+  settings:
+    art: Live-Zahlen
+    variante: live
+    text: "<p><b>Aus dem laufenden Shop geladen:</b> der letzte Lasttest mit p50, p95 und Fehlern, der letzte Bestelltest, die Version und seit wann sie läuft. Dieselben Zahlen wie auf der Seite „Zustand“.</p>"
+  blocks: []
+- id: entwurf_zahlen-frage
+  type: frage
+  column: full
+  settings:
+    frage: Was passierte im Lasttest bei 80 Seitenaufrufen pro Sekunde?
+    a: Das p95 stieg leicht, auf gut 100 ms.
+    b: Das p95 lag um 15 s. Der eine Server kam nicht mehr nach.
+    c: Der Shop wies die Hälfte der Anfragen mit einem Rate Limit ab.
+    richtig: b
+    warum: Bis etwa 60 Seitenaufrufe pro Sekunde blieb das p95 unter etwa 100 ms. Bei 80 lag es um 15 s. Ein Server mit 2 vCPU hat eine klare Grenze.
+    tipp: Die Tabelle nennt beide Werte.
+  blocks: []

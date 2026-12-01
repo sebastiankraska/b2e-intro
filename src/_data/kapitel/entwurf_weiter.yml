@@ -1,0 +1,60 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: weiter
+sections:
+- id: entwurf_weiter-1
+  type: kopf
+  column: full
+  settings:
+    kick: 8 · Weiterlesen
+    titel: Die Details stehen in den READMEs
+    lead: Diese Seite nennt die Technik nur. Wie man den Shop startet, prüft und betreibt, steht in den Repos.
+  blocks: []
+- id: entwurf_weiter-2
+  type: karten
+  column: full
+  settings:
+    titel: Drei Repos
+    zusatz: ''
+  blocks:
+  - id: entwurf_weiter-2-1
+    settings:
+      titel: Der Shop
+      text: <p>Technik und Abhängigkeiten, lokal starten mit Beispiel-Logins, <code>bin/ci</code>, wo was im Code steht, <a href="shop:README.md">README.md</a>. Die Infrastruktur auf AWS, mit OpenTofu, Deploy und Kostenalarmen, <a href="shop:infra/README.md">infra/README.md</a>.</p>
+  # TODO: link the KI demo repo README once its public address is settled.
+  - id: entwurf_weiter-2-2
+    settings:
+      titel: Die KI-Demo
+      text: "<p>Was in der Aufnahme echt ist und was nachgestellt, und wie sie entsteht. Im README des Repos der KI-Demo.</p>"
+  # TODO: link this page repo README once its public address is settled.
+  - id: entwurf_weiter-2-3
+    settings:
+      titel: Diese Seite
+      text: "<p>Gebaut mit Bridgetown, die Texte als YAML, mit einem Editor im Browser. Im README des Repos dieser Seite.</p>"
+- id: entwurf_weiter-3
+  type: fazit
+  column: full
+  settings: {}
+  blocks:
+  - id: entwurf_weiter-3-1
+    settings:
+      titel: Kürze
+      text: Hilft kurzer Code beim Prüfen, oder versteckt er, was man prüfen müsste?
+  - id: entwurf_weiter-3-2
+    settings:
+      titel: Agenten
+      text: Wie dünn darf die Schicht zwischen Agent und Applikation sein? Hier ruft jedes Tool nur ein Model, das es ohnehin gibt.
+  - id: entwurf_weiter-3-3
+    settings:
+      titel: Sprache
+      text: Wird die Wahl des Frameworks mit KI unwichtiger? Oder wichtiger, weil Menschen mehr lesen als schreiben?
+- id: entwurf_weiter-4
+  type: text
+  column: full
+  settings:
+    stil: fussnote
+    titel: ''
+    text: "<p>Alle Zahlen stammen aus dem Repository des Shops, aus seinen Lasttests und aus der Aufnahme der KI-Demo, Stand 20. Dezember 2026. Code steht wörtlich da, mit Datei und Zeile.</p>"
+  blocks: []

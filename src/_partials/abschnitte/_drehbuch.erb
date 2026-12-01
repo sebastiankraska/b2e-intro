@@ -1,0 +1,11 @@
+<%# Divs, not a table: the editor puts its tools for a scene inside the scene. %>
+<article class="drehbuch" data-drehbuch>
+<span class="kick">Short <%= a.field :span, "nummer" %> · <%= a.field :span, "name" %> · <%= a.field :span, "laenge" %></span>
+<%= a.field :h3, "titel" %>
+<%= a.field :p, "ziel" %>
+<div class="szene is-kopf" aria-hidden="true"><span>Zeit</span><span>Aufnahme</span><span>Avatar sagt</span></div>
+<% a.blocks.each do |b| %><div class="szene"<%= b.attributes %>><%= b.field :span, "zeit", class: "zeit" %><%= b.field :div, "aufnahme", "data-l": "Aufnahme" %><%= b.field :div, "sagt", "data-l": "Avatar sagt", class: "sagt" %></div>
+<% end %>
+<p class="schluss"><b>Schluss:</b> <%= a.field :span, "schluss" %></p>
+<p class="heygen"><button type="button" data-heygen>Für HeyGen kopieren</button> <span data-heygen-status>Kopiert den Auftrag und den ganzen gesprochenen Text, so wie er hier gerade steht.</span></p>
+</article>

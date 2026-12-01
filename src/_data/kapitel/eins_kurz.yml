@@ -1,0 +1,80 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: kurz
+sections:
+- id: eins_kurz-1
+  type: kopf
+  column: full
+  settings:
+    kick: Frage 1 · Kürze
+    titel: Wie kurz darf Code sein?
+    lead: Weniger Zeilen heißt weniger lesen, prüfen und warten. Aber nur, solange die Kürze nichts versteckt.
+  blocks: []
+- id: eins_kurz-2
+  type: code
+  column: full
+  settings:
+    titel: Bestellen, vollständig
+    code: |-
+      # What the administrator orders is always a test: they try the shop, they do not shop.
+      def check_out(test: admin?)
+        transaction do
+          orders.create!(items: cart_items.map(&:to_order_item), test:).tap { cart_items.destroy_all }
+        end
+      end
+    datei: <a href="shop:app/models/user.rb#L17-L22">app/models/user.rb · Zeile 17–22</a>
+    text: Eine Transaktion, eine Bestellung aus dem Warenkorb, danach ist der Warenkorb leer. Dieselbe Methode ruft die Kasse im Browser auf und der Bestelltest.
+  blocks: []
+- id: eins_kurz-warenkorb
+  type: platzhalter
+  column: full
+  hidden: false
+  settings:
+    art: Screenshot · Handy
+    variante: normal
+    text: "<p><b>Seite:</b> Warenkorb (<code>/cart</code>), angemeldet als Mitarbeiter.<br><b>Ansicht:</b> Handy, 390 px, hochkant.</p><p><b>Zustand:</b> Zwei Geräte im Warenkorb, darunter die Summe.</p><p><b>Hervorheben:</b> den Button „Jetzt bestellen“ und den Satz „Der Betrag wird mit deinem Gehalt verrechnet.“ Dieser Button ruft <code>check_out</code> auf.</p>"
+  blocks: []
+- id: eins_kurz-3
+  type: text
+  column: left
+  settings:
+    stil: normal
+    titel: Was die Zeilen nicht sagen
+    text: '<p>Dass der Bestand sinkt, steht nicht hier. Das erledigt ein Callback im Model <code>OrderItem</code>: <code>after_create { product.decrement!(:inventory_count, quantity) }</code>, in <a href="shop:app/models/order_item.rb#L5">Zeile 5</a>. Ob genug da ist, prüft eine Validierung in <code>Order</code>.</p><p>Wer die Konventionen kennt, weiß, wo er suchen muss. Wer sie nicht kennt, sucht. Rails nennt das Convention over Configuration, Kritiker nennen es Magie. Beide meinen dasselbe.</p>'
+  blocks: []
+- id: eins_kurz-4
+  type: gespraech
+  column: right
+  settings: {}
+  blocks:
+  - id: eins_kurz-4-1
+    settings:
+      sprecher: java
+      text: In Spring stünde das in einem Service mit <code>@Transactional</code>. Mehr Zeilen, aber der ganze Ablauf liegt an einer Stelle.
+  - id: eins_kurz-4-2
+    settings:
+      sprecher: ruby
+      text: Hier steckt ein Teil im Model, als Callback. Kürzer, dafür musst du wissen, dass es Callbacks gibt.
+  - id: eins_kurz-4-3
+    settings:
+      sprecher: ts
+      text: In NestJS wäre es ein Service mit einem Repository, über den Konstruktor injiziert. Ich sehe sofort, wovon er abhängt.
+  - id: eins_kurz-4-4
+    settings:
+      sprecher: ruby
+      text: Das sieht man hier nicht. <code>User</code> erbt seine Datenbankmethoden von <code>ApplicationRecord</code>, einen DI-Container gibt es nicht. Leichter zu schreiben, schwerer im Test auszutauschen.
+- id: eins_kurz-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Wo sinkt der Bestand, wenn ein Mitarbeiter bestellt?
+    a: In <code>check_out</code>, direkt nach dem Anlegen der Bestellung.
+    b: In einem Service, den der <code>CheckoutsController</code> aufruft.
+    c: Im Model <code>OrderItem</code>, in einem Callback nach dem Anlegen.
+    richtig: c
+    warum: "<code>OrderItem</code> sagt <code>after_create { product.decrement!(:inventory_count, quantity) }</code>. Jede neue Position senkt den Bestand, egal ob die Kasse im Browser bestellt oder der Bestelltest."
+    tipp: Die Zeilen von <code>check_out</code> stehen oben vollständig. Steht der Bestand darin?
+  blocks: []

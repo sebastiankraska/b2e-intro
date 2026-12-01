@@ -1,0 +1,13 @@
+# Paths that stay in this private repository and never reach the public copy (bin/clean-copy).
+# The long text of the first shop links to code that is not public.
+src/langtext.erb
+src/_partials/kapitel
+src/_data/kapitel/einstieg.yml
+src/_data/kapitel/ueberblick.yml
+src/_data/kapitel/shop.yml
+src/_data/kapitel/last.yml
+src/_data/kapitel/agenten.yml
+src/_data/kapitel/warum.yml
+src/_data/kapitel/mcp.yml
+src/_data/kapitel/fehlt.yml
+src/_data/kapitel/fazit.yml

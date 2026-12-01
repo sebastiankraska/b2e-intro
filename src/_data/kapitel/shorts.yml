@@ -1,0 +1,287 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: ''
+sections:
+- id: shorts-1
+  type: kopf
+  column: full
+  settings:
+    kick: Shorts
+    titel: Fünf Drehbücher für Shorts
+    lead: Je 30 bis 90 Sekunden, hochkant 9:16, mit Untertiteln. Ein KI-Avatar spricht, daneben läuft die Bildschirmaufnahme. Shop und Firma sind erfunden.
+  blocks: []
+- id: shorts-2
+  type: text
+  column: full
+  settings:
+    stil: notiz
+    titel: So sind die Drehbücher gemeint
+    text: <ul><li><b>Zeit:</b> Beginn des Bildes, in Sekunden.</li><li><b>Aufnahme:</b> was auf dem Bildschirm zu sehen ist, welche Seite oder welches Tool, welche Klicks, worauf gezoomt wird.</li><li><b>Avatar sagt:</b> der gesprochene Text, wörtlich.</li></ul><p>Zahlen in eckigen Klammern wie <code>[N ms]</code> stehen erst nach der neuen Aufnahme fest. Nachgestellte Teile (Jira, CheckMK, Selenium-Zentrale) nennt der Avatar auch so, wo sie im Bild sind. Code zeigt immer die Datei aus dem öffentlichen Shop-Repo, mit Pfad und Zeilen im Bild.</p>
+  blocks: []
+- id: shorts-3
+  type: drehbuch
+  column: full
+  settings:
+    nummer: '1'
+    name: Übersicht
+    titel: Ein Shop, eine Verwaltung, ein KI-Agent
+    ziel: 'In einer Minute zeigen, was es gibt: Shop, Verwaltung, Code, Infrastruktur und KI-Demo.'
+    laenge: etwa 60 s
+    schluss: Link auf <code>/varianten/</code>, die Übersicht der Varianten.
+  blocks:
+  - id: shorts-3-1
+    settings:
+      zeit: 0–6
+      aufnahme: Startseite des Shops am Handy, langsam nach unten scrollen bis „Hier sparst du am meisten“.
+      sagt: Das ist der Mitarbeiter-Shop der Firma Nordfunk. Shop und Firma sind erfunden.
+  - id: shorts-3-2
+    settings:
+      zeit: 6–16
+      aufnahme: Ein Gerät antippen, „In den Warenkorb“, im Warenkorb „Jetzt bestellen“. Zoom auf die Meldung „Danke! Deine Bestellung ist eingegangen.“
+      sagt: Mitarbeiter kaufen hier Handys und Tablets. Der Betrag wird mit dem Gehalt verrechnet. Mehr Regeln gibt es nicht, außer dem Bestand.
+  - id: shorts-3-3
+    settings:
+      zeit: 16–26
+      aufnahme: 'Desktop, als Administrator. Die Leiste der Verwaltung von links nach rechts anklicken: Zustand, Importe, Bestand, Bestellungen, Bestelltests, Lasttests, KI-Aktivität.'
+      sagt: Die Verwaltung sieht, wie es dem Shop geht. Importe der Lieferanten, Bestelltests, Lasttests, und was ein KI-Agent getan hat.
+  - id: shorts-3-4
+    settings:
+      zeit: 26–38
+      aufnahme: Editor mit dem Ordner <code>app/</code>. Nacheinander <code>app/models/user.rb</code>, <code>app/models/order.rb</code>, <code>app/tools/</code> aufklappen. Zoom auf <code>check_out</code>.
+      sagt: Der Code ist Rails. Rund 1.500 Zeilen Ruby in <code>app</code>, dazu Templates. Bestellen ist eine Methode mit fünf Zeilen.
+  - id: shorts-3-5
+    settings:
+      zeit: 38–48
+      aufnahme: '<code>infra/README.md</code>, dann das Schaubild aus Short 5 als Standbild: CloudFront, eine EC2-Instanz, zwei Container.'
+      sagt: Er läuft auf AWS in Frankfurt. CloudFront davor, ein kleiner Server, zwei Container, die Datenbank ist eine SQLite-Datei.
+  - id: shorts-3-6
+    settings:
+      zeit: 48–58
+      aufnahme: 'KI-Demo im Zeitraffer: die erste Frage, drei Tool-Aufrufe klappen auf, am Ende der grüne Bestelltest.'
+      sagt: Und der Administrator kann den Shop aus seinem KI-Agenten heraus betreiben. Über MCP fragt der Agent den Shop selbst.
+  - id: shorts-3-7
+    settings:
+      zeit: 58–60
+      aufnahme: Schlussbild ohne Adresse. Der Link steht unter dem Video, die Adresse wird nicht gesprochen.
+      sagt: Mehr dazu steht im Text, der Link steht unter dem Video. Im nächsten Video zeige ich, was beim Bestellen passiert.
+- id: shorts-4
+  type: drehbuch
+  column: full
+  settings:
+    nummer: '2'
+    name: Bestellvorgang
+    titel: Vom Button bis zum Bestand
+    ziel: Ein Mitarbeiter bestellt im Browser, dann derselbe Weg im Code, und warum Rails die Regel ins Model legt.
+    laenge: etwa 80 s
+    schluss: Link auf <code>/varianten/eins/#kurz</code>.
+  blocks:
+  - id: shorts-4-1
+    settings:
+      zeit: 0–8
+      aufnahme: Handy, als Mitarbeiter. Warenkorb mit einem Gerät, Daumen tippt auf „Jetzt bestellen“.
+      sagt: Ein Mitarbeiter bestellt ein Handy. Was passiert zwischen diesem Button und dem Bestand im Lager?
+  - id: shorts-4-2
+    settings:
+      zeit: 8–16
+      aufnahme: Die Bestellseite erscheint ohne weißes Neuladen. Zoom auf die Meldung oben.
+      sagt: Die Seite wechselt, ohne neu zu laden. Das macht Turbo, eine kleine Bibliothek von Rails. Der Button ist ein normales Formular.
+  - id: shorts-4-3
+    settings:
+      zeit: 16–26
+      aufnahme: 'Editor, <code>config/routes.rb</code>, Zeile 11 markieren: <code>resource :checkout, only: :create</code>.'
+      sagt: 'Erst die Route. Diese eine Zeile sagt: Ein POST auf <code>/checkout</code> geht an den <code>CheckoutsController</code>, Methode <code>create</code>. Das steht nirgends ausdrücklich, das ist Konvention.'
+  - id: shorts-4-4
+    settings:
+      zeit: 26–36
+      aufnahme: <code>app/controllers/checkouts_controller.rb</code>, ganze Datei, sie ist acht Zeilen lang. Zoom auf <code>Current.user.check_out</code>.
+      sagt: Der Controller ruft eine Methode am Mitarbeiter auf und leitet weiter. Wenn etwas nicht geht, zeigt er den Grund. Mehr tut er nicht.
+  - id: shorts-4-5
+    settings:
+      zeit: 36–46
+      aufnahme: <code>app/models/user.rb</code>, Zeilen 17 bis 22 markieren.
+      sagt: <code>check_out</code> legt in einer Transaktion die Bestellung an und leert den Warenkorb. Vom Bestand steht hier nichts.
+  - id: shorts-4-6
+    settings:
+      zeit: 46–56
+      aufnahme: '<code>app/models/order_item.rb</code>, Zeile 5 markieren: <code>after_create { product.decrement!(...) }</code>. Daneben <code>app/models/order.rb</code>, Zeile 8: <code>validate :items_in_stock</code>.'
+      sagt: Der Bestand sinkt im Model der Bestellposition, per Callback. Ob genug da ist, prüft eine Validierung an der Bestellung.
+  - id: shorts-4-7
+    settings:
+      zeit: 56–68
+      aufnahme: 'Split: links Browser-Kasse, rechts die Verwaltung „Bestelltests“ mit dem Schritt „Bestand ist gesunken“.'
+      sagt: Warum dort? Weil die Regel dann für jeden Weg gilt. Für die Kasse, für den Bestelltest, für die Konsole. Niemand kann sie vergessen.
+  - id: shorts-4-8
+    settings:
+      zeit: 68–78
+      aufnahme: Wieder <code>order_item.rb</code>, Zeile 5, dann Schnitt auf den Avatar allein.
+      sagt: 'Kritiker nennen das Magie: Wer den Controller liest, sieht nicht, dass der Bestand sinkt. Das stimmt. Man muss wissen, wo Rails sucht.'
+  - id: shorts-4-9
+    settings:
+      zeit: 78–80
+      aufnahme: Schlussbild ohne Adresse. Der Link steht unter dem Video, die Adresse wird nicht gesprochen.
+      sagt: Der ganze Weg steht im Text, der Link steht unter dem Video. Im nächsten Video findet der Administrator heraus, warum Bestellen hängt.
+- id: shorts-5
+  type: drehbuch
+  column: full
+  settings:
+    nummer: '3'
+    name: Troubleshooting über MCP
+    titel: Bestellen hängt. Was sagt der Shop?
+    ziel: Ein Administrator findet mit seinem KI-Agenten heraus, warum Bestellen hängt, behebt es mit Freigabe und weist nach, dass es wieder geht.
+    laenge: etwa 90 s
+    schluss: Link auf <code>/varianten/zwei/</code>.
+  blocks:
+  - id: shorts-5-1
+    settings:
+      zeit: 0–7
+      aufnahme: 'Terminal mit dem Agenten. Der Administrator tippt: „In SHOP-142 schreibt Jana Peters, dass Bestellen hängt. Stimmt das, und ist der Server ok?“'
+      sagt: 'Ein Ticket: Bestellen hängt. Der Administrator fragt seinen KI-Agenten. Er öffnet dafür keine Oberfläche.'
+  - id: shorts-5-2
+    settings:
+      zeit: 7–15
+      aufnahme: Jira-Ticket SHOP-142 im Agenten, Zoom auf „Bestellen hängt“. Einblendung „nachgestellt“.
+      sagt: Der Agent liest das Ticket. Jira ist hier nachgestellt.
+  - id: shorts-5-3
+    settings:
+      zeit: 15–25
+      aufnahme: Selenium-Zentrale, Einblendung „nachgestellt“. Zoom auf den roten Schritt „Bestellung abschicken“.
+      sagt: 'Die Selenium-Zentrale sagt: Bestellung abschicken ist rot. Warum, sagt sie nicht. Auch sie ist nachgestellt.'
+  - id: shorts-5-4
+    settings:
+      zeit: 25–33
+      aufnahme: CheckMK, Einblendung „nachgestellt“. Host grün, CPU und Speicher unauffällig.
+      sagt: 'CheckMK sagt: Der Host ist gesund. Auch das stimmt. Nur hilft es nicht.'
+  - id: shorts-5-5
+    settings:
+      zeit: 33–45
+      aufnahme: 'Tool-Aufruf <code>shop_health</code> klappt auf. Zoom auf „Schreiben, eine Zeile: [N ms]“ und „Laufender Import“. Dann <code>run_order_test</code>: „langsam, [N ms]“.'
+      sagt: Dann fragt der Agent den Shop selbst, über MCP. Seiten antworten schnell, aber eine Zeile zu schreiben dauert Sekunden. Der Bestelltest braucht [N] Millisekunden.
+  - id: shorts-5-6
+    settings:
+      zeit: 45–53
+      aufnahme: '<code>list_imports</code>, Zoom auf die Zeile: „läuft seit 07:25“, „1.000.000 Zeilen“, darunter die Importe der letzten Nächte mit je 13 Zeilen.'
+      sagt: 'Der Grund: Seit 07:25 liest ein Import eine Million Zeilen. Sonst schickt der Lieferant 13. Solange er schreibt, warten alle anderen.'
+  - id: shorts-5-7
+    settings:
+      zeit: 53–60
+      aufnahme: <code>import_changes</code>, Tabelle mit Gerät, Feld, Vorher, Jetzt. Zoom auf einen Mitarbeiterpreis, der jetzt der UVP ist.
+      sagt: Der Shop zeigt auch, was der Import geändert hat. Mitarbeiterpreise stehen jetzt auf dem vollen Preis.
+  - id: shorts-5-8
+    settings:
+      zeit: 60–68
+      aufnahme: 'Der Agent fragt: „Soll ich Import [N] stoppen?“ Der Administrator tippt „Ja“. Freigabe-Dialog des Clients, dann <code>stop_import</code>.'
+      sagt: Der Agent fragt, bevor er stoppt. Der Administrator gibt frei.
+  - id: shorts-5-9
+    settings:
+      zeit: 68–75
+      aufnahme: Freigabe für das erneute Einlesen, dann der Aufruf. Zoom auf die Datei der letzten Nacht.
+      sagt: Dann liest der Agent die gute Datei von letzter Nacht noch einmal ein, auch das nach Freigabe. Die Preise stimmen wieder.
+  - id: shorts-5-10
+    settings:
+      zeit: 75–82
+      aufnahme: '<code>run_order_test</code>: „grün in [N ms]“. Schnitt auf die Selenium-Zentrale, „Bestellung abschicken“ grün.'
+      sagt: 'Der Beweis: Der Bestelltest ist grün, in [N] Millisekunden. Auch Selenium ist wieder grün.'
+  - id: shorts-5-11
+    settings:
+      zeit: 82–88
+      aufnahme: 'Nachgestelltes Jira: Antwort an Jana Peters, Nachbetrachtung als Kommentar, Folge-Tickets. Kurz die Seite „KI-Aktivität“ mit jedem Aufruf.'
+      sagt: Zum Schluss schreibt der Agent Jana, die Nachbetrachtung und die Folge-Tickets. Jeder Schritt steht in der KI-Aktivität des Shops.
+  - id: shorts-5-12
+    settings:
+      zeit: 88–90
+      aufnahme: Schlussbild ohne Adresse. Der Link steht unter dem Video, die Adresse wird nicht gesprochen.
+      sagt: Wie das gebaut ist, steht im Text, der Link steht unter dem Video. Im nächsten Video zeige ich, wie der Code aussieht und wer ihn prüft.
+- id: shorts-6
+  type: drehbuch
+  column: full
+  settings:
+    nummer: '4'
+    name: Code und Konventionen
+    titel: Kurze Dateien, und wer sie prüft
+    ziel: 'Zeigen, wie der Code aussieht und was ihn prüft: kurze Dateien, RuboCop, Brakeman und die Tests in CI.'
+    laenge: etwa 60 s
+    schluss: Link auf <code>/varianten/drei/</code>.
+  blocks:
+  - id: shorts-6-1
+    settings:
+      zeit: 0–8
+      aufnahme: 'Editor, Dateibaum von <code>app/</code> aufgeklappt: <code>models</code>, <code>controllers</code>, <code>tools</code>, <code>views</code>.'
+      sagt: So sieht ein Rails-Projekt aus. Wo ein Model liegt, wo ein Controller, das legt Rails fest.
+  - id: shorts-6-2
+    settings:
+      zeit: 8–18
+      aufnahme: <code>app/models/order.rb</code> in voller Länge, ohne zu scrollen.
+      sagt: 'Die Bestellung hat 38 Zeilen: Status, Regeln, Mail, Rückbuchung. Eine Datei passt auf einen Bildschirm.'
+  - id: shorts-6-3
+    settings:
+      zeit: 18–28
+      aufnahme: <code>app/tools/stop_import_tool.rb</code>. Zoom auf die Beschreibung „Frag vorher den Menschen“ und auf <code>import.stop!</code>.
+      sagt: Ein Tool für den KI-Agenten hat 17 Zeilen. Es rechnet nichts selbst. Es ruft dieselbe Methode wie der Button in der Verwaltung.
+  - id: shorts-6-4
+    settings:
+      zeit: 28–38
+      aufnahme: 'Terminal: <code>bin/rubocop</code>, die Ausgabe „no offenses detected“. Dann <code>bin/brakeman</code>, „No warnings found“.'
+      sagt: Den Stil prüft RuboCop, mit den Regeln, die Rails mitbringt. Brakeman sucht nach Sicherheitslücken im Code.
+  - id: shorts-6-5
+    settings:
+      zeit: 38–48
+      aufnahme: 'Terminal: <code>bin/ci</code> läuft durch, Schritt für Schritt grün. Zoom auf „Tests: Rails“ mit [N] Tests.'
+      sagt: '<code>bin/ci</code> macht alles auf einmal: Stil, Gem-Audit, Brakeman, die Tests. Typen prüft niemand vorher. Das tun die Tests, oder keiner.'
+  - id: shorts-6-6
+    settings:
+      zeit: 48–56
+      aufnahme: 'GitHub Actions: der Deploy-Workflow, Zoom auf den Schritt „Require a green CI run of this commit“.'
+      sagt: Ausgerollt wird nur ein Commit, dessen CI grün ist.
+  - id: shorts-6-7
+    settings:
+      zeit: 56–60
+      aufnahme: Schlussbild ohne Adresse. Der Link steht unter dem Video, die Adresse wird nicht gesprochen.
+      sagt: Drei Dateien, gelesen von drei Entwicklern, stehen im Text, der Link steht unter dem Video. Im nächsten Video zeige ich, worauf der Shop läuft.
+- id: shorts-7
+  type: drehbuch
+  column: full
+  settings:
+    nummer: '5'
+    name: AWS in 45 Sekunden
+    titel: Ein Server, zwei Container, eine Datei
+    ziel: 'Die ganze Infrastruktur in 45 Sekunden: CloudFront, eine EC2-Instanz, zwei Container, SQLite, die Preview-Sperre und die Kosten.'
+    laenge: etwa 45 s
+    schluss: Link auf <code>/varianten/eins/#komplex</code>.
+  blocks:
+  - id: shorts-7-1
+    settings:
+      zeit: 0–7
+      aufnahme: 'Schaubild, von links nach rechts aufgebaut: Browser, CloudFront, EC2-Instanz.'
+      sagt: Der Shop läuft auf AWS in Frankfurt. Vorn steht CloudFront.
+  - id: shorts-7-2
+    settings:
+      zeit: 7–15
+      aufnahme: <code>infra/network.tf</code>, Zoom auf die Regel für Port 80. Im Schaubild eine Linie nur von CloudFront zur Instanz.
+      sagt: Die Instanz hat einen offenen Port, und den erreicht nur CloudFront. Dazu prüft der Shop einen Header, den nur diese Distribution schickt.
+  - id: shorts-7-3
+    settings:
+      zeit: 15–24
+      aufnahme: <code>compose.production.yaml</code>, Zoom auf <code>app</code> und <code>jobs</code>. Im Schaubild zwei Kästen in der Instanz.
+      sagt: Auf einem t3.small laufen zwei Container aus einem Image. Einer für die Seiten, einer für Jobs wie Importe und Lasttests.
+  - id: shorts-7-4
+    settings:
+      zeit: 24–31
+      aufnahme: Im Schaubild ein Volume unter beiden Containern, beschriftet „SQLite“.
+      sagt: Die Datenbank ist eine SQLite-Datei auf einem Volume. Einen Datenbank-Server gibt es nicht.
+  - id: shorts-7-5
+    settings:
+      zeit: 31–38
+      aufnahme: <code>infra/edge.tf</code>, Zoom auf <code>preview_gate</code>. Dann ein Browser ohne Cookie, der nicht hereinkommt.
+      sagt: Solange die Seite nicht geteilt ist, kommt nur herein, wer einmal den Preview-Link geöffnet hat. Agenten erreichen <code>/mcp</code> mit ihrem eigenen Token.
+  - id: shorts-7-6
+    settings:
+      zeit: 38–44
+      aufnahme: <code>infra/budget.tf</code>, dann die AWS-Kostenübersicht mit [N $] im Monat.
+      sagt: Das kostet [N] Dollar im Monat. Ab 30 Dollar im Monat oder 3 am Tag kommt eine Mail.
+  - id: shorts-7-7
+    settings:
+      zeit: 44–45
+      aufnahme: Schlussbild ohne Adresse. Der Link steht unter dem Video, die Adresse wird nicht gesprochen.
+      sagt: Mehr steht im Text, der Link steht unter dem Video.

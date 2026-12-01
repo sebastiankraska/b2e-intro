@@ -1,0 +1,92 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: ablauf
+sections:
+- id: zwei_ablauf-1
+  type: kopf
+  column: full
+  settings:
+    kick: Der Ablauf
+    titel: Sechs Fragen, ein Import zu viel
+    lead: So läuft die KI-Demo. Die Antworten des Shops sind echt aufgenommen. Jira, GitHub, die Fragen und die Sätze des Agenten sind nachgestellt.
+  blocks: []
+- id: zwei_ablauf-2
+  type: platzhalter
+  column: full
+  settings:
+    art: KI-Demo, eingebettet
+    variante: demo
+    text: "<p><b>Die KI-Demo „Der Mitarbeitershop ist extrem langsam“:</b> ein abgespielter Chat, der aussieht wie ein Coding-Agent. Fragen als Chips, Tool-Aufrufe zum Aufklappen, die Karten des Shops in Nordfunks Farben. CheckMK und die Selenium-Zentrale sind ausgegraut: Sie wären zuständig, haben aber keinen MCP-Server.</p>"
+  blocks: []
+- id: zwei_ablauf-3
+  type: tabelle
+  column: full
+  settings:
+    spalte1: Der Administrator fragt
+    spalte2: Der Agent ruft
+    spalte3: Der Shop antwortet
+  blocks:
+  - id: zwei_ablauf-3-1
+    settings:
+      a: Ist da was dran?
+      b: "<code>shop_health</code>"
+      c: "„Auffällig: Import 1 läuft seit 1 Minute und hält Warenkorb und Bestellungen auf.“"
+  - id: zwei_ablauf-3-2
+    settings:
+      a: "↳ gleich danach"
+      b: "<code>run_order_test</code>"
+      c: "„Bestelltest 1: grün in 6997 ms.“ Normal sind es Millisekunden."
+  - id: zwei_ablauf-3-3
+    settings:
+      a: Haben wir gestern was ausgerollt?
+      b: GitHub, nachgestellt
+      c: Ein Tippfehler und eine Mail. Beides schreibt nichts in die Datenbank.
+  - id: zwei_ablauf-3-4
+    settings:
+      a: Was läuft da gerade?
+      b: "<code>list_imports</code>"
+      c: "„48.000 / 1.000.000“ Zeilen. Der Lieferant schickt sonst 13."
+  - id: zwei_ablauf-3-5
+    settings:
+      a: "↳ gleich danach"
+      b: "<code>recent_errors</code>"
+      c: "„Keine Fehler.“ Die Anfragen scheitern nicht, sie warten."
+  - id: zwei_ablauf-3-6
+    settings:
+      a: Ja, stopp ihn.
+      b: "<code>stop_import</code>"
+      c: "„Import 1 … wurde nach 1 Minute gestoppt“"
+  - id: zwei_ablauf-3-7
+    settings:
+      a: Beweis es mir.
+      b: "<code>run_order_test</code>, <code>run_load_test</code>"
+      c: "„grün in 33 ms“. Lasttest: 100 Aufrufe, p95 83 ms, 0 Fehler."
+  - id: zwei_ablauf-3-8
+    settings:
+      a: Schließ das Ticket.
+      b: Jira, nachgestellt
+      c: Nachbetrachtung als Kommentar, zwei Folge-Tickets.
+- id: zwei_ablauf-lasttest
+  type: platzhalter
+  column: full
+  hidden: false
+  settings:
+    art: Screenshot · Handy
+    variante: normal
+    text: "<p><b>Seite:</b> Verwaltung · Lasttests (<code>/admin/lasttests</code>), als Administrator.<br><b>Ansicht:</b> Handy, 390 px, hochkant.</p><p><b>Zustand:</b> Ein Lasttest läuft, etwa zur Hälfte: der Fortschrittsbalken halb gefüllt, darunter „Das Ergebnis erscheint hier von selbst.“ Darunter der Lasttest davor mit seiner Tabelle.</p><p><b>Hervorheben:</b> den Fortschrittsbalken und die Einstellungen „10 s · 10 Aufrufe/s · 1 Bestellung/s“.</p>"
+  blocks: []
+- id: zwei_ablauf-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Bestellen hing. Welches Tool konnte sagen, warum?
+    a: CheckMK. Es überwacht den Server und meldet, wenn etwas nicht stimmt.
+    b: Die Selenium-Zentrale. Ihr Test „Bestellung abschicken“ war rot.
+    c: Der Shop selbst, über MCP.
+    richtig: c
+    warum: CheckMK sah einen gesunden Host, Selenium nur einen roten Schritt ohne Grund. Erst <code>shop_health</code> und <code>list_imports</code> zeigten, dass Schreiben Sekunden dauert und ein Import mit 1.000.000 Zeilen läuft. CheckMK und Selenium sind in der Demo nachgestellt.
+    tipp: Beide sahen, dass etwas nicht stimmt. Wer wusste, was gerade in die Datenbank schreibt?
+  blocks: []

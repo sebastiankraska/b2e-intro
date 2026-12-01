@@ -1,0 +1,83 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: agent
+sections:
+- id: eins_agent-1
+  type: kopf
+  column: full
+  settings:
+    kick: Frage 3 · KI-Tool
+    titel: Was, wenn der Administrator nur noch fragt?
+    lead: Der Shop ist auch ein MCP-Server. Über das Model Context Protocol ruft ein KI-Agent dieselben Models auf wie die Seiten im Browser, mit den Rechten des Administrators, der fragt.
+  blocks: []
+- id: eins_agent-2
+  type: code
+  column: full
+  settings:
+    titel: Welche Tools der Agent bekommt
+    code: |-
+      # The shop as an MCP server, reached over HTTP (McpController). It is the
+      # administrator's: their agent runs the shop with these tools. Employees shop in the browser.
+      module ShopServer
+        TOOLS = [
+          ShopHealthTool, RecentErrorsTool, ListImportsTool, ImportChangesTool, StopImportTool, UndoImportTool,
+          RunOrderTestTool, RunLoadTestTool, LoadTestResultTool,
+          ListAllOrdersTool, UpdateOrderStatusTool, ListLowStockTool
+        ]
+
+        # Locally and in tests, every answer is checked against its tool's output schema.
+        CONFIGURATION = MCP::Configuration.new(validate_tool_call_results: Rails.env.local?)
+
+        def self.build = MCP::Server.new(name: "nordfunk", tools: TOOLS, configuration: CONFIGURATION)
+      end
+    datei: <a href="shop:app/tools/shop_server.rb">app/tools/shop_server.rb</a>
+    text: 'Zwölf Tools, alle für den Administrator: Zustand, Fehler, Importe, Bestell- und Lasttest, Bestellungen, Bestand. Mitarbeiter kaufen im Browser ein, über MCP arbeitet nur die Verwaltung. Jeder Aufruf landet im Audit-Log „KI-Aktivität“.'
+  blocks: []
+- id: eins_agent-aktivitaet
+  type: platzhalter
+  column: full
+  hidden: false
+  settings:
+    art: Screenshot · Desktop
+    variante: normal
+    text: "<p><b>Seite:</b> Verwaltung · KI-Aktivität (<code>/admin/ki-aktivitaet</code>), als Administrator.<br><b>Ansicht:</b> Desktop, 1280 px.</p><p><b>Zustand:</b> Direkt nach der KI-Demo: die Aufrufe des Agenten von <code>shop_health</code> bis zum letzten <code>run_order_test</code>, mit Zeit, Wer und Dauer.</p><p><b>Hervorheben:</b> die Zeile mit <code>stop_import</code> und ihrem Argument <code>import_id</code>.</p>"
+  blocks: []
+- id: eins_agent-3
+  type: platzhalter
+  column: full
+  settings:
+    art: KI-Demo, eingebettet
+    variante: demo
+    text: "<p><b>Der Incident „Der Mitarbeitershop ist extrem langsam“ als abgespielter Chat.</b> Der Agent liest ein Ticket, findet einen Import mit 1.000.000 Zeilen statt 13, stoppt ihn nach Rückfrage und weist mit Bestelltest und Lasttest nach, dass es wieder geht. Die Antworten des Shops sind echt aufgenommen, Jira und GitHub sind nachgestellt.</p>"
+  blocks: []
+- id: eins_agent-4
+  type: text
+  column: left
+  settings:
+    stil: normal
+    titel: Was die Aufnahme zeigt
+    text: "<p>Während der Import lief, brauchte der Bestelltest 6.997 ms. Nach dem Stopp waren es 33 ms. Der Lasttest danach: 100 Seitenaufrufe in 10 Sekunden, p95 bei 83 ms, kein Fehler.</p><p>Die meisten Tools haben unter 20 Zeilen. Sie rufen nur Methoden auf, die es für die Verwaltung im Browser ohnehin gibt.</p>"
+  blocks: []
+- id: eins_agent-5
+  type: platzhalter
+  column: right
+  settings:
+    art: Short · KI-Avatar
+    variante: hoch
+    text: "<p><b>„Der Administrator meldet sich nicht an“,</b> 45 Sekunden. Der Avatar erzählt, daneben läuft der Chat der KI-Demo im Zeitraffer. Letztes Bild: die Liste „KI-Aktivität“ mit jedem Schritt des Agenten.</p>"
+  blocks: []
+- id: eins_agent-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Der Agent fragt den Shop über MCP nach seinem Zustand. Woher kommt die Antwort?
+    a: Aus einer eigenen Schicht für KI, die die Datenbank selbst abfragt.
+    b: Aus einer REST-API mit OpenAPI-Schema, die das Tool aufruft.
+    c: Aus demselben Model, das auch die Seite „Zustand“ der Verwaltung zeigt.
+    richtig: c
+    warum: "<code>ShopHealthTool</code> ruft <code>ShopHealth.new</code> auf und gibt dessen Satz und Tabelle weiter. Die Seite „Zustand“ zeigt dieselben Zeilen, das Tool selbst rechnet nichts."
+    tipp: Im Tool steht weder SQL noch eine Adresse. Was ruft es also auf?
+  blocks: []

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+private_paths=$(git ls-files -- private)
+if [ -n "$private_paths" ]; then
+  echo "Remove tracked private paths before continuing." >&2
+  exit 1
+fi

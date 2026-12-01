@@ -1,0 +1,4 @@
+<div class="scroll"><table class="stack" style="margin-top:0"><thead><tr><%= a.field :th, "spalte1" %><%= a.field :th, "spalte2" %><%= a.field :th, "spalte3" %></tr></thead><tbody>
+<% a.blocks.each do |b| %><tr<%= b.attributes %>><%= b.field :td, "a" %><%= b.field :td, "b" %><%= b.field :td, "c" %></tr>
+<% end %>
+</tbody></table></div>

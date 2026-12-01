@@ -1,0 +1,34 @@
+<% if Bridgetown.env.development? %>
+<script>
+// Bridgetown's live reload, except inside the editor: there the editor decides when the page
+// reloads, so a rebuild never throws away what somebody is typing.
+(() => {
+  const inEditor = window.parent !== window && new URLSearchParams(location.search).has("editor")
+  let lastmod = 0
+  const connect = () => {
+    const source = new EventSource("<%= File.join(site.base_path, "/_bridgetown/live_reload") %>")
+    source.addEventListener("message", (event) => {
+      const newmod = Number(event.data)
+      const changed = event.data === "reloaded!" || (lastmod > 0 && newmod > lastmod)
+      if (newmod > 0) lastmod = newmod
+      if (!changed) return
+      if (inEditor) window.parent.postMessage({ editor: "rebuilt" }, location.origin)
+      else location.reload()
+    })
+    source.addEventListener("builderror", (event) => {
+      if (inEditor) window.parent.postMessage({ editor: "builderror", message: JSON.parse(event.data) }, location.origin)
+      else console.error(JSON.parse(event.data))
+    })
+    source.onerror = () => { source.close(); setTimeout(() => { source = connect() }, 2000) }
+    return source
+  }
+  // A browser keeps only six connections to one address. A tab in the background lets go of
+  // its own, so many open tabs never block the next page.
+  let source = connect()
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) source.close()
+    else source = connect()
+  })
+})()
+</script>
+<% end %>

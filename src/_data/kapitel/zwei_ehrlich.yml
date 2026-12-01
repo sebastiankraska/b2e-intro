@@ -1,0 +1,79 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: ehrlich
+sections:
+- id: zwei_ehrlich-1
+  type: kopf
+  column: full
+  settings:
+    kick: Was der Fehler verrät
+    titel: Die Einfachheit hat den Incident erst möglich gemacht
+    lead: Eine Datei als Datenbank, ein Server. Das macht den Shop leicht zu verstehen. Und anfällig für genau diesen Fehler.
+  blocks: []
+- id: zwei_ehrlich-2
+  type: karten
+  column: full
+  settings:
+    titel: Ehrlich gesagt
+    zusatz: ''
+  blocks:
+  - id: zwei_ehrlich-2-1
+    settings:
+      titel: Ein Schreiber
+      text: "<p>Mit einer Datenbank mit eigenem Server, etwa PostgreSQL, hätte der Import andere Schreiber nicht so pauschal aufgehalten. Sie wäre aber ein zweiter Dienst, den man betreiben, sichern und aktualisieren muss.</p>"
+  - id: zwei_ehrlich-2-2
+    settings:
+      titel: Ein Tool meldet nur, woran jemand gedacht hat
+      text: <p>Der Agent hat den Import gefunden, weil <code>shop_health</code> ihn <a href="shop:app/models/shop_health.rb">nennt</a>. Dass ein laufender Import Bestellungen aufhält, hat ein Mensch in diesen Satz geschrieben. Ohne ihn hätte der Agent länger gesucht.</p>
+  - id: zwei_ehrlich-2-3
+    settings:
+      titel: Nachgestellt ist nachgestellt
+      text: "<p>Echt sind nur die Aufrufe des Nordfunk-Shops. Jira, GitHub, die Fragen und die Sätze des Agenten stehen in einer YAML-Datei. Ein echter Agent kann anders antworten.</p>"
+  - id: zwei_ehrlich-2-4
+    settings:
+      titel: Ein kleiner Schönheitsfehler
+      text: "<p>In der Aufnahme melden auch die lesenden Tools <code>destructiveHint: true</code>. Der Shop setzt nur <code>read_only_hint</code>, den Rest füllt das Gem mit den Standardwerten von MCP. Laut Spezifikation zählt der Wert nur bei Tools, die schreiben. Schön ist es trotzdem nicht.</p>"
+- id: zwei_ehrlich-3
+  type: gespraech
+  column: full
+  settings: {}
+  blocks:
+  - id: zwei_ehrlich-3-1
+    settings:
+      sprecher: java
+      text: In Spring gäbe es dafür Spring Boot Actuator, Micrometer und ein Grafana-Dashboard. Warum ein eigenes Tool?
+  - id: zwei_ehrlich-3-2
+    settings:
+      sprecher: ruby
+      text: Das Dashboard zeigt Kurven. <code>shop_health</code> gibt einen Satz und eine Tabelle zurück, die der Agent lesen kann. Das eine schließt das andere nicht aus.
+  - id: zwei_ehrlich-3-3
+    settings:
+      sprecher: ts
+      text: Mit dem TypeScript-SDK von MCP würde ich das Schema mit Zod schreiben und hätte die Typen im Editor.
+  - id: zwei_ehrlich-3-4
+    settings:
+      sprecher: ruby
+      text: Hier ist das Schema ein Ruby-Hash, Typen im Editor gibt es nicht. Lokal und in den Tests prüft das SDK jede Antwort gegen ihr Schema, in Produktion nicht.
+  - id: zwei_ehrlich-3-5
+    settings:
+      sprecher: java
+      text: Spring AI kann inzwischen auch MCP. Eine Methode mit <code>@Tool</code>, dazu der Server-Starter.
+  - id: zwei_ehrlich-3-6
+    settings:
+      sprecher: ruby
+      text: 'Dann sieht es bei allen dreien ähnlich aus: eine Beschreibung, ein Schema, eine Methode. Der Unterschied liegt eher darin, wie viel hinter der Methode steht.'
+- id: zwei_ehrlich-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Warum fand der Agent den Import so schnell?
+    a: Er hat die Logs des Servers durchsucht und das Muster erkannt.
+    b: MCP meldet laufende Hintergrundjobs von selbst an jeden Agenten.
+    c: Jemand hatte in den Shop geschrieben, dass ein laufender Import andere Schreiber aufhält.
+    richtig: c
+    warum: "<code>shop_health</code> nennt den laufenden Import in seiner Tabelle, und die Beschreibung von <code>list_imports</code> sagt: „Während ein Import einen Block schreibt, wartet jeder andere, der schreiben will.“ Ohne diese Sätze hätte der Agent länger gesucht."
+    tipp: Ein Tool meldet nur, woran jemand gedacht hat.
+  blocks: []

@@ -1,0 +1,2 @@
+<% pages = { "/" => "Entwurf", "/varianten/" => "Varianten", "/varianten/eins/" => "1 · Die Frage", "/varianten/zwei/" => "2 · Der Incident", "/varianten/drei/" => "3 · Erster Kontakt", "/shorts/" => "Shorts" } %>
+<nav aria-label="Varianten"><div class="wrap"><% pages.each do |path, name| %><a href="<%= relative_url path %>"<%= ' aria-current="page"'.html_safe if path == aktiv %>><%= name %></a><% end %></div><button class="theme" type="button" data-theme-toggle hidden>Auto</button></nav>

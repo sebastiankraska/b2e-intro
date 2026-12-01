@@ -1,0 +1,85 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: shop
+sections:
+- id: entwurf_shop-1
+  type: kopf
+  column: full
+  settings:
+    kick: 1 · Der Shop
+    titel: Ein Shop, eine Verwaltung, ein Agent
+    lead: Mitarbeiter kaufen Handys und Tablets. Der Betrag wird mit dem Gehalt verrechnet. Eine Bezahlung gibt es nicht, und keine Kaufregel außer dem Bestand.
+  blocks: []
+- id: entwurf_shop-2
+  type: karten
+  column: full
+  settings:
+    titel: Drei Wege hinein
+    zusatz: ''
+  blocks:
+  - id: entwurf_shop-2-1
+    settings:
+      titel: Mitarbeiter
+      text: "<p>Im Browser, meist am Handy: Geräte ansehen, in den Warenkorb legen, bestellen, Bestellungen verfolgen und stornieren. Eine Mail kommt, wenn eine Bestellung eingegangen ist, und eine, wenn ein Gerät wieder da ist.</p>"
+  - id: entwurf_shop-2-2
+    settings:
+      titel: Verwaltung
+      text: "<p>Auch im Browser: Produkte pflegen, Bestellungen versenden. Dazu sieben Seiten über den Betrieb: Zustand, Importe, Bestand, Bestellungen, Bestelltests, Lasttests und KI-Aktivität.</p>"
+  - id: entwurf_shop-2-3
+    settings:
+      titel: Der KI-Agent des Administrators
+      text: "<p>Über MCP, ohne Browser. Er bekommt 12 Tools und ruft damit dieselben Models auf wie die Seiten der Verwaltung. Jeder Aufruf steht danach unter „KI-Aktivität“.</p>"
+- id: entwurf_shop-3
+  type: galerie
+  column: full
+  settings:
+    hinweis: Screenshots · wischen oder scrollen
+    art: Screenshot
+    label: Galerie mit Screenshots aus Shop und Verwaltung
+  blocks:
+  - id: entwurf_shop-3-1
+    settings:
+      titel: Startseite, Handy
+      text: Kacheln Smartphones und Tablets, darunter „Hier sparst du am meisten“
+  - id: entwurf_shop-3-2
+    settings:
+      titel: Warenkorb, Handy
+      text: zwei Geräte, die Summe und der Button „Jetzt bestellen“
+  - id: entwurf_shop-3-3
+    settings:
+      titel: Verwaltung · Zustand
+      text: dieselbe Tabelle, die der Agent über shop_health bekommt
+  - id: entwurf_shop-3-4
+    settings:
+      titel: Verwaltung · KI-Aktivität
+      text: jeder Tool-Aufruf des Agenten, mit Zeit und Dauer
+- id: entwurf_shop-4
+  type: text
+  column: left
+  settings:
+    stil: normal
+    titel: Wo er läuft
+    text: '<p>Auf AWS in Frankfurt, hinter CloudFront. Eine EC2-Instanz vom Typ t3.small, also 2 vCPU und 2 GB Speicher, startet zwei Container aus einem Image: die Applikation und ihre Jobs. Die Datenbank ist SQLite, eine Datei auf einem Volume. Einen Datenbank-Server gibt es nicht. Die ganze Infrastruktur steht als Code im Repo, <a href="shop:infra/README.md">infra/README.md</a>.</p><p>Wer sich umsehen will: Der Shop liegt auf derselben Domain wie diese Seite, <a href="/">zur Startseite</a>.</p>'
+  blocks: []
+- id: entwurf_shop-5
+  type: platzhalter
+  column: right
+  settings:
+    art: Diagramm
+    variante: normal
+    text: "<p><b>Aufbau:</b> Browser und KI-Agent → CloudFront → eine EC2-Instanz, t3.small → zwei Container aus einem Image: <code>app</code> und <code>jobs</code> → SQLite-Dateien und Bilder auf einem Volume.</p><p>Als HTML und CSS, wie die Diagramme der Hauptseite.</p>"
+  blocks: []
+- id: entwurf_shop-frage
+  type: frage
+  column: full
+  settings:
+    frage: Was läuft vom Shop in Produktion?
+    a: Die Applikation, ein Datenbank-Server und ein Redis für die Jobs.
+    b: Zwei Container aus einem Image auf einem Host. Die Datenbank ist eine Datei.
+    c: Ein einziger Prozess. Die Jobs laufen als Threads im Webserver.
+    richtig: b
+    warum: "<code>compose.production.yaml</code> startet <code>app</code> und <code>jobs</code> aus demselben Image auf einer EC2-Instanz. Die SQLite-Dateien liegen auf einem Volume, einen Datenbank-Server gibt es nicht."
+    tipp: SQLite ist eine Datei, kein Server. Und ein Lasttest soll nicht mit den Seiten konkurrieren, die er misst.
+  blocks: []

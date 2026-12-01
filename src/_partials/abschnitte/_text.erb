@@ -1,0 +1,10 @@
+<% case a["stil"] %>
+<% when "kasten" %>
+<div class="minute"><%= a.field :h2, "titel" %><%= a.field :div, "text" %></div>
+<% when "notiz" %>
+<%= a.field :p, "titel", class: "note" %><%= a.field :div, "text", class: "note" %>
+<% when "fussnote" %>
+<%= a.field :footer, "text", class: "end" %>
+<% else %>
+<div class="prose"><%= a.field :h3, "titel" %><%= a.field :div, "text" %></div>
+<% end %>

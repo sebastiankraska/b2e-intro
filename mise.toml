@@ -1,0 +1,7 @@
+# Makes plain `ruby`, `bundle`, `npm` and `bin/bridgetown` use these versions here.
+[tools]
+ruby = "4.0.10"
+node = "26.13.1"
+
+[env]
+BRIDGETOWN_PORT = "4100"   # 4000 is often taken by other local tools

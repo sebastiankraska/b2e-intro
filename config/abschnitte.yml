@@ -1,0 +1,251 @@
+# The kinds of section a chapter is made of. Each type has a template in
+# src/_partials/abschnitte/_<type>.erb and the fields listed here.
+#
+# Field kinds:
+#   text    plain text
+#   inline  text with bold, italic, code, quotes and links
+#   rich    paragraphs and lists, with the same inline formatting
+#   select  one of the listed options
+#   code    plain text that keeps its lines and spaces
+#
+# Links in texts are written as code:path#Lx-Ly, tree:path, shop:path#Lx-Ly (the new shop), /shop/path, #anchor or https://…
+# Every section also has a column: full, left or right. Sections next to each other
+# with left and right share two columns. A left after a right starts a new pair.
+hero:
+  name: Einstieg
+  pinned: true
+  fields:
+    - { id: titel, label: Titel, kind: inline, limit: 200 }
+    - { id: sub, label: Untertitel, kind: text, limit: 400 }
+    - { id: frage, label: Fragen, kind: text, limit: 300 }
+    - { id: ph_art, label: Art des Platzhalters, kind: text, limit: 40 }
+    - { id: ph_text, label: Platzhalter, kind: rich, limit: 1500 }
+  block:
+    name: Zahl
+    fields:
+      - { id: wert, label: Wert, kind: text, limit: 20 }
+      - { id: text, label: Beschriftung, kind: text, limit: 60 }
+
+kopf:
+  name: Kapitelkopf
+  fields:
+    - { id: kick, label: Kapitelzeile, kind: text, limit: 80 }
+    - { id: titel, label: Überschrift, kind: text, limit: 160 }
+    - { id: lead, label: Einleitung, kind: inline, limit: 800 }
+  sample:
+    kick: Kapitel
+    titel: Neue Überschrift
+    lead: Ein Satz, worum es geht.
+
+text:
+  name: Text
+  fields:
+    - id: stil
+      label: Stil
+      kind: select
+      options: { normal: Normal, kasten: Kasten, notiz: Notiz, fussnote: Fußnote }
+    - { id: titel, label: Überschrift, kind: text, limit: 160 }
+    - { id: text, label: Text, kind: rich, limit: 6000 }
+  sample:
+    stil: normal
+    titel: Neue Überschrift
+    text: <p>Neuer Absatz.</p>
+
+platzhalter:
+  name: Platzhalter
+  fields:
+    - { id: art, label: Art, kind: text, limit: 40 }
+    - id: variante
+      label: Variante
+      kind: select
+      options: { normal: Normal, short: Short, hoch: Short hoch, live: Live-Zahlen, demo: Demo eingebettet }
+    - { id: text, label: Beschreibung, kind: rich, limit: 2000 }
+  sample:
+    art: Screenshot
+    variante: normal
+    text: <p><b>Was zu sehen ist:</b> kurze Beschreibung.</p>
+
+galerie:
+  name: Galerie
+  fields:
+    - { id: hinweis, label: Hinweis, kind: text, limit: 120 }
+    - { id: art, label: Art, kind: text, limit: 40 }
+    - { id: label, label: Name für Screenreader, kind: text, limit: 120 }
+  block:
+    name: Bild
+    fields:
+      - { id: titel, label: Titel, kind: text, limit: 120 }
+      - { id: text, label: Beschreibung, kind: text, limit: 300 }
+  sample:
+    hinweis: Screenshots · wischen oder scrollen
+    art: Screenshot
+    label: Galerie mit Screenshots
+    blocks:
+      - { titel: Seite, text: was darauf zu sehen ist }
+
+gespraech:
+  name: Gespräch
+  fields: []
+  block:
+    name: Nachricht
+    limit: 30
+    fields:
+      - id: sprecher
+        label: Wer spricht
+        kind: select
+        options: { ruby: Ruby-Entwickler, java: Java-Entwickler, angular: Angular-Entwickler, ts: TypeScript-Entwickler }
+      - { id: text, label: Text, kind: inline, limit: 1200 }
+  sample:
+    blocks:
+      - { sprecher: java, text: Eine Frage? }
+      - { sprecher: ruby, text: Eine Antwort. }
+
+code:
+  name: Code-Ausschnitt
+  fields:
+    - { id: titel, label: Überschrift, kind: text, limit: 160 }
+    - { id: code, label: Code, kind: code, limit: 3000 }
+    - { id: datei, label: Datei, kind: inline, limit: 300 }
+    - { id: text, label: Erklärung, kind: inline, limit: 800 }
+  sample:
+    titel: Was der Code tut
+    code: "def total = items.sum(&:subtotal)"
+    datei: app/models/order.rb
+    text: Ein Satz dazu.
+
+karten:
+  name: Karten
+  fields:
+    - { id: titel, label: Überschrift, kind: text, limit: 120 }
+    - { id: zusatz, label: Zusatz, kind: text, limit: 160 }
+  block:
+    name: Karte
+    fields:
+      - { id: titel, label: Titel, kind: text, limit: 120 }
+      - { id: text, label: Text, kind: rich, limit: 3000 }
+      - { id: notiz, label: Notiz, kind: inline, limit: 400 }
+      - { id: zitat, label: Zitat, kind: text, limit: 400 }
+      - { id: quelle, label: Quelle des Zitats, kind: inline, limit: 300 }
+      - { id: ph_art, label: Art des Platzhalters, kind: text, limit: 40 }
+      - { id: ph_text, label: Platzhalter, kind: rich, limit: 1500 }
+  sample:
+    titel: Neue Gruppe
+    blocks:
+      - { titel: Neue Karte, text: <p>Text der Karte.</p> }
+
+fazit:
+  name: Fazit-Punkte
+  fields: []
+  block:
+    name: Punkt
+    fields:
+      - { id: titel, label: Titel, kind: text, limit: 120 }
+      - { id: text, label: Text, kind: inline, limit: 800 }
+  sample:
+    blocks:
+      - { titel: Neuer Punkt, text: Ein Satz dazu. }
+
+tabelle:
+  name: Tabelle
+  fields:
+    - { id: spalte1, label: Spalte 1, kind: text, limit: 60 }
+    - { id: spalte2, label: Spalte 2, kind: text, limit: 60 }
+    - { id: spalte3, label: Spalte 3, kind: text, limit: 60 }
+  block:
+    name: Zeile
+    limit: 30
+    fields:
+      - { id: a, label: Spalte 1, kind: inline, limit: 300 }
+      - { id: b, label: Spalte 2, kind: inline, limit: 300 }
+      - { id: c, label: Spalte 3, kind: inline, limit: 300 }
+  sample:
+    spalte1: Baustein
+    spalte2: Heute
+    spalte3: Was es bräuchte
+    blocks:
+      - { a: Neu, b: "", c: "" }
+
+inhalt:
+  name: Inhaltsverzeichnis
+  fields: []
+  block:
+    name: Eintrag
+    fields:
+      - { id: ziel, label: Ziel, kind: text, limit: 40 }
+      - { id: nummer, label: Nummer, kind: text, limit: 8 }
+      - { id: titel, label: Titel, kind: text, limit: 80 }
+      - { id: text, label: Beschreibung, kind: text, limit: 160 }
+  sample:
+    blocks:
+      - { ziel: "#fazit", nummer: "07", titel: Neuer Eintrag, text: worum es geht }
+
+weiter:
+  name: Überleitung
+  fields:
+    - { id: ziel, label: Ziel, kind: text, limit: 40 }
+    - { id: text, label: Text, kind: inline, limit: 400 }
+  sample:
+    ziel: "#fazit"
+    text: Ein Satz davor. <b>Die Frage, die zum nächsten Kapitel führt?</b>
+
+# A question at the end of a section, after Quantum Country: three answers, one of them right.
+# A wrong answer shows the hint and allows another try. The right one shows why it is right.
+frage:
+  name: Frage
+  fields:
+    - { id: frage, label: Frage, kind: inline, limit: 300 }
+    - { id: a, label: Antwort A, kind: inline, limit: 300 }
+    - { id: b, label: Antwort B, kind: inline, limit: 300 }
+    - { id: c, label: Antwort C, kind: inline, limit: 300 }
+    - id: richtig
+      label: Richtige Antwort
+      kind: select
+      options: { a: A, b: B, c: C }
+    - { id: warum, label: Warum sie stimmt, kind: inline, limit: 600 }
+    - { id: tipp, label: Hinweis nach einer falschen Antwort, kind: inline, limit: 300 }
+  sample:
+    frage: Eine Frage zu diesem Abschnitt?
+    a: Eine Annahme, die naheliegt
+    b: Die richtige Antwort
+    c: Noch eine Annahme, die naheliegt
+    richtig: b
+    warum: Ein, zwei Sätze, warum sie stimmt.
+    tipp: Ein Hinweis, wo man nachsehen kann.
+
+# The script of a Short: what the screen shows and what the avatar says, scene by scene.
+drehbuch:
+  name: Drehbuch
+  fields:
+    - { id: nummer, label: Nummer, kind: text, limit: 4 }
+    - { id: name, label: Name, kind: text, limit: 60 }
+    - { id: titel, label: Titel, kind: text, limit: 120 }
+    - { id: ziel, label: Ziel, kind: inline, limit: 400 }
+    - { id: laenge, label: Länge, kind: text, limit: 20 }
+    - { id: schluss, label: Schluss, kind: inline, limit: 300 }
+  block:
+    name: Szene
+    limit: 30
+    fields:
+      - { id: zeit, label: Zeit, kind: text, limit: 12 }
+      - { id: aufnahme, label: Aufnahme, kind: inline, limit: 600 }
+      - { id: sagt, label: Avatar sagt, kind: inline, limit: 600 }
+  sample:
+    nummer: "6"
+    name: Neuer Short
+    titel: Ein Satz als Titel
+    ziel: Was der Short in einer Minute zeigen soll.
+    laenge: etwa 60 s
+    schluss: Link auf <code>/</code>.
+    blocks:
+      - { zeit: 0–6, aufnahme: Was im Bild ist., sagt: Was der Avatar sagt. }
+
+# Parts that come from code: diagrams, direct links. They can move or hide, not be typed in.
+fest:
+  name: Aus dem Code
+  fields:
+    - id: vorlage
+      label: Vorlage
+      kind: select
+      options: { checkout: Diagramm Checkout, regeln: Diagramm Regeln, workflow: Diagramm Workflow, direktlinks: Direktlinks, ausprobieren: Selbst ausprobieren, legende: Legende der Platzhalter }
+  sample:
+    vorlage: direktlinks
