@@ -10,14 +10,14 @@ sections:
   settings:
     kick: 5 · Rails und KI
     titel: Gute Karten, vielleicht
-    lead: Beobachtungen an einem kleinen Shop. Was davon für größere Applikationen gilt, lässt sich hier nicht ablesen.
+    lead: Beobachtungen an einem kleinen Shop, nicht mehr.
   blocks: []
 - id: entwurf_essay-2
   type: text
   column: full
   settings:
     stil: normal
-    titel: Tippen wird billig, Lesen nicht
+    titel: Was dafür spricht
     text: '<p>Wenn Agenten den Code schreiben, kostet Tippen fast nichts mehr. Teuer bleibt der Rest: verstehen, prüfen, betreiben, ändern. Dafür liest jemand den Code, ein Mensch oder der nächste Agent.</p><p>Dabei helfen feste Konventionen und wenig Code. Wo ein Model oder eine Migration liegt, muss niemand nachschlagen. Die 1.516 Zeilen Ruby des Shops passen auf einmal in das Kontextfenster eines Agenten.</p>'
   blocks: []
 - id: entwurf_essay-3
@@ -26,7 +26,7 @@ sections:
   settings:
     stil: normal
     titel: Was dagegen spricht
-    text: <p>Ohne statische Typen findet erst ein Test einen Fehler, den ein Compiler sofort melden würde. Konventionen muss man kennen, sonst wirkt Rails wie Magie. Und eine Datei als Datenbank trägt einen Server, keine zehn.</p>
+    text: <p>Ohne statische Typen findet erst ein Test, was ein Compiler sofort meldet. Wer die Konventionen nicht kennt, sieht Magie. Und eine Datei als Datenbank trägt einen Server, keine zehn.</p>
   blocks: []
 - id: entwurf_essay-4
   type: text
@@ -86,15 +86,3 @@ sections:
       zeit: 44–50
       aufnahme: Die Erklärseite, Abschnitt „Rails und KI“.
       sagt: Die Argumente stehen im Text. Der Link steht unter dem Video.
-- id: entwurf_essay-frage
-  type: frage
-  column: full
-  settings:
-    frage: Was hat Shopify 2026 in Rust neu gebaut?
-    a: Den ganzen Rails-Monolithen, weil Rails an seine Grenze kam.
-    b: Den Storefront Renderer, mit dem Verhalten der Ruby-Version als Spezifikation.
-    c: Den Checkout, weil Zahlungen schneller werden sollten.
-    richtig: b
-    warum: Neu gebaut wurde nur der Renderer, der die Seiten der Shops ausliefert. Er war schon vorher aus dem Monolithen herausgelöst. Über 34.000 Specs und mehr als eine Milliarde Vergleiche prüften, dass Rust dieselben Bytes liefert wie Ruby.
-    tipp: Der Monolith ist nicht Teil des Umbaus.
-  blocks: []

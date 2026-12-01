@@ -10,15 +10,7 @@ sections:
   settings:
     kick: 2 · Rails
     titel: Wie Rails funktioniert
-    lead: Rails legt fest, wo was liegt und wie es heißt. Wer diese Konventionen kennt, findet sich in jedem Rails-Projekt zurecht.
-  blocks: []
-- id: entwurf_rails-2
-  type: text
-  column: full
-  settings:
-    stil: normal
-    titel: Convention over Configuration
-    text: <p>Eine Zeile in <code>config/routes.rb</code> führt zu einem Controller mit passendem Namen. Der ruft ein Model auf, das seine Spalten aus der Tabelle liest, und rendert ein Template aus dem Ordner mit demselben Namen. Nichts davon wird konfiguriert. Datenbank, Jobs, Cache, Mails und ein Frontend mit Turbo bringt Rails mit.</p>
+    lead: Rails legt fest, wo was liegt und wie es heißt. Wer das weiß, findet sich in jedem Rails-Projekt zurecht.
   blocks: []
 - id: entwurf_rails-3
   type: fest
@@ -32,7 +24,7 @@ sections:
   settings:
     stil: normal
     titel: Warum POST /checkout bei create landet
-    text: '<p>Niemand hat diese Kette konfiguriert. Jeder Schritt folgt aus einem Namen:</p><ul><li><code>resource :checkout</code> beschreibt eine Ressource nach REST. Für Ressourcen kennt Rails sieben Standard-Aktionen. Ein <code>POST</code> legt etwas an, also heißt die Aktion <code>create</code>. <code>only: :create</code> lässt die anderen sechs weg.</li><li>Die Ressource steht im Singular: Jeder Mitarbeiter hat genau eine Kasse, also braucht die Adresse keine ID. Den Controller schreibt Rails trotzdem im Plural, <code>CheckoutsController</code>.</li><li>Die Klasse <code>CheckoutsController</code> liegt in <code>app/controllers/checkouts_controller.rb</code>. Rails lädt sie über ihren Namen, ohne <code>require</code>.</li><li>Dieselbe Zeile erzeugt den Helper <code>checkout_path</code>. <code>button_to</code> macht daraus ein Formular mit <code>POST</code> und CSRF-Token.</li><li><code>redirect_to order</code> führt zu <code>/orders/42</code>, weil eine Bestellung eine <code>Order</code> ist und <code>resources :orders</code> die Adresse dafür kennt.</li></ul><p>Wer eine andere Adresse oder Klasse will, schreibt sie hin. Meist muss das niemand.</p>'
+    text: <p>Niemand hat das konfiguriert:</p><ul><li><code>resource :checkout</code> ist eine REST-Ressource. <code>POST</code> legt etwas an, also heißt die Aktion <code>create</code>.</li><li>Aus <code>checkout</code> wird <code>CheckoutsController</code> in <code>checkouts_controller.rb</code>. Rails lädt die Datei über den Namen.</li><li>Dieselbe Zeile erzeugt <code>checkout_path</code> für den Button. <code>redirect_to order</code> führt zu <code>/orders/42</code>.</li></ul>
 - id: entwurf_rails-9
   type: code
   column: full
@@ -40,25 +32,7 @@ sections:
     titel: Die Kette im Code
     code: "# app/views/carts/show.html.erb\n<%= button_to \"Jetzt bestellen\", checkout_path %>\n\n# config/routes.rb\nresource :checkout, only: :create        # POST /checkout → checkouts#create\n\n# app/controllers/checkouts_controller.rb\nclass CheckoutsController < ApplicationController\n  def create\n    order = Current.user.check_out\n    redirect_to order, notice: \"Danke! Deine Bestellung ist eingegangen.\"\n  end\nend"
     datei: <a href="shop:config/routes.rb#L11">config/routes.rb</a>, <a href="shop:app/controllers/checkouts_controller.rb">checkouts_controller.rb</a>
-    text: 'Gekürzt: Ist ein Gerät inzwischen ausverkauft, geht es mit einer Meldung zurück in den Warenkorb.'
-- id: entwurf_rails-4
-  type: code
-  column: full
-  settings:
-    titel: Warenkorb, Kasse, Bestellungen, KI
-    code: "resource :cart, only: :show\nresources :cart_items, only: %i[ create update destroy ]\nresource :checkout, only: :create\nresources :orders, only: %i[ index show ] do\n  resource :cancellation, only: :create, module: :orders\nend\n\nresource :ai_access, only: %i[ show create ]\npost \"mcp\" => \"mcp#create\""
-    datei: <a href="shop:config/routes.rb#L9-L17">config/routes.rb · Zeile 9–17</a>
     text: ''
-  blocks: []
-- id: entwurf_rails-5
-  type: code
-  column: full
-  settings:
-    titel: Der Bestand sinkt im Model
-    code: after_create { product.decrement!(:inventory_count, quantity) }
-    datei: <a href="shop:app/models/order_item.rb#L5">app/models/order_item.rb · Zeile 5</a>
-    text: Jede neue Bestellposition senkt den Bestand, egal ob im Browser bestellt wird oder im Bestelltest.
-  blocks: []
 - id: entwurf_rails-7
   type: gespraech
   column: full
@@ -67,23 +41,19 @@ sections:
   - id: entwurf_rails-7-1
     settings:
       sprecher: java
-      text: In Spring stünde das in einem Service mit <code>@Transactional</code>. Mehr Zeilen, aber der ganze Ablauf liegt an einer Stelle.
+      text: In Spring stünden Pfad und Methode als Annotation am Controller. Dann sehe ich die Zuordnung dort, wo sie gilt.
   - id: entwurf_rails-7-2
     settings:
       sprecher: ruby
-      text: Hier steckt ein Teil im Model, als Callback. Kürzer, dafür muss man wissen, dass es ihn gibt. Ob das der richtige Ort ist, darüber streiten Rails-Leute selbst.
+      text: Hier folgt sie aus dem Namen. Kürzer, aber man muss die Regel kennen.
   - id: entwurf_rails-7-3
     settings:
       sprecher: angular
-      text: In Angular wäre so ein Ablauf ein Service, über den Konstruktor injiziert. Dann sehe ich sofort, wovon er abhängt.
+      text: Und wenn ich eine andere Adresse will?
   - id: entwurf_rails-7-4
     settings:
       sprecher: ruby
-      text: Das sieht man hier nicht. Einen DI-Container gibt es nicht. Leichter zu schreiben, schwerer im Test auszutauschen.
-  - id: entwurf_rails-7-5
-    settings:
-      sprecher: java
-      text: Dafür gilt die Regel immer, egal wer bestellt. Das hat auch etwas.
+      text: Dann schreibe ich sie in <code>routes.rb</code> hin. Meist will das niemand.
 - id: entwurf_rails-short
   type: drehbuch
   column: full
@@ -93,48 +63,66 @@ sections:
     titel: Ein Klick durch Rails
     botschaft: Rails legt fest, wo was liegt. Wer das weiß, findet jede Regel schnell.
     ziel: Der Text folgt einer Bestellung. Der Short folgt einer Stornierung, durch dieselben Schichten.
-    laenge: etwa 50 s
+    laenge: etwa 2 min
     schluss: Link auf die Erklärseite, Abschnitt Rails.
   blocks:
   - id: entwurf_rails-short-1
     settings:
       zeit: 0–8
-      aufnahme: Handy, als Mitarbeiter. „Meine Bestellungen“, eine Bestellung öffnen, „Stornieren“ tippen.
-      sagt: 'Ich bin ein KI-Avatar. Ich folge einem Klick durch Rails: Ein Mitarbeiter storniert eine Bestellung.'
+      aufnahme: Handy, als Mitarbeiter angemeldet. „Meine Bestellungen“, eine Bestellung öffnen.
+      sagt: 'Ich bin ein KI-Avatar. Ich folge einem einzigen Klick durch Rails: Ein Mitarbeiter storniert seine Bestellung. Dabei sehen wir jede Schicht, vom Button bis zur Datenbank.'
   - id: entwurf_rails-short-2
     settings:
-      zeit: 8–17
-      aufnahme: Editor, <code>config/routes.rb</code>, die Zeilen mit <code>orders</code> und <code>cancellation</code> markieren.
-      sagt: Die Adresse steht in config/routes.rb. Aus resource cancellation leitet Rails den Controller und seine Methode ab.
+      zeit: 8–16
+      aufnahme: Den Button „Bestellung stornieren“ tippen. Die Rückfrage erscheint, bestätigen. Die Meldung „Bestellung … ist storniert“ erscheint.
+      sagt: Ein Tipp, eine Rückfrage, fertig. Die Seite lädt dabei nicht neu. Das macht Turbo, das Frontend, das Rails mitbringt.
   - id: entwurf_rails-short-3
     settings:
-      zeit: 17–26
-      aufnahme: <code>app/controllers/orders/cancellations_controller.rb</code>, ganze Datei.
-      sagt: Der Controller hat wenige Zeilen. Er ruft eine Methode an der Bestellung auf und leitet zurück.
+      zeit: 16–26
+      aufnahme: 'Editor, <code>app/views/orders/show.html.erb</code>, Zeilen 14 bis 19 markieren: <code>if @order.cancellable?</code> und <code>button_to … order_cancellation_path(@order)</code>.'
+      sagt: Der Button steht im Template der Bestellung. Er erscheint nur, wenn die Bestellung noch stornierbar ist. button_to baut ein kleines Formular, das per POST abschickt, mit einem Schutz gegen gefälschte Anfragen.
   - id: entwurf_rails-short-4
     settings:
-      zeit: 26–36
-      aufnahme: <code>app/models/order.rb</code>, die Zeile <code>after_update :restock</code> markieren.
-      sagt: Die Regel steht im Model. Wird eine Bestellung storniert, bucht ein Callback den Bestand zurück.
+      zeit: 26–38
+      aufnahme: '<code>config/routes.rb</code>, Zeilen 12 bis 14 markieren: <code>resources :orders</code> und darin <code>resource :cancellation</code>.'
+      sagt: Die Adresse kommt aus config/routes.rb. Die Stornierung ist eine Ressource unter der Bestellung. Daraus macht Rails die Adresse slash orders, die Nummer, slash cancellation, und den Helper order_cancellation_path.
   - id: entwurf_rails-short-5
     settings:
-      zeit: 36–44
-      aufnahme: 'Dateibaum von <code>app/</code>: <code>models</code>, <code>controllers</code>, <code>views</code> aufklappen.'
-      sagt: So ist jedes Rails-Projekt aufgebaut. Wer die Konventionen kennt, findet sich auch in einem fremden Projekt zurecht.
+      zeit: 38–46
+      aufnahme: Terminal, <code>bin/rails routes -g cancellation</code>, Zoom auf die Zeile mit <code>orders/cancellations#create</code>.
+      sagt: 'Ein Befehl zeigt, was Rails daraus ableitet: POST auf diese Adresse führt zur Methode create im Controller orders slash cancellations.'
   - id: entwurf_rails-short-6
     settings:
-      zeit: 44–50
+      zeit: 46–56
+      aufnahme: Dateibaum, <code>app/controllers/orders/cancellations_controller.rb</code> öffnen, ganze Datei.
+      sagt: Und genau dort liegt er. Wo eine Datei liegt und wie ihre Klasse heißt, folgt aus dem Namen. Rails lädt sie von allein, ohne import und ohne Konfiguration.
+  - id: entwurf_rails-short-7
+    settings:
+      zeit: 56–68
+      aufnahme: Im Controller Zoom auf <code>Current.user.orders.find(params[:order_id])</code>.
+      sagt: 'Die wichtigste Zeile: Der Controller sucht die Bestellung nur unter den eigenen Bestellungen des Mitarbeiters. Eine fremde kann er also gar nicht finden. Wer eine fremde Nummer schickt, bekommt nicht gefunden.'
+  - id: entwurf_rails-short-8
+    settings:
+      zeit: 68–76
+      aufnahme: 'Im Controller Zoom auf <code>order.update(status: "cancelled")</code> und die beiden <code>redirect_to</code>.'
+      sagt: Dann setzt er den Status auf storniert. Klappt das, zeigt er die Bestellung mit einer Meldung. Klappt es nicht, zeigt er sie mit dem Grund.
+  - id: entwurf_rails-short-9
+    settings:
+      zeit: 76–88
+      aufnahme: <code>app/models/order.rb</code>, Zeile 5 <code>enum :status</code> und Zeile 9 <code>validate :status_final_once_shipped_or_cancelled</code> markieren.
+      sagt: Ob das erlaubt ist, entscheidet das Model, nicht der Controller. Eine Bestellung ist eingegangen, versendet oder storniert. Ist sie schon versendet, lehnt die Validierung die Änderung ab.
+  - id: entwurf_rails-short-10
+    settings:
+      zeit: 88–98
+      aufnahme: Im Model Zeile 16 <code>after_update :restock</code> markieren, dann die Methode <code>restock</code> unten.
+      sagt: Klappt die Stornierung, bucht ein Callback den Bestand zurück, Position für Position. Das gilt immer, egal ob ein Mitarbeiter storniert oder später ein Administrator.
+  - id: entwurf_rails-short-11
+    settings:
+      zeit: 98–110
+      aufnahme: <code>test/controllers/orders/cancellations_controller_test.rb</code>, die drei Testnamen, dann im Terminal <code>bin/rails test</code> für diese Datei, grün.
+      sagt: 'Drei Tests sichern das ab: Stornieren geht, solange nichts versendet ist. Danach nicht mehr. Und niemand storniert eine fremde Bestellung.'
+  - id: entwurf_rails-short-12
+    settings:
+      zeit: 110–120
       aufnahme: Die Erklärseite, Diagramm „Eine Bestellung durch Rails“.
-      sagt: Wie eine Bestellung durch Rails läuft, steht im Text. Der Link steht unter dem Video. Im nächsten Video zeige ich, wie jede Änderung geprüft wird.
-- id: entwurf_rails-frage
-  type: frage
-  column: full
-  settings:
-    frage: Wo sinkt der Bestand, wenn ein Mitarbeiter bestellt?
-    a: In <code>check_out</code>, direkt nach dem Anlegen der Bestellung.
-    b: In einem Service, den der <code>CheckoutsController</code> aufruft.
-    c: Im Model <code>OrderItem</code>, in einem Callback nach dem Anlegen.
-    richtig: c
-    warum: <code>OrderItem</code> sagt <code>after_create { product.decrement!(:inventory_count, quantity) }</code>. Jede neue Position senkt den Bestand, egal ob die Kasse im Browser bestellt oder der Bestelltest.
-    tipp: Rails legt Regeln, die immer gelten, gern ins Model.
-  blocks: []
+      sagt: 'Button, Route, Controller, Model, Test: Jedes Stück liegt dort, wo die Konvention es erwartet. Wer das einmal gesehen hat, findet sich in jedem Rails-Projekt zurecht. Der Link steht unter dem Video. Im nächsten Video zeige ich, wie jede Änderung geprüft wird.'

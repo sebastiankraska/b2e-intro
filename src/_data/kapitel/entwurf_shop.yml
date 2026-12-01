@@ -10,7 +10,7 @@ sections:
   settings:
     kick: 1 · Der Shop
     titel: Was er ist und wie er aufgebaut ist
-    lead: Mitarbeiter bestellen Handys und Tablets, der Betrag wird mit dem Gehalt verrechnet. Die Verwaltung pflegt Produkte und sieht, wie es dem Shop geht. Der Administrator erledigt das auch aus seinem KI-Agenten.
+    lead: Mitarbeiter bestellen Handys und Tablets, bezahlt wird über das Gehalt. Die Verwaltung pflegt die Geräte und sieht, wie es dem Shop geht.
   blocks: []
 - id: entwurf_shop-3
   type: galerie
@@ -22,28 +22,20 @@ sections:
   blocks:
   - id: entwurf_shop-3-1
     settings:
-      titel: Startseite, Handy
-      text: Kacheln Smartphones und Tablets, darunter „Hier sparst du am meisten“
+      titel: Startseite
+      text: Handy
   - id: entwurf_shop-3-2
     settings:
-      titel: Warenkorb, Handy
-      text: zwei Geräte, die Summe und der Button „Jetzt bestellen“
+      titel: Warenkorb
+      text: Handy
   - id: entwurf_shop-3-3
     settings:
-      titel: Verwaltung · Zustand
-      text: dieselbe Tabelle, die der Agent über shop_health bekommt
+      titel: Verwaltung
+      text: Zustand
   - id: entwurf_shop-3-4
     settings:
-      titel: Verwaltung · KI-Aktivität
-      text: jeder Tool-Aufruf des Agenten, mit Zeit und Dauer
-- id: entwurf_shop-4
-  type: text
-  column: full
-  settings:
-    stil: normal
-    titel: Wo er läuft
-    text: '<p>AWS in Frankfurt: CloudFront, eine EC2-Instanz t3.small mit 2 vCPU, zwei Container aus einem Image, einer für die Seiten und einer für die Jobs. Die Datenbank ist SQLite, eine Datei auf einem Volume. Die Infrastruktur steht als Code im Repo, <a href="shop:infra/README.md">infra/README.md</a>.</p>'
-  blocks: []
+      titel: Verwaltung
+      text: KI-Aktivität
 - id: entwurf_shop-5
   type: fest
   column: full
@@ -62,33 +54,33 @@ sections:
   - id: entwurf_shop-8-1
     settings:
       a: Einkaufen
-      b: Katalog, Warenkorb, Bestellung, Storno, Mail bei Eingang und wenn ein Gerät wieder da ist
-      c: Bezahlung, Tarife, Steuern, Rechnungen, Rücksendungen
+      b: Katalog, Warenkorb, Bestellung, Storno, Mails
+      c: Bezahlung, Rechnungen, Rücksendungen
   - id: entwurf_shop-8-2
     settings:
       a: Anmeldung
-      b: E-Mail und Passwort, Rollen Mitarbeiter und Administrator
-      c: Single Sign-on, feinere Rechte
+      b: Passwort, zwei Rollen
+      c: Single Sign-on
   - id: entwurf_shop-8-3
     settings:
       a: Verwaltung
-      b: Produkte, Bestellungen, Importe der Lieferanten, Bestand, Bestell- und Lasttests, KI-Aktivität
-      c: Anbindung an Versanddienstleister oder Lohnabrechnung
+      b: Geräte, Bestellungen, Importe, Tests
+      c: Anbindung an Versand oder Lohnabrechnung
   - id: entwurf_shop-8-4
     settings:
       a: Betrieb
-      b: Infrastruktur als Code, Deploy nur nach grüner CI, Kostenalarme
-      c: Backups, Alarme bei Ausfall, Staging, ein zweiter Server
+      b: Infrastruktur als Code, Kostenalarme
+      c: Backups, Ausfallalarme, Staging, zweiter Server
   - id: entwurf_shop-8-5
     settings:
       a: Tests
-      b: 112 Tests für Models, Controller, MCP, Jobs und Mails
-      c: Tests im echten Browser
+      b: 112 Tests
+      c: Tests im Browser
   - id: entwurf_shop-8-6
     settings:
       a: KI
-      b: 12 Tools für den Agenten des Administrators
-      c: KI für Mitarbeiter, ein eingebauter Chat
+      b: 12 Tools für den Administrator
+      c: KI für Mitarbeiter
 - id: entwurf_shop-6
   type: kacheln
   column: full
@@ -97,45 +89,30 @@ sections:
   - id: entwurf_shop-6-1
     settings:
       wert: '1.516'
-      was: Zeilen Ruby in <code>app/</code>
-      woher: <code>wc -l</code>, mit Kommentaren
+      was: Zeilen Ruby
+      woher: <code>app/</code>
   - id: entwurf_shop-6-2
     settings:
       wert: '112'
-      was: Tests, 375 Assertions
+      was: Tests
       woher: <code>bin/rails test</code>
   - id: entwurf_shop-6-3
     settings:
       wert: '3'
-      was: Gems über <code>rails new</code> hinaus, kein npm-Paket
+      was: Gems über <code>rails new</code> hinaus
       woher: <a href="shop:README.md">README</a>
   - id: entwurf_shop-6-4
     settings:
-      wert: '966'
-      was: Zeilen OpenTofu
-      woher: <code>infra/</code>
-  - id: entwurf_shop-6-5
-    settings:
       wert: 60/s
-      was: Seitenaufrufe mit p95 unter 100 ms, bei 80/s p95 um 15 s
-      woher: Lasttest auf EC2, am [N]
-  - id: entwurf_shop-6-6
-    settings:
-      wert: < 45 ms
-      was: pro Bestellung unter Last
-      woher: derselbe Lasttest
-  - id: entwurf_shop-6-7
-    settings:
-      wert: '[N] $'
-      was: im Monat, Alarm ab 30 $ im Monat oder 3 $ am Tag
-      woher: <a href="shop:infra/variables.tf#L82-L92">infra/variables.tf</a>
+      was: Seitenaufrufe, p95 unter 100 ms
+      woher: Lasttest auf EC2
 - id: entwurf_shop-7
   type: text
   column: full
   settings:
     stil: kasten
     titel: Warum bei 80 Aufrufen pro Sekunde Schluss ist
-    text: '<p>Gecacht wird fast nichts. CloudFront speichert keine Seiten, und im Shop ist nur die Detailseite eines Geräts als Fragment gecacht. Jeder Aufruf rendert seine Seite neu.</p><p>Der Engpass ist vermutlich die CPU. Ein Puma-Prozess mit drei Threads rendert alle Seiten, und in einem Ruby-Prozess läuft immer nur ein Thread Ruby-Code. Auf derselben Instanz laufen die Jobs, im Lasttest auch der Lastgenerator selbst.</p><p>Was helfen würde, in dieser Reihenfolge: Seiten und Fragmente cachen, die für alle Mitarbeiter gleich sind, etwa Startseite und Gerätelisten. Ein zweiter Puma-Prozess für den zweiten Kern. Der Lastgenerator auf eine eigene Maschine. Dann eine größere Instanz. Gemessen ist davon noch nichts.</p>'
+    text: '<p>Gecacht wird fast nichts: CloudFront speichert keine Seiten, Rails nur ein Fragment. Ein Puma-Prozess nutzt nur einen der zwei Kerne. Helfen würden gemeinsame Seiten im Cache, ein zweiter Puma-Prozess und ein Lastgenerator auf eigener Maschine. Gemessen ist davon noch nichts.</p>'
   blocks: []
 - id: entwurf_shop-short
   type: drehbuch
@@ -179,15 +156,3 @@ sections:
       zeit: 42–50
       aufnahme: Die Erklärseite, Diagramm „Aufbau“.
       sagt: Das alles läuft auf einem kleinen Server, mit einer Datei als Datenbank. Der Link steht unter dem Video. Im nächsten Video zeige ich, wie Rails eine Bestellung verarbeitet.
-- id: entwurf_shop-frage
-  type: frage
-  column: full
-  settings:
-    frage: Was läuft vom Shop in Produktion?
-    a: Die Applikation, ein Datenbank-Server und ein Redis für die Jobs.
-    b: Zwei Container aus einem Image auf einem Host. Die Datenbank ist eine Datei.
-    c: Ein einziger Prozess. Die Jobs laufen als Threads im Webserver.
-    richtig: b
-    warum: <code>compose.production.yaml</code> startet <code>app</code> und <code>jobs</code> aus demselben Image auf einer EC2-Instanz. Die SQLite-Dateien liegen auf einem Volume, einen Datenbank-Server gibt es (noch) nicht.
-    tipp: SQLite ist eine Datei, kein Server. Und ein Lasttest soll nicht mit den Seiten konkurrieren, die er misst.
-  blocks: []

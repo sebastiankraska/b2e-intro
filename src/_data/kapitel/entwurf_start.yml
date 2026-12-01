@@ -20,3 +20,55 @@ sections:
   settings:
     vorlage: links
   blocks: []
+- id: entwurf_start-short
+  type: drehbuch
+  column: full
+  settings:
+    nummer: '0'
+    name: Überblick
+    titel: Das ganze Projekt in einer Minute
+    botschaft: Ein kleiner, einfach gebauter Shop, den ein KI-Agent mitbetreibt. Alles ist offen und zum Ausprobieren da.
+    ziel: 'Der wichtigste Short. Er steht oben neben dem Einstieg und zeigt von allem ein Stück: Shop, Verwaltung, Code, KI-Demo, CI/CD und was fehlt.'
+    laenge: etwa 80 s
+    schluss: Link auf die Erklärseite.
+  blocks:
+  - id: entwurf_start-short-1
+    settings:
+      zeit: 0–9
+      aufnahme: Erklärseite, der Einstieg „Ein kleiner Shop“, langsam bis zu den Links scrollen.
+      sagt: 'Guten Tag, ich bin ein KI-Avatar. In gut einer Minute zeige ich dir ein kleines Projekt: einen Mitarbeiter-Shop für die Firma Nordfunk. Shop und Firma sind erfunden.'
+  - id: entwurf_start-short-2
+    settings:
+      zeit: 9–19
+      aufnahme: 'Handy, Shop als Mitarbeiter: Startseite, ein Gerät antippen, in den Warenkorb, „Jetzt bestellen“, die Bestätigung.'
+      sagt: 'Mitarbeiter kaufen hier Handys und Tablets, bezahlt wird über das Gehalt. Bestellen, stornieren, eine Mail bei Eingang: Mehr braucht der Shop nicht.'
+  - id: entwurf_start-short-3
+    settings:
+      zeit: 19–30
+      aufnahme: Editor, Dateibaum von <code>app/</code> aufklappen, dann im Terminal <code>wc -l</code> über die Ruby-Dateien, Zoom auf die Summe.
+      sagt: Gebaut ist er mit Ruby on Rails, so wie rails new es anlegt, mit nur drei zusätzlichen Gems. Der ganze Shop hat rund 1.500 Zeilen Ruby. Geschrieben haben ihn größtenteils KI-Agenten.
+  - id: entwurf_start-short-4
+    settings:
+      zeit: 30–40
+      aufnahme: Gelbe Leiste, zum Administrator wechseln. Seite „Zustand“, dann „Importe“ und „Bestelltests“, je kurz.
+      sagt: 'Die Verwaltung pflegt die Geräte und sieht, wie es dem Shop geht: wie schnell er liest und schreibt, welche Importe laufen und wie lange eine Testbestellung braucht.'
+  - id: entwurf_start-short-5
+    settings:
+      zeit: 40–52
+      aufnahme: 'KI-Demo: die erste Frage wird abgeschickt, die Card von <code>shop_health</code> klappt auf, später die Freigabe „Erlauben“.'
+      sagt: Der Administrator kann den Shop auch aus seinem KI-Agenten heraus betreiben, über MCP. Der Shop bietet ihm zwölf Tools, und vor jeder Änderung fragt der Agent nach. Die KI-Demo zeigt das an einem Incident.
+  - id: entwurf_start-short-6
+    settings:
+      zeit: 52–62
+      aufnahme: Terminal, <code>bin/ci</code> läuft durch, alles grün. Dann <code>.github/workflows/deploy.yml</code>, Zoom auf „Require a green CI run of this commit“.
+      sagt: 'Jede Änderung prüft ein einziger Befehl: Stil, Sicherheitslücken und Tests. Ausgerollt wird nur, was grün ist, auf einen kleinen Server bei AWS.'
+  - id: entwurf_start-short-7
+    settings:
+      zeit: 62–71
+      aufnahme: Erklärseite, die Tabelle „Drin“ und „Nicht drin“, langsam von oben nach unten.
+      sagt: 'Was fehlt, steht offen daneben: keine Bezahlung, kein Single Sign-on, keine Backups. Es ist ein Prototyp.'
+  - id: entwurf_start-short-8
+    settings:
+      zeit: 71–80
+      aufnahme: Erklärseite, die drei Gruppen von Links oben.
+      sagt: Shop, KI-Demo, Code und eine Erklärseite kannst du selbst ausprobieren. Der Link steht unter dem Video.

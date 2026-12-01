@@ -1,2 +1,2 @@
-title: Haupttext Mitarbeiter-Shop
-description: Ein Mitarbeiter-Shop, gebaut mit KI-Agenten und Rails. Checkout und Regeln, gleichzeitige Käufe, der Ablauf einer Änderung, warum Rails, Agentic Commerce über MCP und was noch fehlt.
+title: "Ein kleiner Shop · Rails, KI-Agenten und MCP"
+description: "Ein Mitarbeiter-Shop in Ruby on Rails, gebaut mit KI-Agenten: Aufbau, Rails an echtem Code, CI/CD, die MCP-Anbindung und was Rails in Zeiten von KI kann."

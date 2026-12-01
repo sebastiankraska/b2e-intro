@@ -1,7 +1,7 @@
 <%= render "fest/flow", titel: "Eine Bestellung durch Rails", text: "Jeder Kasten liegt dort, wo die Konvention ihn erwartet.", schritte: [
   [ "POST /checkout", "der Button „Jetzt bestellen“", nil ],
   [ "config/routes.rb", "resource :checkout", "Eine Zeile findet den Controller." ],
-  [ "CheckoutsController", "#create", "ruft das Model und leitet weiter." ],
+  [ "CheckoutsController", "#create", "ruft check_out und zeigt danach die neue Bestellung." ],
   [ "User#check_out", "eine Transaktion", "legt die Bestellung an, leert den Warenkorb." ],
   [ "Order, OrderItem", "Models", "prüfen den Bestand und senken ihn." ]
 ] %>
