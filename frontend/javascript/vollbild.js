@@ -1,7 +1,7 @@
 // On a phone every Short goes full screen when it starts. On a desktop it opens in a gallery:
 // the whole window, a grey veil, and „Minimieren“ and „Schließen“ below.
-// „Minimieren“, or leaving full screen while it plays, keeps the Short going. Out of sight it plays on
-// small, in the corner or as a bar at the bottom, so the reader can listen and scroll. One Short plays at a time.
+// „Minimieren“, or leaving full screen while it plays, keeps the Short going: small, in the corner or as
+// a bar at the bottom, so the reader can listen and scroll. One Short plays at a time.
 export function vollbild() {
   const phone = matchMedia("(pointer: coarse) and (max-width: 48rem)")
   const shorts = []
@@ -74,14 +74,18 @@ export function vollbild() {
   const add = (video, dialog, open) => {
     const short = { video, open, title: video.ariaLabel.replace("Short: ", "") }
     shorts.push(short)
-    const leave = () => { if (phone.matches && dialog.open) dialog.close(video.paused ? "" : "klein") }
+    const leave = () => {
+      if (!phone.matches) return
+      if (dialog.open) dialog.close(video.paused ? "" : "klein")
+      else if (!video.paused) shrink(short)
+    }
     document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) leave() })
     video.addEventListener("webkitendfullscreen", leave)
     dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close("") })
     dialog.addEventListener("cancel", () => { dialog.returnValue = "" })
     dialog.addEventListener("close", () => {
       if (dialog.returnValue !== "klein") video.pause()
-      else if (!short.inView) shrink(short)
+      else shrink(short)
     })
     video.addEventListener("ended", () => { if (small === short) stop() })
     video.addEventListener("play", sync)
@@ -89,8 +93,7 @@ export function vollbild() {
     return short
   }
 
-  // The intro's Short moves into its gallery when it starts. Playing on, it stays in its place
-  // while that is in view, and goes small when the reader scrolls on.
+  // The intro's Short moves into its gallery when it starts, and back to its place when that closes.
   document.querySelectorAll(".hero figure.short").forEach((figure) => {
     const video = figure.querySelector("video")
     const dialog = figure.nextElementSibling
@@ -105,15 +108,9 @@ export function vollbild() {
       video.play().catch(() => {})
     })
     video.addEventListener("play", () => { if (!dialog.open && small !== short) short.open() })
-    new IntersectionObserver(([entry]) => {
-      short.inView = entry.isIntersecting
-      if (video.paused || dialog.open) return
-      if (!short.inView) shrink(short)
-      else if (small === short) unshrink()
-    }).observe(figure)
   })
 
-  // A chapter's Short opens from its tile; its place is in the gallery, so playing on it goes small.
+  // A chapter's Short opens from its tile.
   document.querySelectorAll(".short-card").forEach((card) => {
     const dialog = card.querySelector("dialog")
     const video = dialog?.querySelector("video")
