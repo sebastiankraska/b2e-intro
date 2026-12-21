@@ -1,3 +1,4 @@
-<%= a.field :span, "kick", class: "kick" %>
+<%# The kicker of a chapter links to the chapter, so a reader can copy the link to it. %>
+<% if a.anchor.empty? %><%= a.field :span, "kick", class: "kick" %><% else %><%= a.field :a, "kick", class: "kick", href: "##{a.anchor}" %><% end %>
 <%= a.field :h2, "titel" %>
 <%= a.field :p, "lead", class: "lead" %>

@@ -19,7 +19,7 @@ module Haupttext
       @sections = data.fetch("sections").filter_map do |section|
         next if section["hidden"] && !editing
 
-        Section.new(id, section, sources:, editing:)
+        Section.new(id, section, anchor: band["anchor"].to_s, sources:, editing:)
       end
     end
 
@@ -102,10 +102,12 @@ module Haupttext
     end
 
     class Section < Owner
-      attr_reader :id, :type, :blocks, :column
+      # anchor: the chapter's id in the page, so its heading can link to itself.
+      attr_reader :id, :type, :blocks, :column, :anchor
 
-      def initialize(chapter, data, sources:, editing:)
+      def initialize(chapter, data, anchor:, sources:, editing:)
         @chapter = chapter
+        @anchor = anchor
         @data = data
         @id = data.fetch("id")
         @type = data.fetch("type")
