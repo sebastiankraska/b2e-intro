@@ -24,9 +24,16 @@ export function vollbild() {
   }
 
   // A box of the element's size takes its place, so the page does not jump while it is away.
-  const holdPlace = (element) => {
+  // For a video it shows the poster, and a click on it brings the video back.
+  const holdPlace = (element, open) => {
     const stand = document.createElement("div")
     Object.assign(stand.style, { width: `${element.offsetWidth}px`, height: `${element.offsetHeight}px` })
+    if (open) {
+      stand.className = "stand"
+      stand.title = "Groß ansehen"
+      stand.style.backgroundImage = `url("${element.poster}")`
+      stand.addEventListener("click", open)
+    }
     element.replaceWith(stand)
     return () => stand.replaceWith(element)
   }
@@ -41,12 +48,11 @@ export function vollbild() {
     if (small === short) return
     if (small) stop()
     small = short
-    putBack = holdPlace(short.video)
+    putBack = holdPlace(short.video, short.open)
     short.video.controls = false
     title.textContent = short.title
     screen.append(short.video)
     bar.hidden = false
-    short.video.play().catch(() => {})
     sync()
   }
 

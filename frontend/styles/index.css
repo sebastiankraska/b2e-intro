@@ -324,6 +324,8 @@ header .q p{margin:0}header .q p+p{margin-top:.5em}
    on a phone as a bar at the bottom, where a tap on the picture goes back to full screen. Always dark, like the veil. */
 .mini{position:fixed;right:20px;bottom:20px;z-index:50;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:180px;padding:8px;border-radius:18px;background:#1c1a1f;box-shadow:0 0 0 1px #fff2,0 18px 40px -12px #000a}
 .mini[hidden]{display:none}
+/* Where a Short was before it went small: its poster, a click brings it back. */
+.stand{border-radius:16px;background:#000 center/cover;opacity:.55;cursor:zoom-in}
 .mini .screen{grid-column:1/-1;cursor:zoom-in}
 .mini video{display:block;width:100%;aspect-ratio:9/16;border-radius:12px;background:#000}
 .mini b{display:none}
@@ -336,6 +338,7 @@ header .q p{margin:0}header .q p+p{margin-top:.5em}
 .mini b{display:block;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini button{height:44px}
 .mini .big{display:none}
+body:has(.mini:not([hidden])){padding-bottom:64px}
 }
 .ph.short-card{width:220px;aspect-ratio:9/16;min-height:0;box-sizing:border-box}
 .minute h2{max-width:none}
