@@ -250,11 +250,10 @@ nav .wrap{flex:1}
 @media(min-width:901px){.links>div:last-child .direct{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* On a phone the shop and KI tiles say a lot, so they stack. */
 @media(max-width:600px){.links>div:not(:last-child) .direct{grid-template-columns:1fr}}
-/* The shop and the KI demo are what to try first, so they are filled. */
-.direct a.main{background:var(--rose);border-color:var(--rose);color:var(--bg)}
-.direct a.main b::after,.direct a.main span{color:inherit}
-.direct a.main span{opacity:.85}
-.direct a.main:hover{filter:brightness(1.08)}
+/* The shop and the KI demo are what to try first: a thick border and a soft glow, the text stays readable. */
+.direct a.main{border-width:3px;padding:9px 11px;box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 18%,transparent)}
+.direct a.main span{color:var(--ink)}
+.direct a.main b{font-size:19px}
 .links h3{margin:0;font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .links .direct{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
 @media(max-width:900px){.links{grid-template-columns:1fr}}
