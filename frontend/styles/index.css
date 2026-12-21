@@ -317,7 +317,7 @@ header .q p{margin:0}header .q p+p{margin-top:.5em}
 /* The veil is always dark, so the button keeps the dark theme's rose in both themes. */
 .short-dialog .close{padding:8px 18px;border:2px solid #ff8fa3;border-radius:999px;background:none;color:#fff;font:inherit;cursor:pointer}
 .short-dialog .close:hover{background:rgb(255 143 163 / .15)}
-/* „Weiterhören“: the Short plays on small. On a desktop in the corner, with its buttons below;
+/* „Minimieren“: the Short plays on small. On a desktop in the corner, with its buttons below;
    on a phone as a bar at the bottom, where a tap on the picture goes back to full screen. Always dark, like the veil. */
 .mini{position:fixed;right:20px;bottom:20px;z-index:50;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:180px;padding:8px;border-radius:18px;background:#1c1a1f;box-shadow:0 0 0 1px #fff2,0 18px 40px -12px #000a}
 .mini[hidden]{display:none}

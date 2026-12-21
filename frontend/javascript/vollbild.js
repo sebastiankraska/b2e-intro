@@ -1,6 +1,6 @@
 // On a phone every Short goes full screen when it starts. On a desktop it opens in a gallery:
-// the whole window, a grey veil, and „Weiterhören“ and „Schließen“ below.
-// „Weiterhören“, or leaving full screen while it plays, keeps the Short going. Out of sight it plays on
+// the whole window, a grey veil, and „Minimieren“ and „Schließen“ below.
+// „Minimieren“, or leaving full screen while it plays, keeps the Short going. Out of sight it plays on
 // small, in the corner or as a bar at the bottom, so the reader can listen and scroll. One Short plays at a time.
 export function vollbild() {
   const phone = matchMedia("(pointer: coarse) and (max-width: 48rem)")
@@ -70,17 +70,17 @@ export function vollbild() {
     for (const { video } of shorts) if (video !== target) video.pause()
   }, true)
 
-  // A Short opens with open(). Its gallery closes with „Weiterhören“ (returnValue "weiter") or stops it.
+  // A Short opens with open(). Its gallery closes with „Minimieren“ (returnValue "klein") or stops it.
   const add = (video, dialog, open) => {
     const short = { video, open, title: video.ariaLabel.replace("Short: ", "") }
     shorts.push(short)
-    const leave = () => { if (phone.matches && dialog.open) dialog.close(video.paused ? "" : "weiter") }
+    const leave = () => { if (phone.matches && dialog.open) dialog.close(video.paused ? "" : "klein") }
     document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) leave() })
     video.addEventListener("webkitendfullscreen", leave)
     dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close("") })
     dialog.addEventListener("cancel", () => { dialog.returnValue = "" })
     dialog.addEventListener("close", () => {
-      if (dialog.returnValue !== "weiter") video.pause()
+      if (dialog.returnValue !== "klein") video.pause()
       else if (!short.inView) shrink(short)
     })
     video.addEventListener("ended", () => { if (small === short) stop() })

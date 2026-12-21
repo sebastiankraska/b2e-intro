@@ -8,7 +8,7 @@
 </button>
 <dialog class="short-dialog" aria-label="Short: <%= a["titel"] %>">
 <figure class="short"><%= render "short_video", video:, label: "Short: #{a["titel"]}", preload: "none" %></figure>
-<form method="dialog"><button class="close" value="weiter">Weiterhören</button><button class="close">Schließen</button></form>
+<form method="dialog"><button class="close" value="klein">Minimieren</button><button class="close">Schließen</button></form>
 </dialog>
 </div>
 <% elsif Bridgetown.env.development? %>
