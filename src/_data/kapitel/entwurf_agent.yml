@@ -10,7 +10,7 @@ sections:
   settings:
     kick: 4 · MCP
     titel: Was die MCP-Anbindung bringt
-    lead: Der Administrator betreibt den Shop aus seinem KI-Agenten heraus. Der Shop ist dafür auch ein MCP-Server mit 12 Tools, das Token gibt es unter „KI-Zugang“.
+    lead: 'Der Shop hat einen eigenen MCP-Server. Darüber kann ein KI-Agent wie Claude den Shop prüfen und bedienen: Er sieht Fehler und Importe, startet Tests und versendet oder storniert Bestellungen. Dafür hat er 12 Tools. Den Schlüssel für den Agenten bekommt der Administrator im Shop unter „KI-Zugang“.'
   blocks: []
 - id: entwurf_agent-short
   type: short
@@ -166,7 +166,7 @@ sections:
   settings:
     stil: normal
     titel: Die KI-Demo
-    text: '<p>Stell dir vor, ein Mitarbeiter meldet, dass der Mitarbeiter-Shop keine Bestellungen mehr annimmt. In der KI-Demo spielst du das als Developer nach und löst das Problem mit mehreren MCP-Servern, darunter dem des Shops. Probier es aus:</p>'
+    text: <p>Stell dir vor, ein Mitarbeiter meldet, dass der Mitarbeiter-Shop keine Bestellungen mehr annimmt. In der KI-Demo spielst du das als Developer nach und löst das Problem mit mehreren MCP-Servern, darunter dem des Shops. Probier es aus:</p>
   blocks: []
 - id: entwurf_agent-7
   type: fest
