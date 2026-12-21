@@ -10,7 +10,7 @@ sections:
   settings:
     kick: 5 · Rails und KI
     titel: Rails für neue Projekte?
-    lead: Ist Ruby on Rails heute eine gute Wahl für ein neues Projekt, besonders wenn KI-Agenten den Code schreiben? Sebastian, der hinter diesem Projekt steht, hält das für möglich. Hier streiten Pro und Contra, jeweils mit einem Fazit.
+    lead: Ist Ruby on Rails heute eine gute Wahl für ein neues Projekt, besonders wenn KI-Agenten den Code schreiben? Sebastian, der Macher dieses Projekts, hält das für möglich. Hier streiten Pro und Contra, jeweils mit einem Fazit.
   blocks: []
 - id: entwurf_essay-short
   type: short
