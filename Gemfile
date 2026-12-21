@@ -15,7 +15,8 @@
 ####
 
 # Gems source:
-source "https://rubygems.org"
+# A gem version must be a week old before Bundler takes it: hijacked releases are usually caught by then.
+source "https://rubygems.org", cooldown: 7
 # Or you can switch the above to an alternate community-led server:
 # source "https://gem.coop"
 

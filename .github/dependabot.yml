@@ -1,14 +1,21 @@
 version: 2
+# New versions wait a week before Dependabot proposes them. Security updates come at once.
 updates:
 - package-ecosystem: bundler
   directory: "/"
   schedule:
     interval: weekly
+  cooldown:
+    default-days: 7
 - package-ecosystem: npm
   directory: "/"
   schedule:
     interval: weekly
+  cooldown:
+    default-days: 7
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
     interval: weekly
+  cooldown:
+    default-days: 7
