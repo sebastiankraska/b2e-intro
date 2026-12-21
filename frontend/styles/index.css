@@ -306,10 +306,10 @@ header .q p{margin:0}header .q p+p{margin-top:.5em}
 .short-open .k{margin-top:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
 .short-open b{font-size:15px;font-weight:600;line-height:1.35}
 @media (max-width:860px){.cols:has(.short-card){grid-template-columns:minmax(0,1fr)}.short-card{justify-self:center;margin-top:8px}.short-open{width:min(280px,75vw)}}
-/* Like a gallery: the whole window, a grey veil, the video as tall as fits, the note and „Schließen“ below. A click on the grey closes it. */
+/* Like a gallery: the whole window, a see-through grey veil, the video as tall as fits, the note and „Schließen“ below. A click on the grey closes it. */
 .short-dialog{padding:0;border:0;background:none;width:100vw;height:100svh;max-width:none;max-height:none;overflow:hidden}
 .short-dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.short-dialog::backdrop{background:rgb(38 36 42 / .94);backdrop-filter:blur(8px)}
+.short-dialog::backdrop{background:rgb(38 36 42 / .8)}
 .short-dialog figure.short{display:contents}
 .short-dialog figure.short video{width:auto;height:calc(100svh - 120px);max-width:92vw;aspect-ratio:9/16;object-fit:contain;border-radius:16px;background:#000}
 .short-dialog figure.short figcaption{color:#ddd;text-align:center;max-width:min(640px,92vw);margin:0;font-size:14px}
