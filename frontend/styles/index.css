@@ -306,11 +306,14 @@ header .q p{margin:0}header .q p+p{margin-top:.5em}
 .short-open .k{margin-top:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
 .short-open b{font-size:15px;font-weight:600;line-height:1.35}
 @media (max-width:860px){.cols:has(.short-card){grid-template-columns:minmax(0,1fr)}.short-card{justify-self:center;margin-top:8px}.short-open{width:min(280px,75vw)}}
-.short-dialog{padding:0;border:0;background:none;max-width:none;max-height:none;overflow:visible}
-.short-dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
-.short-dialog figure.short{width:min(92vw,calc((100svh - 150px) * 9 / 16))}
-.short-dialog figure.short figcaption{color:#ddd;text-align:center}
-.short-dialog form{display:flex;justify-content:center;margin-top:10px}
+/* Like a gallery: the whole window, a grey veil, the video as tall as fits, the note and „Schließen“ below. A click on the grey closes it. */
+.short-dialog{padding:0;border:0;background:none;width:100vw;height:100svh;max-width:none;max-height:none;overflow:hidden}
+.short-dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.short-dialog::backdrop{background:rgb(38 36 42 / .94);backdrop-filter:blur(8px)}
+.short-dialog figure.short{display:contents}
+.short-dialog figure.short video{width:auto;height:calc(100svh - 120px);max-width:92vw;aspect-ratio:9/16;object-fit:contain;border-radius:16px;background:#000}
+.short-dialog figure.short figcaption{color:#ddd;text-align:center;max-width:min(640px,92vw);margin:0;font-size:14px}
+.short-dialog form{display:flex;justify-content:center;margin:0}
 .short-dialog .close{padding:8px 18px;border:1px solid #fff6;border-radius:999px;background:none;color:#fff;font:inherit;cursor:pointer}
 .ph.short-card{width:220px;aspect-ratio:9/16;min-height:0;box-sizing:border-box}
 .minute h2{max-width:none}
