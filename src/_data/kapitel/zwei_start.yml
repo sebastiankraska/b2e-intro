@@ -1,0 +1,32 @@
+---
+band:
+  tag: header
+  deep: false
+  anchor: ''
+sections:
+- id: zwei_start-1
+  type: hero
+  column: full
+  settings:
+    titel: 'Das Ticket sagt: <b>Bestellen hängt.</b>'
+    sub: Ein Administrator, sein KI-Agent und der Mitarbeiter-Shop der erfundenen Firma Nordfunk. Er öffnet keine Oberfläche und meldet sich nirgends an. Er fragt, und der Agent spricht über MCP mit dem Shop, mit Jira und mit GitHub.
+    frage: Was muss eine Applikation mitbringen, damit man sie so betreiben kann? Und was verrät der Fehler über sie?
+    ph_art: Short · KI-Avatar
+    ph_text: "<p><b>Der Incident in 40 Sekunden, 9:16.</b> Ein KI-Avatar erzählt, im Bild läuft der Chat. Drei Schnitte: das Ticket, „Soll ich Import 1 stoppen?“, der grüne Bestelltest.</p>"
+  blocks:
+  - id: zwei_start-1-1
+    settings:
+      wert: '6'
+      text: Fragen im Chat
+  - id: zwei_start-1-2
+    settings:
+      wert: '3'
+      text: Systeme über MCP
+  - id: zwei_start-1-3
+    settings:
+      wert: '0'
+      text: Anmeldungen
+  - id: zwei_start-1-4
+    settings:
+      wert: 33 ms
+      text: Bestelltest danach, vorher 6.997 ms

@@ -1,0 +1,71 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: lesen
+sections:
+- id: eins_lesen-1
+  type: kopf
+  column: full
+  settings:
+    kick: Frage 2 · Lesbarkeit
+    titel: Wer liest den Code, wenn die KI ihn schreibt?
+    lead: Agenten schreiben schnell. Prüfen muss trotzdem jemand, ein Mensch oder der nächste Agent. Beide lesen.
+  blocks: []
+- id: eins_lesen-2
+  type: code
+  column: full
+  settings:
+    titel: Ein Bestelltest, Schritt für Schritt
+    code: |-
+      def perform(tester)
+        product = stock = nil
+
+        step("Gerät auf Lager finden") { product = Product.where(inventory_count: 1..).order(:price).first or raise Failed, "Kein Gerät ist auf Lager" }
+        step("In den Warenkorb legen") { stock = product.inventory_count; tester.add_to_cart(product) }
+        step("Bestellen") { self.order = tester.check_out(test: true) }
+        step("Warenkorb ist leer") { expect tester.cart_items.count, to_be: 0 }
+        step("Bestand ist gesunken") { expect product.reload.inventory_count, to_be: stock - 1 }
+        step("Stornieren") { order.update!(status: "cancelled") }
+        step("Bestand ist zurück") { expect product.reload.inventory_count, to_be: stock }
+      end
+    datei: <a href="shop:app/models/order_test_run.rb#L25-L35">app/models/order_test_run.rb · Zeile 25–35</a>
+    text: Ein Test-Mitarbeiter bestellt das günstigste Gerät und storniert es wieder. Jede Zeile ist ein Schritt mit Namen und gemessener Dauer.
+  blocks: []
+- id: eins_lesen-bestelltests
+  type: platzhalter
+  column: full
+  hidden: false
+  settings:
+    art: Screenshot · Desktop
+    variante: normal
+    text: "<p><b>Seite:</b> Verwaltung · Bestelltests (<code>/admin/bestelltests</code>), als Administrator.<br><b>Ansicht:</b> Desktop, 1280 px.</p><p><b>Zustand:</b> Oben ein grüner Bestelltest mit seinen sieben Schritten und der Dauer jedes Schritts.</p><p><b>Hervorheben:</b> die Schritte „Bestand ist gesunken“ und „Bestand ist zurück“ und die Gesamtdauer in ms.</p>"
+  blocks: []
+- id: eins_lesen-3
+  type: karten
+  column: full
+  settings:
+    titel: Was sich daran messen lässt
+    zusatz: statt „Ruby ist schön“
+  blocks:
+  - id: eins_lesen-3-1
+    settings:
+      titel: Es passt ins Kontextfenster
+      text: "<p>Die ganze Applikation hat rund 1.400 Zeilen Ruby in <code>app/</code>, dazu knapp 900 Zeilen Templates. Ein Agent kann alles auf einmal laden. Er muss nicht raten, was in Dateien steht, die er nicht gesehen hat.</p>"
+  - id: eins_lesen-3-2
+    settings:
+      titel: Die Orte sind vorhersehbar
+      text: "<p>Wo ein Model, ein Controller oder eine Migration liegt, legt Rails fest. <code>resources :orders</code> in den Routen führt zu <code>OrdersController</code> und zu <code>app/views/orders/</code>. Das muss weder ein Agent noch ein neuer Kollege nachschlagen.</p>"
+- id: eins_lesen-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Der Bestelltest legt eine echte Bestellung an. Warum stimmt der Bestand danach trotzdem wieder?
+    a: Der Test läuft in einer Transaktion, die am Ende zurückgerollt wird.
+    b: Der Test storniert die Bestellung, und das Model bucht den Bestand zurück.
+    c: 'Testbestellungen mit <code>test: true</code> ändern den Bestand gar nicht.'
+    richtig: b
+    warum: Der Schritt „Stornieren“ setzt den Status auf <code>cancelled</code>. Darauf bucht <code>Order</code> mit <code>after_update :restock</code> zurück, und der Schritt „Bestand ist zurück“ prüft genau das.
+    tipp: Lies die letzten drei Schritte. Der Schritt „Bestand ist gesunken“ steht auch da.
+  blocks: []

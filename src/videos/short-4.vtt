@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.409
+Fast alles, was die Verwaltungsseite kann,
+
+00:00:03.409 --> 00:00:06.344
+gibt es auch in Form von 12 MCP-Tools.
+
+00:00:06.344 --> 00:00:09.647
+System Owner und Developer können ihren KI-Agenten
+
+00:00:09.647 --> 00:00:12.666
+damit verbinden – und finden somit Störungen,
+
+00:00:12.666 --> 00:00:16.254
+ohne SSH oder die Verwaltungsseite aufrufen zu müssen.
+
+00:00:16.254 --> 00:00:19.308
+Sieben der 12 MCP-Tools lesen nur.
+
+00:00:19.308 --> 00:00:21.726
+Zwei der Tools prüfen zwar mit echter
+
+00:00:21.726 --> 00:00:24.360
+Last, ändern aber keine produktiven Daten.
+
+00:00:24.360 --> 00:00:26.722
+Und drei Tools greifen in den Betrieb
+
+00:00:26.722 --> 00:00:30.398
+ein und können beispielsweise einen laufenden Import stoppen.
+
+00:00:30.398 --> 00:00:34.220
+Diese drei „schreibenden“ Tools führt der Agent
+
+00:00:34.220 --> 00:00:37.765
+nur nach Freigabe durch einen Menschen aus.
+
+00:00:37.765 --> 00:00:39.528
+Der Aufruf von jedem MCP-Tool wird im
+
+00:00:39.528 --> 00:00:41.055
+Shop unter „KI-Aktivität“ geloggt.
+
+00:00:41.055 --> 00:00:42.428
+Die KI-Demo zeigt,
+
+00:00:42.428 --> 00:00:44.863
+wie ein Developer einen Incident,
+
+00:00:44.863 --> 00:00:47.672
+bei dem der Shop aus unklaren Gründen
+
+00:00:47.672 --> 00:00:51.280
+langsam ist, in wenigen Minuten lösen könnte.

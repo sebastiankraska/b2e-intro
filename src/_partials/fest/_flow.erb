@@ -1,0 +1,4 @@
+<%# A diagram as a row of steps: [ name, subline, note ] each. dazu is an optional line underneath. %>
+<figure class="flow" aria-label="Diagramm: <%= titel %>"><figcaption><h3 style="margin:0 0 4px"><%= titel %></h3><span><%= text %></span></figcaption><ol style="--steps: <%= schritte.size %>">
+<% schritte.each.with_index(1) do |(name, sub, note), number| %><li><span class="no"><%= number %></span><b><%= name %></b><span class="sub"><%= sub %></span><% if note %><p><%= note %></p><% end %></li>
+<% end %></ol><% if defined?(dazu) && dazu %><div class="bg"><b><%= dazu.first %></b><% dazu.drop(1).each do |item| %><span><%= item %></span><% end %></div><% end %></figure>

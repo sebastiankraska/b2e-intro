@@ -1,0 +1,69 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: dagegen
+sections:
+- id: eins_dagegen-1
+  type: kopf
+  column: full
+  settings:
+    kick: Frage 5 · Dagegen
+    titel: Die härtesten Einwände
+    lead: Rails kann für viele Aufgaben das falsche Tool sein. Diese Einwände sind ernst gemeint.
+  blocks: []
+- id: eins_dagegen-2
+  type: tabelle
+  column: full
+  settings:
+    spalte1: Einwand
+    spalte2: Was der Shop dazu zeigt
+    spalte3: Was offen bleibt
+  blocks:
+  - id: eins_dagegen-2-1
+    settings:
+      a: Keine statischen Typen
+      b: 105 Tests, RuboCop und Brakeman
+      c: Findet das so viel wie ein Compiler?
+  - id: eins_dagegen-2-2
+    settings:
+      a: Magie und Callbacks
+      b: Der Bestand sinkt per <code>after_create</code>, nicht in der Kasse
+      c: Liest ein neuer Kollege das schneller oder langsamer?
+  - id: eins_dagegen-2-3
+    settings:
+      a: Ein Schreiber zur Zeit
+      b: 'SQLite: Ein Import mit 1.000.000 Zeilen hielt alle Bestellungen auf. Das ist der Incident der KI-Demo.'
+      c: Ab wann braucht es eine Datenbank mit eigenem Server?
+  - id: eins_dagegen-2-4
+    settings:
+      a: Ruby ist langsam
+      b: Shopify hat seinen Storefront-Renderer <a href="https://shopify.engineering/rust">in Rust neu geschrieben</a>, mit der Ruby-Version als Spezifikation.
+      c: Wie viele Applikationen kommen je an diese Grenze?
+  - id: eins_dagegen-2-5
+    settings:
+      a: Weniger Ruby-Entwickler
+      b: Nichts. Das ist ein Argument über Menschen, nicht über Code.
+      c: Wie viel zählt es, wenn Agenten den größten Teil schreiben?
+- id: eins_dagegen-zustand
+  type: platzhalter
+  column: full
+  hidden: false
+  settings:
+    art: Screenshot · Desktop
+    variante: normal
+    text: "<p><b>Seite:</b> Verwaltung · Health (<code>/admin/health</code>), als Administrator.<br><b>Ansicht:</b> Desktop, 1280 px.</p><p><b>Zustand:</b> Während der Import mit 1.000.000 Zeilen läuft. Oben rot der Satz „Auffällig: …“.</p><p><b>Hervorheben:</b> die Zeile „Schreiben, eine Zeile“ mit Sekunden statt Millisekunden, daneben Startseite und Geräteliste, die schnell bleiben, und „Laufender Import“.</p>"
+  blocks: []
+- id: eins_dagegen-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Ein Import schreibt gerade einen Block von 1.000 Zeilen. Was passiert mit einer Bestellung in dieser Zeit?
+    a: Sie scheitert sofort mit dem Fehler „database is locked“.
+    b: Sie läuft parallel, weil jede Transaktion ihre eigene Verbindung hat.
+    c: Sie wartet, bis der Block geschrieben ist, und geht dann durch.
+    richtig: c
+    warum: 'SQLite lässt immer nur einen Schreiber zu. Die anderen warten, hier bis zu 5 Sekunden (<code>timeout: 5000</code>). Deshalb fand der Agent im Incident keine Fehler, nur lange Zeiten.'
+    tipp: Im Incident meldete der Shop „Keine Fehler“. Und die Datenbank ist nicht PostgreSQL.
+  blocks: []

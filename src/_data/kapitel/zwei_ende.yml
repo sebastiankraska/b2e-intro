@@ -1,0 +1,30 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: ende
+sections:
+- id: zwei_ende-1
+  type: kopf
+  column: full
+  settings:
+    kick: Zum Schluss
+    titel: Was bleibt, ist eine Frage
+    lead: ''
+  blocks: []
+- id: zwei_ende-2
+  type: text
+  column: full
+  settings:
+    stil: normal
+    titel: Ein Satz pro Zustand
+    text: "<p>Ein Administrator hat einen Incident gelöst, ohne eine Oberfläche zu öffnen. Das ging, weil jedes Tool nur ein paar Zeilen über Methoden liegt, die es ohnehin gibt, und weil jedes Model seinen Zustand in einem Satz sagen kann: Über <code>summary</code> in drei Models steht fast wörtlich derselbe Kommentar: „The same sentence for the AI and for the Verwaltung.“</p><p>Ob das an Rails liegt oder an der Art, wie der Shop geschrieben ist, lässt sich an einem kleinen Shop nicht ablesen. In Spring oder NestJS ginge dasselbe. Offen ist, wie viel Code es dort bräuchte, und wie viel davon man lesen muss, um ihm zu vertrauen.</p>"
+  blocks: []
+- id: zwei_ende-3
+  type: text
+  column: full
+  settings:
+    stil: fussnote
+    titel: ''
+    text: "<p>Shop und Firma sind erfunden. Alle Zahlen stammen aus dem Repository des Shops und aus der Aufnahme der KI-Demo. Code steht wörtlich da, mit Datei und Zeile.</p>"
+  blocks: []

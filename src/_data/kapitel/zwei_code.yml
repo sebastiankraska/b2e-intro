@@ -1,0 +1,115 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: code
+sections:
+- id: zwei_code-1
+  type: kopf
+  column: full
+  settings:
+    kick: Im Code
+    titel: Drei Stellen, die den Fall tragen
+    lead: Kein Tool rechnet selbst. Jedes ruft ein Model auf, das auch die Verwaltung im Browser benutzt.
+  blocks: []
+- id: zwei_code-2
+  type: code
+  column: full
+  settings:
+    titel: Der erste Satz von shop_health
+    code: |-
+      def problems
+        [ *pages.filter_map { |name, milliseconds| slow name, milliseconds, SLOW[:page] },
+          slow("Schreiben", write, SLOW[:write]),
+          ("#{errors.count} Fehler in der letzten Stunde" if errors.any?),
+          ("der letzte Lasttest hatte #{load_test.failures} Fehler" if load_test&.failures&.positive?),
+          ("der letzte Bestelltest war #{order_test.state_name.downcase}" if order_test && order_test.state != "passed") ].compact
+      end
+    datei: <a href="shop:app/models/shop_health.rb">app/models/shop_health.rb · problems</a>
+    text: Jede Auffälligkeit ist ein Satz auf Deutsch. Der Agent liest ihn, die Verwaltung sieht ihn auf der Seite „Zustand“. Ein Dashboard oder einen Parser braucht es dafür nicht.
+  blocks: []
+- id: zwei_code-3
+  type: code
+  column: full
+  settings:
+    titel: Das Tool, das stoppt
+    code: |-
+      class StopImportTool < ApplicationTool
+        tool_name "stop_import"
+        description "Stoppt einen laufenden Produktimport nach dem Block, den er gerade schreibt. " \
+          "Was er bis dahin gelesen hat, bleibt im Shop. Frag vorher den Menschen, ob du stoppen sollst."
+        input_schema properties: { import_id: { type: "integer" } }, required: [ "import_id" ]
+        annotations destructive_hint: true
+
+        def self.call(import_id:)
+          import = ProductImport.find(import_id)
+          return reply "#{import.summary} Er läuft nicht mehr, es gibt nichts zu stoppen." unless import.running?
+
+          import.stop!
+          reply "#{import.summary} Die Datenbank ist wieder frei, sobald sein letzter Block geschrieben ist, in ein, zwei Sekunden."
+        rescue ActiveRecord::RecordNotFound
+          refuse "Diesen Import gibt es nicht."
+        end
+      end
+    datei: <a href="shop:app/tools/stop_import_tool.rb">app/tools/stop_import_tool.rb</a>
+    text: 'Die Beschreibung bittet den Agenten, vorher zu fragen. <code>destructive_hint: true</code> sagt seinem Client, dass der Aufruf etwas ändert. Erzwingen kann der Shop die Rückfrage nicht.'
+  blocks: []
+- id: zwei_code-4
+  type: code
+  column: full
+  settings:
+    titel: Die Ursache
+    code: |-
+      # Before each batch it looks whether someone stopped the import, so stopping takes effect within one batch.
+      def read_now
+        each_batch do |lines, first_number|
+          return if reload.stopped?
+
+          transaction do
+            lines.each.with_index(first_number) { |line, number| read(line, number) }
+            save!
+          end
+        end
+
+        finish!
+      end
+    datei: <a href="shop:app/models/product_import.rb">app/models/product_import.rb · read_now</a>
+    text: Jeder Block von 1.000 Zeilen ist eine Transaktion. SQLite lässt immer nur einen Schreiber zu. Solange ein Block läuft, warten Warenkorb und Bestellungen. Vor jedem Block sieht der Import nach, ob jemand gestoppt hat.
+  blocks: []
+- id: zwei_code-5
+  type: galerie
+  column: full
+  settings:
+    hinweis: Screenshots · wischen oder scrollen
+    art: Screenshot
+    label: Galerie mit Screenshots der Verwaltung
+  blocks:
+  - id: zwei_code-5-1
+    settings:
+      titel: Zustand
+      text: dieselbe Tabelle, die shop_health dem Agenten gibt
+  - id: zwei_code-5-2
+    settings:
+      titel: Importe
+      text: Import 1 mit 1.000.000 Zeilen und dem Button zum Stoppen
+  - id: zwei_code-5-3
+    settings:
+      titel: Bestelltests
+      text: Test 1 grün, aber langsam, Test 2 schnell
+  - id: zwei_code-5-4
+    settings:
+      titel: KI-Aktivität
+      text: jeder Tool-Aufruf des Agenten mit Zeit und Dauer
+- id: zwei_code-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Der Host war laut Monitoring gesund, während Bestellen hing. Wie passt das zusammen?
+    a: CPU und Speicher waren knapp, aber noch unter der Alarmgrenze.
+    b: Der Deploy vom Vortag hatte einen langsamen Codepfad eingebaut.
+    c: Der Server hatte Luft. Nur das Schreiben in die Datenbank wartete auf den Import.
+    richtig: c
+    warum: "<code>ShopHealth</code> misst auch das Schreiben: eine Zeile ändern und zurückrollen. Solange der Import einen Block schreibt, dauert das Sekunden, obwohl die Seiten schnell antworten."
+    tipp: Lesen ging schnell. Was misst <code>shop_health</code> außer den Seiten?
+  blocks: []

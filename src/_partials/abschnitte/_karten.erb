@@ -1,0 +1,5 @@
+<h3 class="grp"><%= a.field :span, "titel", class: "grp-t" %> <%= a.field :span, "zusatz" %></h3>
+<div class="ev">
+<% a.blocks.each do |b| %><div<%= b.attributes %>><%= b.field :h3, "titel" %><%= b.field :div, "text" %><%= b.field :p, "notiz", class: "note" %><% if !b.blank?("zitat") || b.editing? %><blockquote<%= " data-optional".html_safe if b.blank?("zitat") %>>„<%= b.field :span, "zitat" %>“<%= b.field :footer, "quelle" %></blockquote><% end %><% if !b.blank?("ph_text") || b.editing? %><div class="ph" style="margin:10px 0 0"<%= " data-optional".html_safe if b.blank?("ph_text") %>><%= b.field :span, "ph_art", class: "k" %><%= b.field :div, "ph_text" %></div><% end %></div>
+<% end %>
+</div>

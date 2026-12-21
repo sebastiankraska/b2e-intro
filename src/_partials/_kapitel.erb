@@ -1,0 +1,13 @@
+<% view = kapitel_view(id) %>
+<<%= view.tag %><%= view.attributes %>><div class="wrap">
+<% view.groups.each do |group| %>
+<% if group.columns %>
+<div class="cols">
+<div><% group.left.each do |section| %><%= render "abschnitt", section: %><% end %></div>
+<div><% group.right.each do |section| %><%= render "abschnitt", section: %><% end %></div>
+</div>
+<% else %>
+<% group.sections.each do |section| %><%= render "abschnitt", section: %><% end %>
+<% end %>
+<% end %>
+</div></<%= view.tag %>>

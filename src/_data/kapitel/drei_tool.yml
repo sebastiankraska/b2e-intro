@@ -1,0 +1,112 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: tool
+sections:
+- id: drei_tool-1
+  type: kopf
+  column: full
+  settings:
+    kick: Datei 3 von 3
+    titel: Ein Tool für den KI-Agenten
+    lead: 'Der Shop ist auch ein MCP-Server. Ein Administrator kann ihn aus seinem Agenten heraus betreiben: Zustand prüfen, Importe stoppen, Bestell- und Lasttests starten.'
+  blocks: []
+- id: drei_tool-2
+  type: code
+  column: full
+  settings:
+    titel: Einen Import stoppen
+    code: |-
+      class StopImportTool < ApplicationTool
+        tool_name "stop_import"
+        description "Stoppt einen laufenden Produktimport nach dem Block, den er gerade schreibt. " \
+          "Was er bis dahin gelesen hat, bleibt im Shop. Frag vorher den Menschen, ob du stoppen sollst."
+        input_schema properties: { import_id: { type: "integer" } }, required: [ "import_id" ]
+        annotations destructive_hint: true
+
+        def self.call(import_id:)
+          import = ProductImport.find(import_id)
+          return reply "#{import.summary} Er läuft nicht mehr, es gibt nichts zu stoppen." unless import.running?
+
+          import.stop!
+          reply "#{import.summary} Die Datenbank ist wieder frei, sobald sein letzter Block geschrieben ist, in ein, zwei Sekunden."
+        rescue ActiveRecord::RecordNotFound
+          refuse "Diesen Import gibt es nicht."
+        end
+      end
+    datei: <a href="shop:app/tools/stop_import_tool.rb">app/tools/stop_import_tool.rb</a>
+    text: ''
+  blocks: []
+- id: drei_tool-importe
+  type: platzhalter
+  column: left
+  hidden: false
+  settings:
+    art: Screenshot · Desktop
+    variante: normal
+    text: "<p><b>Seite:</b> Verwaltung · Importe (<code>/admin/importe</code>), als Administrator.<br><b>Ansicht:</b> Desktop, 1280 px.</p><p><b>Zustand:</b> Der Import mit 1.000.000 Zeilen läuft, Badge „Läuft“, darunter die fertigen Importe der letzten Nächte mit je 13 Zeilen.</p><p><b>Hervorheben:</b> den Satz mit Zeilen pro Sekunde und „fertig gegen …“ und den Button „Stoppen“.</p>"
+  blocks: []
+- id: drei_tool-zugang
+  type: platzhalter
+  column: right
+  hidden: false
+  settings:
+    art: Screenshot · Desktop
+    variante: normal
+    text: "<p><b>Seite:</b> KI-Zugang (<code>/ai_access</code>), als Administrator.<br><b>Ansicht:</b> Desktop, 1280 px.</p><p><b>Zustand:</b> Frisch geladen. Den Token im Befehl unkenntlich machen.</p><p><b>Hervorheben:</b> den Befehl <code>claude mcp add …</code> und in der Liste „Was dein Agent kann“ den Eintrag <code>stop_import</code>.</p>"
+  blocks: []
+- id: drei_tool-3
+  type: gespraech
+  column: full
+  settings: {}
+  blocks:
+  - id: drei_tool-3-1
+    settings:
+      sprecher: ts
+      text: Beschreibung, Schema, Methode. So sieht das im TypeScript-SDK auch aus, nur mit Zod statt Hash.
+  - id: drei_tool-3-2
+    settings:
+      sprecher: java
+      text: Und in Spring AI mit <code>@Tool</code> an einer Methode. Was ist hier anders?
+  - id: drei_tool-3-3
+    settings:
+      sprecher: ruby
+      text: Am Tool selbst wenig. <code>stop!</code> und <code>summary</code> gibt es schon für die Verwaltung im Browser. Das Tool ist nur eine Tür mehr.
+  - id: drei_tool-3-4
+    settings:
+      sprecher: java
+      text: Woher weiß der Agent, dass er nicht einfach stoppen soll?
+  - id: drei_tool-3-5
+    settings:
+      sprecher: ruby
+      text: 'Aus der Beschreibung: „Frag vorher den Menschen.“ Ob er sich daran hält, liegt am Agenten. Erzwingen kann der Shop das nicht.'
+  - id: drei_tool-3-6
+    settings:
+      sprecher: ts
+      text: Ehrlich. Und wer sieht das Tool überhaupt?
+  - id: drei_tool-3-7
+    settings:
+      sprecher: ruby
+      text: Nur der Administrator. Mitarbeiter kaufen im Browser ein, über MCP lässt der Shop nur ihn herein, mit seinem Token. <a href="shop:app/controllers/mcp_controller.rb">Hier steht es</a>.
+- id: drei_tool-4
+  type: platzhalter
+  column: full
+  settings:
+    art: KI-Demo, eingebettet
+    variante: demo
+    text: "<p><b>Die KI-Demo „Der Mitarbeitershop ist extrem langsam“.</b> Hier stoppt der Agent genau diesen Import, nachdem der Administrator „Ja“ gesagt hat. Danach braucht der Bestelltest 33 ms statt 6.997 ms. Die Antworten des Shops sind echt aufgenommen, Jira und GitHub nachgestellt.</p>"
+  blocks: []
+- id: drei_tool-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Was hindert den Agenten daran, einen Import ohne Rückfrage zu stoppen?
+    a: Der Shop wartet auf eine Bestätigung, bevor <code>stop_import</code> etwas tut.
+    b: MCP sperrt Tools mit <code>destructive_hint</code>, bis ein Mensch zustimmt.
+    c: Nur die Beschreibung und der Agent selbst. Erzwingen kann der Shop es nicht.
+    richtig: c
+    warum: 'Die Beschreibung sagt „Frag vorher den Menschen“. <code>destructive_hint: true</code> sagt dem Client, dass der Aufruf etwas ändert. Ob er nachfragt, entscheiden Agent und Client.'
+    tipp: Lies <code>self.call</code>. Fragt der Shop dort irgendwen?
+  blocks: []

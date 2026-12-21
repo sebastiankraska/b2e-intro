@@ -1,0 +1,47 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: ende
+sections:
+- id: drei_ende-1
+  type: kopf
+  column: full
+  settings:
+    kick: Am Ende
+    titel: Worauf sich die drei einigen
+    lead: ''
+  blocks: []
+- id: drei_ende-2
+  type: fazit
+  column: full
+  settings: {}
+  blocks:
+  - id: drei_ende-2-1
+    settings:
+      titel: Kurz liest sich schnell
+      text: Alle drei kommen schnell durch die Dateien. Zwei vermissen, dass Abhängigkeiten und Typen dastehen.
+  - id: drei_ende-2-2
+    settings:
+      titel: Konventionen sind Wissen
+      text: Wer sie kennt, braucht weniger Code. Wer sie nicht kennt, braucht jemanden, der sie erklärt, oder einen Agenten.
+  - id: drei_ende-2-3
+    settings:
+      titel: Das Tool ist nicht der Punkt
+      text: Ein MCP-Tool sieht in allen drei Welten ähnlich aus. Interessant ist, wie viel Code darunter liegt.
+- id: drei_ende-3
+  type: text
+  column: full
+  settings:
+    stil: normal
+    titel: Und ich?
+    text: '<p>Bruce Schneier schrieb 1999 in <a href="https://www.schneier.com/essays/archives/1999/11/a_plea_for_simplicit.html">A Plea for Simplicity</a>: „The worst enemy of security is complexity.“ DHH spricht von den <a href="https://world.hey.com/dhh/merchants-of-complexity-4851301b">merchants of complexity</a>, die Komplexität verkaufen, weil Einfaches billig aussieht. Beides klingt richtig. Beides glaubt man auch gern, wenn man gerade etwas Einfaches gebaut hat.</p><p>Vielleicht ist Rails für viele Aufgaben das falsche Tool. Diese Seite will das nicht entscheiden. Sie will nur, dass man den Code gelesen hat, bevor man es tut.</p>'
+  blocks: []
+- id: drei_ende-4
+  type: text
+  column: full
+  settings:
+    stil: fussnote
+    titel: ''
+    text: "<p>Shop und Firma sind erfunden. Alle Zahlen stammen aus dem Repository des Shops und aus der Aufnahme der KI-Demo. Code steht wörtlich da, mit Datei und Zeile.</p>"
+  blocks: []

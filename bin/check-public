@@ -1,0 +1,24 @@
+#!/usr/bin/env ruby
+# Runs before every public copy: nothing under private/ is tracked, and no tracked
+# file holds a term from the private denylist. It prints where, never the term.
+# With --message it checks the text on stdin instead, such as a commit message.
+Dir.chdir(File.expand_path("..", __dir__))
+files = `git ls-files -z`.split("\0")
+list = "private/denylist.txt"
+
+abort "Tracked under private/: #{files.grep(%r{\Aprivate/}).join(", ")}" if files.any? { _1.start_with?("private/") }
+abort "#{list} is missing, so nothing can be checked." unless File.exist?(list)
+
+terms = File.readlines(list, chomp: true).reject(&:empty?)
+private_term = Regexp.new(Regexp.union(terms).source, Regexp::IGNORECASE)
+abort "Private terms in the message." if ARGV == [ "--message" ] && $stdin.read.match?(private_term)
+exit if ARGV == [ "--message" ]
+
+hits = files.select { File.file?(_1) }.flat_map do |path|
+  File.binread(path).force_encoding("UTF-8").scrub.each_line.with_index(1).filter_map do |line, number|
+    "#{path}:#{number}" if line.match?(private_term)
+  end
+end
+
+abort "Private terms in:\n#{hits.join("\n")}" if hits.any?
+puts "#{files.size} files, no private terms."

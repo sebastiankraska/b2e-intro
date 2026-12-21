@@ -1,0 +1,16 @@
+<%# Beside the intro: the Short once there is one, until then a placeholder that only development shows. %>
+<% video = a["video"].to_s %>
+<% side = !video.empty? || Bridgetown.env.development? %>
+<div class="hero<%= " is-alone" unless side %>">
+<div>
+<%= a.field :h1, "titel" %>
+<%= a.field :p, "sub", class: "sub" %>
+<%= a.field :div, "frage", class: "q" %>
+<div class="figs">
+<% a.blocks.each do |b| %><div<%= b.attributes %>><%= b.field :b, "wert" %><%= b.field :span, "text" %></div><% end %>
+</div>
+</div>
+<% if !video.empty? %>
+<figure class="short"><%= render "short_video", video:, label: "Short: das ganze Projekt im Überblick", preload: "metadata" %></figure>
+<% elsif side %><div class="ph short tall"><%= a.field :span, "ph_art", class: "k" %><%= a.field :div, "ph_text" %></div><% end %>
+</div>

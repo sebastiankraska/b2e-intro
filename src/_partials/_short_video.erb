@@ -1,0 +1,6 @@
+<%# A Short's video with poster and captions, and the note that a KI avatar speaks. %>
+<video controls playsinline preload="<%= preload %>" poster="<%= relative_url "#{video}.jpg" %>" aria-label="<%= label %>">
+<source src="<%= relative_url "#{video}.mp4" %>" type="video/mp4">
+<track kind="subtitles" srclang="de" label="Deutsch" src="<%= relative_url "#{video}.vtt" %>">
+</video>
+<figcaption>Mensch und Stimme sind KI-generiert. Manche Wörter und Sätze sind daher seltsam betont oder ausgesprochen.</figcaption>

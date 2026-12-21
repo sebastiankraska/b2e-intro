@@ -1,0 +1,40 @@
+#!/usr/bin/env ruby
+
+require "open3"
+
+def git(*args)
+  output, status = Open3.capture2("git", *args, binmode: true)
+  abort "Could not inspect the Git index." unless status.success?
+  output
+end
+
+def report(path, line)
+  label = path.match?(/[[:cntrl:]]/n) ? path.dump : path
+  warn "#{label}:#{line}"
+end
+
+# Check every tracked path, including files force-added despite .gitignore.
+private_paths = git("ls-files", "-z", "--", "private/").split("\0")
+private_paths.each { |path| report(path, 1) }
+exit 1 unless private_paths.empty?
+
+patterns = "private/denylist.txt"
+exit 0 unless File.exist?(patterns)
+terms = File.readlines(patterns, chomp: true, encoding: "UTF-8").reject(&:empty?)
+abort "The local denylist must use UTF-8." unless terms.all?(&:valid_encoding?)
+exit 0 if terms.empty?
+matcher = Regexp.new(Regexp.union(terms).source, Regexp::IGNORECASE)
+
+# Disabling rename detection includes the destination of a rename or copy.
+paths = git("diff", "--cached", "--no-renames", "--diff-filter=AMT",
+            "--name-only", "-z", "--").split("\0")
+blocked = false
+paths.each do |path|
+  blob = git("cat-file", "blob", ":#{path}")
+  blob.force_encoding("UTF-8").scrub.each_line.with_index(1) do |line, number|
+    next unless matcher.match?(line)
+    report(path, number)
+    blocked = true
+  end
+end
+exit 1 if blocked

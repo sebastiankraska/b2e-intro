@@ -1,0 +1,16 @@
+<%# A chapter's Short as a tile beside its heading; it opens large in a dialog. Until its video is in src/, a placeholder that only development shows. %>
+<% video = a["video"].to_s %>
+<% if !video.empty? && File.exist?(File.join(site.source, "#{video}.mp4")) %>
+<div class="short-card">
+<button type="button" class="short-open" aria-haspopup="dialog">
+<span class="thumb"><img src="<%= relative_url "#{video}.jpg" %>" alt="" width="720" height="1280" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+<span class="k">KI-Short ansehen</span><%= a.field :b, "titel" %>
+</button>
+<dialog class="short-dialog" aria-label="Short: <%= a["titel"] %>">
+<figure class="short"><%= render "short_video", video:, label: "Short: #{a["titel"]}", preload: "none" %></figure>
+<form method="dialog"><button class="close">Schließen</button></form>
+</dialog>
+</div>
+<% elsif Bridgetown.env.development? %>
+<div class="ph short-card"><span class="k">KI-Short</span><%= a.field :p, "titel" %><p>Fehlt noch: <code>src<%= video %>.mp4</code></p></div>
+<% end %>

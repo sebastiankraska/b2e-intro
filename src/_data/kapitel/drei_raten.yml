@@ -1,0 +1,41 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: raten
+sections:
+- id: drei_raten-1
+  type: kopf
+  column: full
+  settings:
+    kick: Zwischendurch
+    titel: Rate mal
+    lead: Vier Zeilen aus dem Shop, ohne Rails-Wissen gelesen. Was tun sie? Die Auflösung steht jeweils darunter.
+  blocks: []
+- id: drei_raten-2
+  type: karten
+  column: full
+  settings:
+    titel: Vier Zeilen
+    zusatz: aus app/models
+  blocks:
+  - id: drei_raten-2-1
+    settings:
+      titel: Zeile 1
+      text: "<p><code>Product.where(inventory_count: 1..).order(:price).first</code></p>"
+      notiz: Das günstigste Gerät, von dem mindestens eins auf Lager ist. <code>1..</code> ist ein Bereich ohne Ende.
+  - id: drei_raten-2-2
+    settings:
+      titel: Zeile 2
+      text: "<p><code>scope :up_to, -&gt;(price) { where(price: ..price) if price }</code></p>"
+      notiz: 'Ein Filter „bis zu diesem Preis“. Ohne Preis filtert er nichts: Gibt ein Scope <code>nil</code> zurück, bleiben alle Datensätze.'
+  - id: drei_raten-2-3
+    settings:
+      titel: Zeile 3
+      text: "<p><code>def cancellable? = received?</code></p>"
+      notiz: Stornieren geht, solange die Bestellung eingegangen und noch nicht versendet ist. Das Fragezeichen gehört zum Namen.
+  - id: drei_raten-2-4
+    settings:
+      titel: Zeile 4
+      text: <p><code>errors.add :base, "Es läuft schon ein Lasttest" if LoadTest.running.exists?</code></p>
+      notiz: Immer nur ein Lasttest zur Zeit. Stürzt sein Job ab, zählt er nach zwei Minuten nicht mehr als laufend.

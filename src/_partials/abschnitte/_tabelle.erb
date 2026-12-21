@@ -1,0 +1,7 @@
+<%# Style umfang marks the second column with a green tick and the third with a red cross. %>
+<% umfang = a["stil"] == "umfang" %>
+<% mark = ->(sign, kind) { umfang ? %(<span class="mark is-#{kind}" aria-hidden="true">#{sign}</span> ).html_safe : "" } %>
+<div class="scroll"><table class="stack<%= " is-umfang" if umfang %>" style="margin-top:0"><thead><tr><%= a.field :th, "spalte1" %><%= a.field :th, "spalte2" %><%= a.field :th, "spalte3" %></tr></thead><tbody>
+<% a.blocks.each do |b| %><tr<%= b.attributes %>><td><%= b.field :span, "a" %></td><td><%= mark.("✓", "ok") %><%= b.field :span, "b" %></td><td><%= mark.("✗", "no") %><%= b.field :span, "c" %></td></tr>
+<% end %>
+</tbody></table></div>

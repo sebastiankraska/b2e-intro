@@ -1,0 +1,58 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: komplex
+sections:
+- id: eins_komplex-1
+  type: kopf
+  column: full
+  settings:
+    kick: Frage 4 · Komplexität
+    titel: Sind weniger Teile weniger Risiko?
+    lead: Vier Gedanken, die oft fallen, wenn es um Rails geht. Zu jedem gehört eine Gegenfrage.
+  blocks: []
+- id: eins_komplex-2
+  type: karten
+  column: full
+  settings:
+    titel: Vier Gedanken
+    zusatz: und was man ihnen entgegnen kann
+  blocks:
+  - id: eins_komplex-2-1
+    settings:
+      titel: Ein Framework für eine Person
+      text: '<p>DHH nennt Rails ein <a href="https://world.hey.com/dhh/the-one-person-framework-711e6318">One Person Framework</a>: Eine Person baut damit eine ganze Applikation, mit Datenbank, Jobs, Mails und Frontend. Dieser Shop braucht über Rails hinaus drei <a href="shop:Gemfile">Gems</a>.</p>'
+      notiz: 'Gegenfrage: Bleibt das so einfach, wenn zehn Leute daran arbeiten?'
+  - id: eins_komplex-2-2
+    settings:
+      titel: Händler der Komplexität
+      text: "<p>Mehr Dienste und mehr Schichten wirken gründlicher. Einfaches wirkt billig.</p>"
+      zitat: It's hard to sell simple, because simple looks easy, and who wants to pay for that?
+      quelle: DHH, <a href="https://world.hey.com/dhh/merchants-of-complexity-4851301b">Merchants of complexity</a>, 2024
+      notiz: 'Gegenfrage: Manche Komplexität ist echt. Woran erkennt man, welche?'
+  - id: eins_komplex-2-3
+    settings:
+      titel: Komplexität und Sicherheit
+      text: <p>Eine Applikation, eine Datenbank, ein offener Port, und den erreicht nur <a href="shop:infra/network.tf">CloudFront</a>. Was man überblickt, kann man absichern.</p>
+      zitat: The worst enemy of security is complexity.
+      quelle: Bruce Schneier, <a href="https://www.schneier.com/essays/archives/1999/11/a_plea_for_simplicit.html">A Plea for Simplicity</a>, 1999
+      notiz: 'Gegenfrage: Ist eine kleine Applikation sicherer oder nur leichter zu prüfen?'
+  - id: eins_komplex-2-4
+    settings:
+      titel: Time to Market
+      text: "<p>Wenn Agenten den Code schreiben, wird Tippen billig. Teuer bleibt der Rest: verstehen, prüfen, betreiben, ändern. Wenige Teile sparen vor allem dort.</p>"
+      notiz: 'Gegenfrage: Schreibt ein Agent nicht in jeder Sprache gleich schnell?'
+- id: eins_komplex-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Was läuft vom Shop in Produktion?
+    a: Die Applikation, ein Datenbank-Server und ein Redis für die Jobs.
+    b: Zwei Container aus einem Image auf einem Host. Die Datenbank ist eine Datei.
+    c: Ein einziger Prozess. Die Jobs laufen als Threads im Webserver.
+    richtig: b
+    warum: "<code>compose.production.yaml</code> startet <code>app</code> und <code>jobs</code> aus demselben Image auf einer EC2-Instanz. Die SQLite-Dateien liegen auf einem Volume, einen Datenbank-Server gibt es nicht."
+    tipp: SQLite ist eine Datei, kein Server. Und ein Lasttest soll nicht mit den Seiten konkurrieren, die er misst.
+  blocks: []

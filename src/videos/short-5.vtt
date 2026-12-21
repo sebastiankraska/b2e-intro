@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.535
+Ist Rails eine gute Wahl für neue
+
+00:00:02.535 --> 00:00:05.947
+Projekte, vor allem wenn KI-Agenten den Code schreiben?
+
+00:00:05.947 --> 00:00:09.308
+Sebastian, der Macher hinter diesem Projekt,
+
+00:00:09.308 --> 00:00:11.022
+hält das für möglich.
+
+00:00:11.022 --> 00:00:13.506
+Dafür spricht, dass Rails 22 Jahre alt
+
+00:00:13.506 --> 00:00:15.989
+ist und von Anfang an auf Konventionen
+
+00:00:15.989 --> 00:00:17.609
+gesetzt hat – das heißt,
+
+00:00:17.609 --> 00:00:20.956
+LLMs haben etliche Rails-Projekte gesehen und gelernt,
+
+00:00:20.956 --> 00:00:22.900
+wo welcher Code liegen sollte.
+
+00:00:22.900 --> 00:00:26.850
+Ruby selbst ist außerdem eine expressive Sprache,
+
+00:00:26.850 --> 00:00:29.899
+das heißt: Mit wenig Code lässt sich
+
+00:00:29.899 --> 00:00:32.047
+komplexe Logik beschreiben.
+
+00:00:32.047 --> 00:00:33.336
+Und wenig Code bedeutet,
+
+00:00:33.336 --> 00:00:35.558
+dass mehr Code ins Kontextfenster des LLMs
+
+00:00:35.558 --> 00:00:37.869
+– und in den Kopf des Entwicklers – passt.
+
+00:00:37.869 --> 00:00:41.388
+Dazu kommt, dass Projekte wie Roundhouse Ruby
+
+00:00:41.388 --> 00:00:43.912
+on Rails als eine Art „Code as
+
+00:00:43.912 --> 00:00:47.431
+Specs“ sehen – und Rails-Apps per Transpiling
+
+00:00:47.431 --> 00:00:51.149
+nach Rust, Go oder TypeScript übersetzen wollen.
+
+00:00:51.149 --> 00:00:54.645
+Und Spinel, ein Compiler von Ruby-Erfinder Matz,
+
+00:00:54.645 --> 00:00:56.330
+übersetzt Ruby nach C.
+
+00:00:56.330 --> 00:00:58.712
+Beides – Roundhouse und Spinel – ist
+
+00:00:58.712 --> 00:01:02.231
+noch experimentell und nicht für die Produktion gedacht.
+
+00:01:02.231 --> 00:01:06.120
+Mit Shopify steht eins der größten E-Commerce-Unternehmen
+
+00:01:06.120 --> 00:01:08.334
+hinter Ruby on Rails – es hat
+
+00:01:08.334 --> 00:01:11.446
+handfeste Motivation, Rails weiterzuentwickeln.
+
+00:01:11.446 --> 00:01:15.038
+Shopify will ein Unternehmen für 100 Jahre
+
+00:01:15.038 --> 00:01:19.348
+sein und investiert finanziell und mit Contributions
+
+00:01:19.348 --> 00:01:21.000
+in Ruby und Rails.
+
+00:01:21.000 --> 00:01:22.963
+Gegen Ruby und Rails spricht,
+
+00:01:22.963 --> 00:01:26.216
+dass große Firmen einen großen Talentpool anzapfen
+
+00:01:26.216 --> 00:01:28.684
+wollen – und es gibt wesentlich mehr
+
+00:01:28.684 --> 00:01:32.890
+Java-, JavaScript-, Python- und PHP-Entwickler als Ruby-Entwickler.
+
+00:01:32.890 --> 00:01:36.218
+Daher werden neue Projekte oft eher mit
+
+00:01:36.218 --> 00:01:38.413
+anderen Sprachen gestartet.
+
+00:01:38.413 --> 00:01:41.345
+Außerdem kann Ruby im Vergleich zu anderen
+
+00:01:41.345 --> 00:01:43.280
+Sprachen langsamer sein bzw.
+
+00:01:43.280 --> 00:01:45.975
+für die gleiche Leistung mehr CPU und
+
+00:01:45.975 --> 00:01:47.352
+mehr RAM benötigen.
+
+00:01:47.352 --> 00:01:49.400
+Auch dass Ruby keine eingebauten statischen Typen
+
+00:01:49.400 --> 00:01:50.622
+hat, kann ein Nachteil sein.
+
+00:01:50.622 --> 00:01:54.848
+Und ehrlicherweise hat Shopify selbst seinen Ruby-Monolithen
+
+00:01:54.848 --> 00:01:58.577
+mittels spezieller Tools in Module aufteilen müssen,
+
+00:01:58.577 --> 00:02:02.368
+damit viele Teams gleichzeitig daran arbeiten können.
+
+00:02:02.368 --> 00:02:03.988
+Unterm Strich heißt das:
+
+00:02:03.988 --> 00:02:05.440
+Für ein kleines Team,
+
+00:02:05.440 --> 00:02:07.898
+das schnell etwas Solides bauen will,
+
+00:02:07.898 --> 00:02:09.462
+spricht viel für Rails.
+
+00:02:09.462 --> 00:02:11.998
+Für ein großes Team oder statische Typen
+
+00:02:11.998 --> 00:02:15.433
+gibt es gute Gründe für andere Sprachen und Frameworks.
+
+00:02:15.433 --> 00:02:19.010
+Danke für deine Zeit – und bis bald.

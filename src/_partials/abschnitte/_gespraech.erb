@@ -1,0 +1,6 @@
+<% names = Haupttext::Schema.type("gespraech").block_field("sprecher").options %>
+<div class="chat" aria-label="Simuliertes Gespräch">
+<span class="cap">Simuliertes Gespräch</span>
+<% a.blocks.each do |b| %><div class="m is-<%= b["sprecher"] %>"<%= b.attributes %>><div class="t"><span class="n"><%= names[b["sprecher"]] %></span><%= b.field :span, "text" %></div></div>
+<% end %>
+</div>

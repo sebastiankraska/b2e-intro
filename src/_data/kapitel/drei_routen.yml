@@ -1,0 +1,83 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: routen
+sections:
+- id: drei_routen-1
+  type: kopf
+  column: full
+  settings:
+    kick: Datei 1 von 3
+    titel: Die Adressen
+    lead: Wer ein Rails-Projekt nicht kennt, fängt bei <code>config/routes.rb</code> an. Dort steht jede Adresse des Shops.
+  blocks: []
+- id: drei_routen-start
+  type: platzhalter
+  column: full
+  hidden: false
+  settings:
+    art: Screenshot · Desktop
+    variante: normal
+    text: '<p><b>Seite:</b> Startseite des Shops (<code>/</code>, <code>root "home#show"</code>), angemeldet als Mitarbeiter.<br><b>Ansicht:</b> Desktop, 1280 px.</p><p><b>Zustand:</b> Ganz oben gescrollt: „Mitarbeiter-Shop“, die Kacheln Smartphones und Tablets, darunter „Hier sparst du am meisten“.</p><p><b>Hervorheben:</b> die Adresszeile mit <code>/</code> und den Link zum Warenkorb oben rechts.</p>'
+  blocks: []
+- id: drei_routen-2
+  type: code
+  column: left
+  settings:
+    titel: Warenkorb, Kasse, Bestellungen, KI
+    code: |-
+      resource :cart, only: :show
+      resources :cart_items, only: %i[ create update destroy ]
+      resource :checkout, only: :create
+      resources :orders, only: %i[ index show ] do
+        resource :cancellation, only: :create, module: :orders
+      end
+
+      resource :ai_access, only: %i[ show create ]
+      post "mcp" => "mcp#create"
+    datei: <a href="shop:config/routes.rb#L9-L17">config/routes.rb · Zeile 9–17</a>
+    text: ''
+  blocks: []
+- id: drei_routen-3
+  type: gespraech
+  column: right
+  settings: {}
+  blocks:
+  - id: drei_routen-3-1
+    settings:
+      sprecher: ts
+      text: Das ist wie das Routing in Next.js, nur ohne Ordner. Wo steht, welcher Code bei <code>POST /checkout</code> läuft?
+  - id: drei_routen-3-2
+    settings:
+      sprecher: ruby
+      text: Nirgends ausdrücklich. <code>resource :checkout</code> heißt per Konvention <code>CheckoutsController#create</code>. Das muss man einmal wissen.
+  - id: drei_routen-3-3
+    settings:
+      sprecher: java
+      text: Bei Spring stünde <code>@PostMapping</code> direkt an der Methode. Da sehe ich Adresse und Code an einer Stelle.
+  - id: drei_routen-3-4
+    settings:
+      sprecher: ruby
+      text: Stimmt. Dafür siehst du hier alle Adressen auf einen Blick, und <code>bin/rails routes</code> listet sie mit Controller und Methode.
+  - id: drei_routen-3-5
+    settings:
+      sprecher: ts
+      text: Und Stornieren ist kein <code>DELETE</code>, sondern eine eigene Ressource?
+  - id: drei_routen-3-6
+    settings:
+      sprecher: ruby
+      text: Ja, <code>cancellation</code>. Rails mag Substantive. Daran gewöhnt man sich, oder eben nicht.
+- id: drei_routen-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Welcher Code läuft bei <code>POST /checkout</code>?
+    a: Eine Methode mit <code>@PostMapping("/checkout")</code>, irgendwo im Projekt.
+    b: "<code>CheckoutsController#create</code>, abgeleitet aus <code>resource :checkout</code>."
+    c: Eine Datei im Ordner <code>checkout/</code>, wie beim Routing nach Ordnern in Next.js.
+    richtig: b
+    warum: "<code>resource :checkout, only: :create</code> führt per Konvention zu <code>CheckoutsController#create</code>. <code>bin/rails routes</code> listet jede Adresse mit Controller und Methode."
+    tipp: In Rails steht die Adresse nicht am Code, sondern in <code>config/routes.rb</code>.
+  blocks: []

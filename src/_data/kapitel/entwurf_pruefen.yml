@@ -1,0 +1,69 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: pruefen
+sections:
+- id: entwurf_pruefen-1
+  type: kopf
+  column: left
+  settings:
+    kick: 3 · CI/CD
+    titel: Wie die Entwicklung abgesichert ist
+    lead: Ein Befehl prüft jeden Commit, lokal und in GitHub Actions. Ausgerollt wird nur, was grün ist.
+  blocks: []
+- id: entwurf_pruefen-short
+  type: short
+  column: right
+  settings:
+    titel: Von bin/ci bis AWS, in einer Minute
+    video: /videos/short-3
+  blocks: []
+- id: entwurf_pruefen-4
+  type: ablauf
+  column: full
+  settings:
+    titel: Vom Commit in Produktion
+    text: Ausgerollt wird nur ein Commit, dessen CI grün ist.
+  blocks:
+  - id: entwurf_pruefen-4-1
+    settings:
+      name: Commit
+      sub: auf main
+  - id: entwurf_pruefen-4-2
+    settings:
+      name: bin/ci
+      sub: GitHub Actions
+      notiz: Stil, bekannte Lücken in Gems, Lücken im eigenen Code, Tests.
+  - id: entwurf_pruefen-4-3
+    settings:
+      name: Deploy
+      sub: von Hand gestartet
+      notiz: bricht ab ohne grünen CI-Lauf desselben Commits.
+  - id: entwurf_pruefen-4-4
+    settings:
+      name: Image
+      sub: nach ECR
+      notiz: Anmeldung bei AWS über OIDC, ohne gespeicherten Schlüssel.
+  - id: entwurf_pruefen-4-5
+    settings:
+      name: Host
+      sub: über SSM
+      notiz: startet die Container neu und fragt /up.
+- id: entwurf_pruefen-2
+  type: code
+  column: full
+  settings:
+    titel: bin/ci
+    code: "CI.run do\n  step \"Setup\", \"bin/setup --skip-server\"\n\n  step \"Style: Ruby\", \"bin/rubocop\"\n\n  step \"Security: Gem audit\", \"bin/bundler-audit\"\n  step \"Security: Importmap vulnerability audit\", \"bin/importmap audit\"\n  step \"Security: Brakeman code analysis\", \"bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error\"\n  step \"Tests: Rails\", \"bin/rails test\"\n  step \"Tests: Seeds\", \"env RAILS_ENV=test bin/rails db:seed:replant\"\nend"
+    datei: <a href="shop:config/ci.rb#L3-L13">config/ci.rb · Zeile 3–13</a>
+    text: So erzeugt <code>rails new</code> die Datei. Die Schritte laufen nacheinander. Schlägt einer fehl, ist der ganze Lauf rot.
+  blocks: []
+- id: entwurf_pruefen-2z
+  type: text
+  column: full
+  settings:
+    stil: normal
+    titel: Was jede Zeile tut
+    text: '<ul><li><code>bin/setup --skip-server</code>: installiert die Gems und legt die Datenbank an, ohne den Server zu starten.</li><li><code>bin/rubocop</code>: prüft den Stil des Ruby-Codes nach den Regeln von Rails, etwa Einrückung und Anführungszeichen.</li><li><code>bin/bundler-audit</code>: vergleicht die Versionen aller Gems mit einer Liste bekannter Sicherheitslücken.</li><li><code>bin/importmap audit</code>: macht dasselbe für die JavaScript-Pakete, die der Shop über Importmap lädt.</li><li><code>bin/brakeman …</code>: liest den eigenen Code, ohne ihn auszuführen, und kennt Rails. Es verfolgt, wohin Eingaben aus dem Request fließen: in SQL, in Redirects, in HTML ohne Escaping, in Shell-Befehle. <code>--exit-on-warn</code> macht schon eine einzige Warnung zum Fehler, <code>--quiet --no-pager</code> halten die Ausgabe kurz.</li><li><code>bin/rails test</code>: führt alle Tests aus: Models, Controller, Mails und die MCP-Tools.</li><li><code>db:seed:replant</code>: leert die Test-Datenbank und spielt die Beispieldaten neu ein. So fällt auf, wenn <code>db/seeds.rb</code> nicht mehr läuft.</li></ul>'
+  blocks: []

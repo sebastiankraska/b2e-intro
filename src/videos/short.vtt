@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.907
+Guten Tag, ich bin ein KI-Avatar.
+
+00:00:02.907 --> 00:00:05.393
+Ich zeige dir heute den Prototyp eines
+
+00:00:05.393 --> 00:00:07.934
+Mitarbeiter-Shops für eine fiktive Firma.
+
+00:00:07.934 --> 00:00:10.742
+Mitarbeiter können hier Handys und Tablets kaufen
+
+00:00:10.742 --> 00:00:14.142
+und den Kaufpreis bequem über ihr Gehalt verrechnen lassen.
+
+00:00:14.142 --> 00:00:19.412
+Über „Verwaltung“ können Administratoren Bestellungen und Produkt-Importe
+
+00:00:19.412 --> 00:00:23.121
+prüfen und mit wenigen Klicks eine Testbestellung
+
+00:00:23.121 --> 00:00:25.268
+oder einen Lasttest starten.
+
+00:00:25.268 --> 00:00:29.005
+Und weil wir das Jahr Zweitausendsechsundzwanzig haben,
+
+00:00:29.005 --> 00:00:31.674
+müssen wir natürlich über KI sprechen:
+
+00:00:31.674 --> 00:00:34.818
+Fast alles aus dem Verwaltungsbereich gibt es
+
+00:00:34.818 --> 00:00:37.013
+auch in Form von 12 MCP-Tools.
+
+00:00:37.013 --> 00:00:40.834
+Das heißt: System Owner und Developer können
+
+00:00:40.834 --> 00:00:44.802
+den Shop direkt mit ihrem KI-Agenten verbinden
+
+00:00:44.802 --> 00:00:47.962
+– und bei einem Incident kann jeder
+
+00:00:47.962 --> 00:00:50.534
+innerhalb von Sekunden prüfen,
+
+00:00:50.534 --> 00:00:52.812
+ob der Shop normal läuft.
+
+00:00:52.812 --> 00:00:54.703
+Falls nicht, lässt sich per MCP oft
+
+00:00:54.703 --> 00:00:57.428
+die Ursache herausfinden und teilweise direkt beheben.
+
+00:00:57.428 --> 00:01:00.543
+All das verkürzt die Ausfallzeit.
+
+00:01:00.543 --> 00:01:02.394
+Gebaut wurde der Shop mit Ruby on Rails.
+
+00:01:02.394 --> 00:01:06.118
+Der Code besteht aus rund 1.500 Zeilen
+
+00:01:06.118 --> 00:01:08.870
+Ruby, ist also sehr kompakt.
+
+00:01:08.870 --> 00:01:10.625
+Geschrieben haben ihn größtenteils KI-Agenten.
+
+00:01:10.625 --> 00:01:13.971
+Developer und ihre KI-Agenten prüfen ihre Änderungen
+
+00:01:13.971 --> 00:01:16.592
+am Code lokal über den Befehl „bin/ci“.
+
+00:01:16.592 --> 00:01:18.574
+Dieser führt Tests aus,
+
+00:01:18.574 --> 00:01:22.680
+prüft den Codestil und erkennt Sicherheitsprobleme,
+
+00:01:22.680 --> 00:01:28.980
+zum Beispiel bekannte Lücken in Abhängigkeiten oder potentielle SQL-Injections.
+
+00:01:28.980 --> 00:01:31.249
+Nach dem Push werden diese Tests in
+
+00:01:31.249 --> 00:01:33.833
+GitHub wiederholt – und erst bei Bestehen
+
+00:01:33.833 --> 00:01:37.156
+aller Prüfungen lassen sich Commits auf AWS ausrollen.
+
+00:01:37.156 --> 00:01:39.795
+Natürlich fehlt noch viel an dem Projekt.
+
+00:01:39.795 --> 00:01:42.380
+Es gibt zum Beispiel kein Single Sign-on
+
+00:01:42.380 --> 00:01:43.565
+und keine Backups.
+
+00:01:43.565 --> 00:01:47.048
+Unter diesem Video findest du Links zum
+
+00:01:47.048 --> 00:01:48.975
+Shop und zur KI-Demo.
+
+00:01:48.975 --> 00:01:50.360
+Probier es aus.

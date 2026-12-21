@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haupttext bearbeiten</title>
+<link rel="stylesheet" href="editor.css">
+<script src="editor.js" type="module"></script>
+</head>
+<body class="editor-shell">
+<header class="ed-bar">
+  <strong>Haupttext bearbeiten</strong>
+  <span class="ed-status" role="status" aria-live="polite">Lädt …</span>
+  <span class="ed-gap"></span>
+  <span class="ed-group" role="group" aria-label="Breite der Vorschau">
+    <button type="button" data-do="width" data-width="" aria-pressed="true">Desktop</button>
+    <button type="button" data-do="width" data-width="390" aria-pressed="false">Handy</button>
+  </span>
+  <button type="button" data-do="undo">Rückgängig</button>
+  <button type="button" data-do="redo">Wiederholen</button>
+  <button type="button" data-do="save" class="ed-primary">Sichern</button>
+  <a href="../" target="_blank" rel="noopener">Seite öffnen</a>
+</header>
+<main class="ed-stage"><iframe class="ed-frame" src="../?editor" title="Vorschau zum Bearbeiten"></iframe></main>
+<dialog class="ed-dialog">
+  <form method="dialog">
+    <h2></h2>
+    <div class="ed-fields"></div>
+    <p class="ed-actions"><button value="close">Fertig</button></p>
+  </form>
+</dialog>
+</body>
+</html>

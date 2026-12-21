@@ -1,0 +1,94 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: model
+sections:
+- id: drei_model-1
+  type: kopf
+  column: full
+  settings:
+    kick: Datei 2 von 3
+    titel: Eine Bestellung
+    lead: Das Model <code>Order</code> hat 38 Zeilen. Die ersten 16 sagen fast alles.
+  blocks: []
+- id: drei_model-2
+  type: code
+  column: full
+  settings:
+    titel: Status, Regeln, Mail, Rückbuchung
+    code: |-
+      class Order < ApplicationRecord
+        belongs_to :user
+        has_many :items, class_name: "OrderItem", dependent: :destroy
+
+        enum :status, { received: "received", shipped: "shipped", cancelled: "cancelled" }, validate: true
+
+        validates :items, presence: true
+        validate :items_in_stock, on: :create
+        validate :status_final_once_shipped_or_cancelled, on: :update, if: :status_changed?
+
+        # Test orders come from the order test (OrderTestRun). They are real, but nobody
+        # gets a mail for them, and the Verwaltung only shows them when asked to.
+        scope :real, -> { where(test: false) }
+
+        after_create_commit -> { OrderMailer.with(order: self).received.deliver_later }, unless: :test?
+        after_update :restock, if: -> { saved_change_to_status?(to: "cancelled") }
+    datei: <a href="shop:app/models/order.rb#L1-L16">app/models/order.rb · Zeile 1–16</a>
+    text: ''
+  blocks: []
+- id: drei_model-bestellung
+  type: platzhalter
+  column: full
+  hidden: false
+  settings:
+    art: Screenshot · Handy
+    variante: normal
+    text: "<p><b>Seite:</b> Eine Bestellung (<code>/orders/:id</code>), direkt nach „Jetzt bestellen“, angemeldet als Mitarbeiter.<br><b>Ansicht:</b> Handy, 390 px, hochkant.</p><p><b>Zustand:</b> Status „Eingegangen“, oben die Meldung „Danke! Deine Bestellung ist eingegangen.“</p><p><b>Hervorheben:</b> den Status und den Button „Bestellung stornieren“: Er setzt <code>cancelled</code>, und <code>restock</code> bucht zurück.</p>"
+  blocks: []
+- id: drei_model-3
+  type: gespraech
+  column: full
+  settings: {}
+  blocks:
+  - id: drei_model-3-1
+    settings:
+      sprecher: java
+      text: Kein Feld ist deklariert. Woher weiß die Klasse, dass es <code>status</code> gibt?
+  - id: drei_model-3-2
+    settings:
+      sprecher: ruby
+      text: Aus der Datenbank. Das Model liest seine Spalten aus der Tabelle. <code>db/schema.rb</code> zeigt sie alle an einer Stelle.
+  - id: drei_model-3-3
+    settings:
+      sprecher: ts
+      text: Wie bei Prisma, nur andersherum. Dort erzeugt das Schema den Client, hier fragt das Model die Tabelle.
+  - id: drei_model-3-4
+    settings:
+      sprecher: java
+      text: "<code>after_update :restock</code>. Beim Stornieren bucht also ein Callback den Bestand zurück? Das würde ich im Review anmerken."
+  - id: drei_model-3-5
+    settings:
+      sprecher: ruby
+      text: Berechtigt. Callbacks sind kurz, aber für den Aufrufer unsichtbar. Hier gilt die Regel immer, egal ob Browser, Agent oder Konsole storniert.
+  - id: drei_model-3-6
+    settings:
+      sprecher: ts
+      text: Dann ist es eher eine Regel der Daten als ein Ablauf.
+  - id: drei_model-3-7
+    settings:
+      sprecher: ruby
+      text: So kann man es sehen. Ob es der richtige Ort ist, darüber streiten Rails-Leute selbst.
+- id: drei_model-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Der Administrator lässt eine Bestellung von seinem Agenten stornieren, nicht im Browser. Was passiert mit dem Bestand?
+    a: Nichts. Zurückbuchen müsste das Tool selbst, so wie der Controller der Verwaltung.
+    b: Er wird zurückgebucht, weil die Regel im Model steht und für jeden Weg gilt.
+    c: Er stimmt erst wieder, wenn der nächste nächtliche Import ihn neu setzt.
+    richtig: b
+    warum: "<code>after_update :restock</code> läuft, sobald der Status auf <code>cancelled</code> wechselt. Ob Browser, Agent oder Konsole storniert, ist dem Model gleich."
+    tipp: Such die Zeile mit <code>restock</code>. Steht sie in einem Controller?
+  blocks: []

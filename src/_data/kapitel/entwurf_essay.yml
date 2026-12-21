@@ -1,0 +1,69 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: essay
+sections:
+- id: entwurf_essay-1
+  type: kopf
+  column: left
+  settings:
+    kick: 5 · Rails und KI
+    titel: Rails für neue Projekte?
+    lead: Ist Ruby on Rails heute eine gute Wahl für ein neues Projekt, besonders wenn KI-Agenten den Code schreiben? Sebastian, der hinter diesem Projekt steht, hält das für möglich. Hier streiten Pro und Contra, jeweils mit einem Fazit.
+  blocks: []
+- id: entwurf_essay-short
+  type: short
+  column: right
+  settings:
+    titel: Pro und Contra mit Quellen, in gut zwei Minuten
+    video: /videos/short-5
+  blocks: []
+- id: entwurf_essay-ideen
+  type: karten
+  column: full
+  settings:
+    titel: ''
+    zusatz: ''
+  blocks:
+  - id: entwurf_essay-p-1
+    settings:
+      titel: Rails kann Frontend, Backend, Hintergrundjobs – und eine einzelne Person kann das System komplett verstehen
+      text: <p><b>Pro</b>Ein Monolith passt in einen Kopf und ganz ins Kontextfenster eines Agenten.</p><p><b>Contra</b>Und er ist ein einzelner Punkt, an dem alles ausfällt.</p><p><b>Pro</b>Dafür versteht man ihn. „<a href="https://www.schneier.com/essays/archives/1999/11/a_plea_for_simplicit.html">You can’t secure what you don’t understand</a>“, schrieb Bruce Schneier 1999.</p><p><b>Contra</b>Bis das Team wächst. Shopify musste seinen Monolithen <a href="https://shopify.engineering/shopify-monolith">in Module teilen</a>.</p>
+      notiz: '✅ <b>Fazit:</b> Für neue kleine Projekte passt das. Der Prototyp besteht aus einem einzigen Server, einer SQLite-Datei und rund 1.500 Zeilen Ruby. Und für größere Projekte könnten sich fertige Lösungen anbieten – aus der Rails-Welt etwa <a href="https://solidus.io/">Solidus</a>, wie es die Hamburger Firma <a href="https://blish.de/leistungen/technologie/solidus">Blish</a> anbietet.'
+  - id: entwurf_essay-p-2
+    settings:
+      titel: Ruby und Rails sind expressiv – mit wenig Code lassen sich große Ideen schnell umsetzen
+      text: <p><b>Pro</b>Weniger Code heißt weniger zu lesen, für Agenten und für Menschen. „<a href="https://paulgraham.com/power.html">Succinctness is Power</a>“, sagt Paul Graham.</p><p><b>Contra</b>Knapp heißt oft implizit. Woher kommt diese Methode? Das verwirrt Menschen und Agenten.</p><p><b>Pro</b>Konventionen lernt man einmal, dann liest man jede Rails-App.</p><p><b>Contra</b>Und ohne statische Typen fallen Fehler erst im Test auf. <a href="https://sorbet.org/docs/unsupported">Sorbet</a> und RBS decken nicht alles ab.</p>
+      notiz: '✅ <b>Fazit:</b> Spricht für Rails, wenn Tests da sind. Hier: Shop, Verwaltung und 12 MCP-Tools in rund 1.500 Zeilen, geprüft von 116 Tests.'
+  - id: entwurf_essay-p-3
+    settings:
+      titel: Rails ist langweilig – und Langeweile bedeutet, man kann sich mit wichtigeren Themen beschäftigen
+      text: '<p><b>Pro</b>„<a href="https://boringtechnology.club/">Choose Boring Technology</a>“: Rails ändert sich behutsam. Was ein Modell darüber gelernt hat, stimmt meist noch.</p><p><b>Contra</b>Bewährt heißt auch kleiner werdend. In der <a href="https://survey.stackoverflow.co/2025/technology/">Umfrage von Stack Overflow 2025</a> nutzen 5,9 % Rails.</p><p><b>Pro</b>Für ein kleines Team reicht das.</p><p><b>Contra</b>Wer Leute sucht, die den Code der Agenten prüfen, findet weniger. JetBrains sieht Ruby <a href="https://www.theregister.com/2025/10/21/massive_jetbrains_dev_survey">im langen Rückgang</a>.</p>'
+      notiz: ❌ <b>Fazit:</b> Die Technik ist reif, die Community schrumpft. Wer ein großes Team aufbauen will, hat es mit verbreiteteren Sprachen wie JavaScript, Java oder PHP leichter.
+  - id: entwurf_essay-p-4
+    settings:
+      titel: Einer der größten eCommerce-Anbieter lebt davon, dass sein Rails-Monolith schnell läuft und entwickelt ihn weiter
+      text: '<p><b>Pro</b>Shopify lebt von einem der <a href="https://shopify.engineering/shopify-monolith">größten Rails-Monolithen</a>. Rails wird also weiter gepflegt.</p><p><b>Contra</b>Dann hängt Rails an wenigen Firmen, vor allem an 37signals und Shopify.</p><p><b>Pro</b>Und es trägt: Am Black Friday 2025 kamen <a href="https://blog.bytebytego.com/p/how-shopify-prepares-for-black-friday">rund 8 Mio. Anfragen pro Sekunde</a> an Shopifys Edge an.</p><p><b>Contra</b>Wo es auf Tempo ankam, hat Shopify Ruby ersetzt: Agenten schrieben den Storefront Renderer <a href="https://tldr.tech/dev/2026-12-09">in 90 Tagen nach Rust</a> um.</p>'
+      notiz: ✅ <b>Fazit:</b> Rails bleibt gepflegt, weil große Firmen davon leben. Und wird ein Teil zu langsam, kann ein Agent genau dieses Teil umschreiben.
+  - id: entwurf_essay-p-5
+    settings:
+      titel: Ruby on Rails – als Code as Specs
+      text: <p><b>Pro</b>Modelle haben über 20 Jahre Rails-Code gesehen, und wo welche Datei liegt, steht fest.</p><p><b>Contra</b>Für Python und TypeScript gibt es weit mehr Code. Dass Modelle Ruby genauso gut schreiben, ist nicht belegt.</p><p><b>Pro</b>Eine Rails-App ist fast eine Spezifikation. <a href="https://roundhouse-rb.dev/">Roundhouse</a> übersetzt sie schon in Rust, Go oder TypeScript.</p><p><b>Contra</b>Das ist noch experimentell. Und Typen helfen Agenten, Fehler früh zu sehen.</p>
+      notiz: ❌ <b>Fazit:</b> Nicht belegt. Dieser Shop ist großteils von Agenten geschrieben, aber ob das mit Rails leichter war als mit anderem, ist nicht gemessen. Und Roundhouse und Spinel sind noch nicht für die Produktion gedacht.
+- id: entwurf_essay-strich
+  type: text
+  column: full
+  settings:
+    stil: kasten
+    titel: Unterm Strich
+    text: <p>Für ein kleines Team, das mit Agenten schnell etwas Überschaubares bauen will, spricht viel für Rails. Wer ein großes Team einstellen muss oder auf statische Typen setzt, hat gute Gründe für etwas anderes.</p>
+  blocks: []
+- id: entwurf_essay-quellen
+  type: text
+  column: full
+  settings:
+    stil: fussnote
+    titel: Quellen
+    text: '<ul><li><a href="https://rubyonrails.org/">Ruby on Rails</a> – Die Startseite des Frameworks, das Frontend, Backend und Hintergrundjobs in einer Anwendung vereint.</li><li><a href="https://rubyonrails.org/doctrine">The Rails Doctrine: Convention over Configuration</a> – David Heinemeier Hansson erklärt die Grundsätze von Rails, darunter Konventionen statt Konfiguration.</li><li><a href="https://www.ruby-lang.org/en/">Ruby: A Programmer’s Best Friend</a> – Die Startseite von Ruby, einer dynamischen Sprache, die auf Einfachheit und gut lesbaren Code setzt.</li><li><a href="https://github.com/rubys/roundhouse">Roundhouse: Rails as a specification</a> – Ein Compiler, der Rails-Anwendungen einliest und daraus eigenständige Projekte in anderen Sprachen erzeugt.</li><li><a href="https://intertwingly.net/blog/2026/04/18/Introducing-Roundhouse.html">Sam Ruby: Introducing Roundhouse</a> – Sam Ruby stellt Roundhouse vor und erklärt, wie es Rails-Code auf mehrere Zielsprachen abbilden soll.</li><li><a href="https://github.com/matz/spinel">Spinel: Ruby AOT compiler</a> – Ein experimenteller Compiler von Matz, der Ruby vorab nach C übersetzt.</li><li><a href="https://www.theregister.com/devops/2026/05/06/ruby-inventor-matz-working-on-native-compiler-with-ai-help/5230532">The Register: Ruby inventor Matz working on native compiler with AI help</a> – Ein Bericht darüber, dass Matz mit Hilfe von KI an einem nativen Compiler für Ruby arbeitet.</li><li><a href="https://rubyonrails.org/foundation">The Rails Foundation</a> – Die Stiftung, über die Firmen wie Shopify die Weiterentwicklung von Rails finanzieren.</li><li><a href="https://shopify.engineering/shopify-open-source-philosophy">Shopify Engineering: Shopify and Open Source</a> – Shopify erklärt, warum es als „100-Jahre-Firma“ in Open Source wie Ruby und Rails investiert.</li><li><a href="https://survey.stackoverflow.co/2025/technology">Stack Overflow Developer Survey 2025: Technology</a> – Die Umfrage zeigt, welche Sprachen und Frameworks Entwickler nutzen, Rails kommt auf 5,9 %.</li><li><a href="https://oldmoe.blog/2026/10/02/its-about-time/">Oldmoe: It’s about time!</a> – Der Autor hält Rails für langsam und zeigt, dass ein schlanker Ruby-Stack etwa zehnmal mehr Anfragen schafft.</li><li><a href="https://sorbet.org/">Sorbet: A static type checker for Ruby</a> – Ein Werkzeug von Stripe, das Ruby-Code nachträglich mit statischen Typen prüft.</li><li><a href="https://shopify.engineering/shopify-monolith">Shopify Engineering: Under Deconstruction – The State of Shopify’s Monolith</a> – Shopify beschreibt seinen Rails-Monolithen mit 2,8 Millionen Zeilen und warum es ihn in Module teilt.</li><li><a href="https://shopify.engineering/a-packwerk-retrospective">Shopify Engineering: A Packwerk Retrospective</a> – Shopify zieht Bilanz zu Packwerk, seinem Werkzeug zum Aufteilen von Rails-Anwendungen, und zu dessen Grenzen.</li><li><a href="https://solidus.io/">Solidus</a> – Ein quelloffenes Shopsystem auf Basis von Rails, für Shops, die mehr brauchen als einen Prototyp.</li><li><a href="https://blish.de/leistungen/technologie/solidus">Blish: Solidus</a> – Eine Hamburger Agentur, die im Solidus-Team mitentwickelt und Shops auf Basis des Rails-Shopsystems Solidus baut.</li></ul>'
+  blocks: []

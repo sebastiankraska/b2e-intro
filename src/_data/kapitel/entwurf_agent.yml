@@ -1,0 +1,176 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: mcp
+sections:
+- id: entwurf_agent-1
+  type: kopf
+  column: left
+  settings:
+    kick: 4 · MCP
+    titel: Was die MCP-Anbindung bringt
+    lead: Der Administrator betreibt den Shop aus seinem KI-Agenten heraus. Der Shop ist dafür auch ein MCP-Server mit 12 Tools, das Token gibt es unter „KI-Zugang“.
+  blocks: []
+- id: entwurf_agent-short
+  type: short
+  column: right
+  settings:
+    titel: Zwölf Tools für den KI-Agenten, in einer Minute
+    video: /videos/short-4
+  blocks: []
+- id: entwurf_agent-3
+  type: ablauf
+  column: full
+  settings:
+    titel: Vom Satz zum Model
+    text: Was passiert, wenn der Administrator seinen Agenten fragt.
+  blocks:
+  - id: entwurf_agent-3-1
+    settings:
+      name: Der Administrator
+      sub: fragt in Sätzen
+  - id: entwurf_agent-3-2
+    settings:
+      name: Sein KI-Agent
+      sub: wählt ein Tool
+      notiz: fragt vor Änderungen nach.
+  - id: entwurf_agent-3-3
+    settings:
+      name: POST /mcp
+      sub: mit Token
+      notiz: Nur der Administrator kommt herein.
+  - id: entwurf_agent-3-4
+    settings:
+      name: Das Tool
+      sub: etwa shop_health
+      notiz: Beschreibung, Schema, ein Aufruf.
+  - id: entwurf_agent-3-5
+    settings:
+      name: Das Model
+      sub: dasselbe wie in der Verwaltung
+      notiz: Die Antwort geht zurück, der Aufruf steht in „KI-Aktivität“.
+- id: entwurf_agent-tools-lesen
+  type: tools
+  column: full
+  settings:
+    titel: Nur lesend · 7 Tools
+    zusatz: Zeigen, wie es dem Shop geht.
+  blocks:
+  - id: entwurf_agent-tools-1
+    settings:
+      name: shop_health
+      was: Wie schnell Seiten und Schreiben gerade sind, dazu Fehler, Tests, Import und Version.
+      art: ''
+  - id: entwurf_agent-tools-2
+    settings:
+      name: recent_errors
+      was: Die letzten Fehler, ohne E-Mail-Adressen und Schlüssel.
+      art: ''
+  - id: entwurf_agent-tools-3
+    settings:
+      name: list_imports
+      was: Die Importe des Lieferanten, mit Zeilen und Tempo.
+      art: ''
+  - id: entwurf_agent-tools-4
+    settings:
+      name: import_changes
+      was: Was ein Import an Preisen und Bestand geändert hat.
+      art: ''
+  - id: entwurf_agent-tools-5
+    settings:
+      name: list_all_orders
+      was: Die Bestellungen aller Mitarbeiter.
+      art: ''
+  - id: entwurf_agent-tools-6
+    settings:
+      name: list_low_stock
+      was: Geräte, von denen nur noch wenige da sind.
+      art: ''
+  - id: entwurf_agent-tools-7
+    settings:
+      name: load_test_result
+      was: p50, p95 und Fehler eines Lasttests.
+      art: ''
+- id: entwurf_agent-tools-pruefen
+  type: tools
+  column: full
+  settings:
+    titel: Prüfend · 2 Tools
+    zusatz: Echte Last, aber es werden keine produktiven Daten geändert.
+  blocks:
+  - id: entwurf_agent-tools-8
+    settings:
+      name: run_order_test
+      was: Ein Test-Mitarbeiter bestellt und storniert gleich wieder.
+      art: ''
+  - id: entwurf_agent-tools-9
+    settings:
+      name: run_load_test
+      was: Ein kurzer Lasttest mit Aufrufen und Bestellungen.
+      art: ''
+- id: entwurf_agent-tools-schreiben
+  type: tools
+  column: full
+  settings:
+    titel: Schreibend · 3 Tools
+    zusatz: Greift in den produktiven Betrieb ein und fragt vorher.
+  blocks:
+  - id: entwurf_agent-tools-10
+    settings:
+      name: stop_import
+      was: Stoppt einen laufenden Import nach dem aktuellen Block.
+      art: fragt vorher
+  - id: entwurf_agent-tools-11
+    settings:
+      name: undo_import
+      was: Setzt Preise und Bestand eines Imports zurück.
+      art: fragt vorher
+  - id: entwurf_agent-tools-12
+    settings:
+      name: update_order_status
+      was: Versendet oder storniert eine Bestellung.
+      art: fragt vorher
+- id: entwurf_agent-5
+  type: code
+  column: full
+  settings:
+    titel: Ein Tool, das etwas ändert · 1 · Name und Beschreibung
+    code: "class StopImportTool < ApplicationTool\n  tool_name \"stop_import\"\n  description \"Stoppt einen laufenden Produktimport nach dem Block, den er gerade schreibt. \" \\\n    \"Was er bis dahin gelesen hat, bleibt im Shop. Frag vorher den Menschen, ob du stoppen sollst.\""
+    datei: <a href="shop:app/tools/stop_import_tool.rb#L1-L4">app/tools/stop_import_tool.rb · Zeile 1–4</a>
+    text: 'Der Agent liest nur diese beiden Angaben, wenn er ein Tool aussucht. Die Beschreibung ist für ihn geschrieben: was das Tool tut, was danach bleibt und dass er vorher den Menschen fragen soll.'
+  blocks: []
+- id: entwurf_agent-5b
+  type: code
+  column: full
+  settings:
+    titel: 2 · Was das Tool braucht und was es darf
+    code: 'input_schema properties: { import_id: { type: "integer" } }, required: [ "import_id" ]
+
+      changes destructive: true'
+    datei: <a href="shop:app/tools/stop_import_tool.rb#L5-L6">app/tools/stop_import_tool.rb · Zeile 5–6</a>
+    text: '<code>input_schema</code> sagt dem Agenten, dass er eine Zahl <code>import_id</code> mitschicken muss. <code>changes destructive: true</code> kennzeichnet das Tool als ändernd. Claude Code fragt deshalb nach, bevor es das Tool aufruft.'
+  blocks: []
+- id: entwurf_agent-5c
+  type: code
+  column: full
+  settings:
+    titel: 3 · Der Aufruf
+    code: "def self.call(import_id:)\n  import = ProductImport.find(import_id)\n  return reply \"#{import.summary} Er läuft nicht mehr, es gibt nichts zu stoppen.\" unless import.running?\n\n  import.stop!\n  reply \"#{import.summary} Er schreibt nur noch den Block zu Ende, den er gerade hat, höchstens #{ProductImport::BATCH.to_fs(:delimited)} Zeilen. \" \\\n    \"Danach ist die Datenbank wieder frei.\"\nrescue ActiveRecord::RecordNotFound\n  refuse \"Diesen Import gibt es nicht.\"\nend"
+    datei: <a href="shop:app/tools/stop_import_tool.rb#L8-L17">app/tools/stop_import_tool.rb · Zeile 8–17</a>
+    text: 'Das Tool sucht den Import, und läuft er nicht mehr, sagt es das. Sonst stoppt es ihn über das Model und antwortet in einem Satz, was jetzt passiert. Gibt es den Import nicht, lehnt <code>refuse</code> ab: Der Agent liest den Grund, und sein Client markiert den Aufruf als fehlgeschlagen.'
+  blocks: []
+- id: entwurf_agent-6
+  type: text
+  column: full
+  settings:
+    stil: normal
+    titel: Die KI-Demo
+    text: '<p>Stell dir vor, ein Mitarbeiter meldet, dass der Mitarbeiter-Shop keine Bestellungen mehr annimmt. In der KI-Demo spielst du das als Developer nach und löst das Problem mit mehreren MCP-Servern, darunter dem des Shops. Probier es aus:</p>'
+  blocks: []
+- id: entwurf_agent-7
+  type: fest
+  column: full
+  settings:
+    vorlage: links_ki
+  blocks: []

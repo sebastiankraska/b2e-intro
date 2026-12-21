@@ -1,0 +1,75 @@
+---
+band:
+  tag: header
+  deep: false
+  anchor: ''
+sections:
+- id: entwurf_start-1
+  type: hero
+  column: full
+  settings:
+    titel: Ein kleiner <b>Mitarbeiter‑Shop</b> mit <b>weniger als 2.000 Code‑Zeilen</b> – und mit Anbindung an deinen <b>KI‑Agenten</b>
+    sub: ''
+    frage: <p>Mitarbeiter einer fiktiven Firma bestellen hier Handys und Tablets. Ein integrierter MCP-Server mit 12 Tools zeigt System Ownern und Developern schnell, ob alles in Ordnung ist – und wenn nicht, was kaputt ist.</p>
+    ph_art: Short · Platzhalter
+    ph_text: '<p><b>Platz für einen Short zum Einstieg</b>, 9:16, mit Untertiteln. Inhalt noch offen. Passen würde etwa „Übersicht“ von der Shorts-Seite: Shop, Verwaltung, Code und KI-Demo in einer Minute.</p>'
+    video: /videos/short
+  blocks: []
+- id: entwurf_start-2
+  type: fest
+  column: full
+  settings:
+    vorlage: links
+  blocks: []
+- id: entwurf_start-short
+  type: drehbuch
+  column: full
+  settings:
+    nummer: '0'
+    name: Überblick
+    titel: Das ganze Projekt in einer Minute
+    botschaft: Ein kleiner, einfach gebauter Shop, den ein KI-Agent mitbetreibt. Alles ist offen und zum Ausprobieren da.
+    ziel: 'Der wichtigste Short. Er steht oben neben dem Einstieg und zeigt von allem ein Stück: Shop, Verwaltung, Code, KI-Demo, CI/CD und was fehlt.'
+    laenge: 105 s
+    schluss: Link auf die Erklärseite.
+  blocks:
+  - id: entwurf_start-short-1
+    settings:
+      zeit: 0–10
+      aufnahme: Erklärseite, der Einstieg „Choose Boring Technology“, langsam bis zu den Links scrollen.
+      sagt: 'Guten Tag, ich bin ein KI-Avatar. In gut einer Minute zeige ich dir ein kleines Projekt: einen Mitarbeiter-Shop für die Firma Nordfunk. Shop und Firma sind erfunden.'
+  - id: entwurf_start-short-2
+    settings:
+      zeit: 10–20
+      aufnahme: 'Handy, Shop als Mitarbeiter: Startseite, ein Gerät antippen, in den Warenkorb, „Jetzt bestellen“, die Bestätigung.'
+      sagt: 'Mitarbeiter kaufen hier Handys und Tablets, bezahlt wird über das Gehalt. Bestellen, stornieren, eine Mail bei Eingang: Mehr braucht der Shop nicht.'
+  - id: entwurf_start-short-3
+    settings:
+      zeit: 20–32
+      aufnahme: Editor, Dateibaum von <code>app/</code> aufklappen, dann im Terminal <code>wc -l</code> über die Ruby-Dateien, Zoom auf die Summe.
+      sagt: Gebaut ist er mit Ruby on Rails, so wie rails new es anlegt, mit nur drei zusätzlichen Gems. Der ganze Shop hat rund 1.500 Zeilen Ruby. Geschrieben haben ihn größtenteils KI-Agenten.
+  - id: entwurf_start-short-4
+    settings:
+      zeit: 32–44
+      aufnahme: Gelbe Leiste, zum Administrator wechseln. Seite „Health“, dann „Importe“ und „Bestelltests“, je kurz.
+      sagt: 'Über die Verwaltungs-Seite pflegt die Geräte und sieht, wie es dem Shop geht: wie schnell er liest und schreibt, welche Importe laufen und wie lange eine Testbestellung braucht.'
+  - id: entwurf_start-short-5
+    settings:
+      zeit: 44–57
+      aufnahme: 'KI-Demo: die erste Frage wird abgeschickt, die Card von <code>shop_health</code> klappt auf, später die Freigabe „Erlauben“.'
+      sagt: Der Administrator kann den Shop auch aus seinem KI-Agenten heraus betreiben, über MCP. Der Shop bietet ihm zwölf Tools, und vor jeder Änderung fragt der Agent nach. Die KI-Demo zeigt das an einem Incident.
+  - id: entwurf_start-short-6
+    settings:
+      zeit: 57–72
+      aufnahme: Terminal, <code>bin/ci</code> läuft durch, alles grün. Dann <code>.github/workflows/deploy.yml</code>, Zoom auf „Require a green CI run of this commit“ und „Build and push the image“.
+      sagt: 'Was das Entwickeln angeht, gilt: Jede Änderung am Code kann man über bin/ci prüfen: also den Ruby Stil, mögliche Sicherheitslücken in Abhängigkeiten und Tests. Auch GitHub selbst führt diese Schritte durch, bevor es den Code nach AWS pusht.'
+  - id: entwurf_start-short-7
+    settings:
+      zeit: 72–80
+      aufnahme: Erklärseite, die Tabelle „Drin“ und „Nicht drin“, langsam von oben nach unten.
+      sagt: Natürlich fehlt noch viel. Es gibt kein Single Sign-on und keine Backups. Das Ganze ist ein Prototyp, mehr nicht.
+  - id: entwurf_start-short-8
+    settings:
+      zeit: 80–105
+      aufnahme: 'Die Links oben auf der Erklärseite. Dann kurz: als Mitarbeiter „Jetzt bestellen“, als Administrator eine Bestellung stornieren, zuletzt die KI-Demo mit mehreren Cards im Chat.'
+      sagt: Unten findest du Links zum Shop und zur KI-Demo. Bestell gern testweise etwas als Mitarbeiter. Oder storniere eine Bestellung als Administrator. Oder spiele über die KI-Demo nach, wie ein Developer in Zukunft einen Incident lösen könnte, ohne sich über SSH irgendwo anzumelden oder durch 12 verschiedene Browser-Tabs zu springen.

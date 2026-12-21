@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.083
+Der Befehl „bin/ci“ hilft Agenten und Entwicklern,
+
+00:00:04.083 --> 00:00:05.627
+den Code zu prüfen,
+
+00:00:05.627 --> 00:00:08.137
+bevor sie ihn auf GitHub pushen.
+
+00:00:08.137 --> 00:00:10.218
+„bin/ci“ prüft den Codestil,
+
+00:00:10.218 --> 00:00:12.363
+bekannte Lücken in den Gems,
+
+00:00:12.363 --> 00:00:16.462
+Lücken wie SQL-Injection im eigenen Code und die Tests.
+
+00:00:16.462 --> 00:00:21.501
+Auf einem typischen Entwickler-Laptop dauert das keine halbe Minute.
+
+00:00:21.501 --> 00:00:24.448
+Auf GitHub laufen dieselben Prüfungen noch einmal.
+
+00:00:24.448 --> 00:00:25.540
+Nur ein Commit,
+
+00:00:25.540 --> 00:00:26.863
+der dort grün ist,
+
+00:00:26.863 --> 00:00:28.876
+lässt sich auf AWS ausrollen.
+
+00:00:28.876 --> 00:00:31.251
+Auf AWS läuft der Shop auf einem
+
+00:00:31.251 --> 00:00:34.576
+kleinen EC2-Server, und zwar in zwei Containern.
+
+00:00:34.576 --> 00:00:36.903
+Der app-Container zeigt die Seiten.
+
+00:00:36.903 --> 00:00:40.751
+Der jobs-Container erledigt Importe und Lasttests.
+
+00:00:40.751 --> 00:00:43.475
+So bremst ein Lasttest nicht oder zumindest
+
+00:00:43.475 --> 00:00:44.543
+kaum die Seiten,
+
+00:00:44.543 --> 00:00:45.451
+die er misst.
+
+00:00:45.451 --> 00:00:47.687
+Ideal ist es trotzdem nicht,
+
+00:00:47.687 --> 00:00:52.290
+dass der Lasttest von der gleichen Maschine ausgeführt wird.
+
+00:00:52.290 --> 00:00:55.719
+Vor dem EC2-Server sitzt das CDN CloudFront
+
+00:00:55.719 --> 00:00:58.677
+für HTTPS und Caching von JavaScript,
+
+00:00:58.677 --> 00:01:00.021
+CSS und Bildern.
+
+00:01:00.021 --> 00:01:02.480
+HTML-Seiten cacht es derzeit noch nicht.

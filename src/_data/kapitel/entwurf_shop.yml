@@ -1,0 +1,163 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: shop
+sections:
+- id: entwurf_shop-1
+  type: kopf
+  column: left
+  settings:
+    kick: 1 · Der Shop
+    titel: Der Shop und seine Infrastruktur
+    lead: Mitarbeiter bestellen Handys und Tablets, bezahlt wird über das Gehalt. Über die Verwaltungsansicht prüfen Administratoren Importe und Bestellungen – in der GUI oder über MCP.
+  blocks: []
+- id: entwurf_shop-short
+  type: short
+  column: right
+  settings:
+    titel: Der Shop in einer halben Minute
+    video: /videos/short-1
+  blocks: []
+- id: entwurf_shop-3
+  type: galerie
+  column: full
+  settings:
+    hinweis: 6 Screenshots aus dem Shop · zur Seite wischen, antippen zum Vergrößern
+    art: Screenshot
+    label: Galerie mit Screenshots aus Shop und Verwaltung
+  blocks:
+  - id: entwurf_shop-3-1
+    settings:
+      titel: Startseite
+      text: als Mitarbeiter, am Rechner
+      bild: /images/galerie/startseite.webp
+  - id: entwurf_shop-3-2
+    settings:
+      titel: Ein Gerät
+      text: mit Mitarbeiterpreis und UVP, am Handy
+      bild: /images/galerie/geraet.webp
+  - id: entwurf_shop-3-3
+    settings:
+      titel: Warenkorb
+      text: „Jetzt bestellen“, am Handy
+      bild: /images/galerie/warenkorb.webp
+  - id: entwurf_shop-3-4
+    settings:
+      titel: Verwaltung · Health
+      text: dieselben Zahlen wie shop_health
+      bild: /images/galerie/zustand.webp
+  - id: entwurf_shop-3-5
+    settings:
+      titel: Verwaltung · KI-Aktivität
+      text: jeder Aufruf des Agenten
+      bild: /images/galerie/ki.webp
+  - id: entwurf_shop-3-6
+    settings:
+      titel: Verwaltung · Bestelltests
+      text: jeder Schritt einer Probebestellung
+      bild: /images/galerie/bestelltests.webp
+- id: entwurf_shop-5
+  type: ablauf
+  column: full
+  settings:
+    titel: Aufbau
+    text: Ein Server, zwei Container, eine Datei als Datenbank. Zusammen etwa 21 € im Monat, plus Steuer.
+  blocks:
+  - id: entwurf_shop-5-1
+    settings:
+      name: Browser und Agent
+      sub: Mitarbeiter, Verwaltung, KI-Agent
+      notiz: Seiten im Browser, Tools über MCP.
+  - id: entwurf_shop-5-2
+    settings:
+      name: CloudFront
+      sub: vorne, mit HTTPS, ~0 €
+      notiz: Nur CloudFront erreicht den Server. Bei so wenig Verkehr kostet CloudFront nichts.
+  - id: entwurf_shop-5-3
+    settings:
+      name: EC2, t3.small
+      sub: 2 vCPU, 2 GB, ~21 €/Monat
+      notiz: Docker Compose startet beide Container. Etwa 16,30 € für den Server, 3,40 € für die IPv4-Adresse, 1,40 € für 16 GB Platte.
+  - id: entwurf_shop-5-4
+    settings:
+      name: app und jobs
+      sub: ein Image, zwei Container
+      notiz: Seiten in app, Importe und Lasttests in jobs.
+  - id: entwurf_shop-5-5
+    settings:
+      name: SQLite
+      sub: Dateien auf einem Volume
+      notiz: Viele Anfragen können gleichzeitig lesen, aber nur eine kann zur selben Zeit schreiben.
+- id: entwurf_shop-8
+  type: tabelle
+  column: full
+  settings:
+    spalte1: Bereich
+    spalte2: Drin
+    spalte3: Nicht drin
+    stil: umfang
+  blocks:
+  - id: entwurf_shop-8-1
+    settings:
+      a: Einkaufen
+      b: Katalog, Warenkorb, Bestellung, Storno, Mails
+      c: Bezahlung, Rechnungen, Rücksendungen
+  - id: entwurf_shop-8-2
+    settings:
+      a: Anmeldung
+      b: Passwort, zwei Rollen
+      c: Single Sign-on
+  - id: entwurf_shop-8-3
+    settings:
+      a: Verwaltung
+      b: Geräte, Bestellungen, Importe, Tests
+      c: Anbindung an Versand oder Lohnabrechnung
+  - id: entwurf_shop-8-4
+    settings:
+      a: Betrieb
+      b: Infrastructure as Code, Kostenalarme
+      c: Backups, Ausfallalarme, Staging, zweiter Server
+  - id: entwurf_shop-8-5
+    settings:
+      a: Tests
+      b: 116 Tests
+      c: Tests im Browser
+  - id: entwurf_shop-8-6
+    settings:
+      a: KI
+      b: 12 Tools für den Administrator
+      c: KI für Mitarbeiter
+- id: entwurf_shop-6
+  type: kacheln
+  column: full
+  settings: {}
+  blocks:
+  - id: entwurf_shop-6-1
+    settings:
+      wert: '1.516'
+      was: Zeilen Ruby
+      woher: <code>app/</code>
+  - id: entwurf_shop-6-2
+    settings:
+      wert: '116'
+      was: Tests
+      woher: <code>bin/rails test</code>
+  - id: entwurf_shop-6-3
+    settings:
+      wert: '3'
+      was: Gems über <code>rails new</code> hinaus
+      woher: <a href="shop:README.md">README</a>
+  - id: entwurf_shop-6-4
+    settings:
+      wert: 60/s
+      was: Seitenaufrufe, p95 unter 100 ms
+      woher: Lasttest auf EC2
+- id: entwurf_shop-7
+  type: text
+  column: full
+  settings:
+    stil: kasten
+    titel: Warum es ab 80 Aufrufen pro Sekunde langsam wird
+    text: '<ul><li>Gemessen auf dem Server bei AWS: Bis 60 Seitenaufrufe pro Sekunde antwortet der Shop fast immer in unter 70 ms.</li><li>Ab 80 Aufrufen pro Sekunde kommt er nicht mehr hinterher. Die Anfragen stauen sich, eine Antwort dauert dann gut 600 ms.</li><li>Bei 100 Aufrufen pro Sekunde bricht etwa jede dritte Anfrage ab.</li><li>Der Grund: Der Shop läuft als ein einziger Ruby-Prozess und nutzt so nur einen der zwei Prozessorkerne. Das Programm, das die Last erzeugt, läuft auf demselben Server.</li><li>CloudFront hält bisher nur CSS, JavaScript und Bilder vor. Jede Seite baut der Shop bei jedem Aufruf neu, weil sie persönlich ist: Name, Warenkorb, Anmeldung.</li><li>Mehr ginge mit einem zweiten Prozess und mit Seiten aus dem Cache. Erst einmal ging es aber darum, wie schnell Rails allein ist.</li></ul>'
+  blocks: []

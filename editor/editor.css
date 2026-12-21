@@ -1,0 +1,58 @@
+/* The editor around the page, and its marks inside the page. */
+.editor-shell{margin:0;height:100vh;display:flex;flex-direction:column;font:14px/1.4 Inter,system-ui,sans-serif;background:#120d18;color:#f4eef8}
+.ed-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:#1c1424;border-bottom:1px solid #3a2e46}
+.ed-bar strong{font-size:15px;margin-right:6px}
+.ed-gap{flex:1}
+.ed-status{color:#c9bcd6}.ed-status small{color:#8f7aa8}
+.ed-status.is-error{color:#ff8fa3;font-weight:600}
+.ed-bar button,.ed-bar a{font:inherit;color:inherit;background:#2a2033;border:1px solid #44374f;border-radius:8px;padding:5px 11px;cursor:pointer;text-decoration:none}
+.ed-bar button:disabled{opacity:.45;cursor:default}
+.ed-bar button[aria-pressed="true"]{background:#44374f}
+.ed-bar .ed-primary:not(:disabled){background:#ff8fa3;border-color:#ff8fa3;color:#1c1424;font-weight:600}
+.ed-group{display:inline-flex;gap:4px}
+.ed-stage{flex:1;display:flex;justify-content:center;background:#0b0810;min-height:0}
+.ed-frame{flex:1;width:100%;border:0;background:#fff;transition:max-width .2s}
+.ed-dialog{border:1px solid #44374f;border-radius:14px;background:#1c1424;color:#f4eef8;min-width:min(420px,90vw)}
+.ed-dialog::backdrop{background:rgb(0 0 0 / .5)}
+.ed-dialog h2{margin:0 0 12px;font-size:17px}
+.ed-dialog label{display:grid;gap:4px;margin:0 0 12px;color:#c9bcd6}
+.ed-dialog input,.ed-dialog select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #44374f;background:#120d18;color:#f4eef8}
+.ed-actions{text-align:right;margin:0}
+.ed-actions button{font:inherit;background:#ff8fa3;border:0;border-radius:8px;padding:6px 14px;font-weight:600;cursor:pointer}
+
+/* Inside the frame */
+.is-editing [data-section]{position:relative;outline:1px dashed transparent;outline-offset:6px;border-radius:4px}
+.is-editing [data-section]:hover{outline-color:rgb(255 143 163 / .45)}
+.is-editing [data-hidden]{opacity:.4}
+.is-editing [data-block-id]{position:relative}
+.is-editing [data-field]{outline:1px solid transparent;outline-offset:2px;border-radius:3px;cursor:text}
+.is-editing [data-field]:hover{outline-color:rgb(255 143 163 / .35)}
+.is-editing [data-field]:focus{outline:2px solid #ff8fa3}
+.is-editing [data-empty]{display:block;min-width:4em;min-height:1.2em}
+.is-editing span[data-empty],.is-editing b[data-empty],.is-editing i[data-empty]{display:inline-block}
+.is-editing [data-empty]:empty::before,.is-editing [data-empty-now]:empty::before{content:"+ " attr(data-empty);color:#8f7aa8;font-style:italic;font-weight:400}
+.ed-tools{position:absolute;z-index:50;display:flex;align-items:center;gap:3px;padding:3px;background:#1c1424;border:1px solid #44374f;border-radius:9px;box-shadow:0 6px 20px rgb(0 0 0 / .35);font:500 12px/1 Inter,system-ui,sans-serif;color:#f4eef8;white-space:nowrap;text-transform:none;letter-spacing:0}
+.ed-tools.is-section{top:-34px;left:-6px;opacity:0;pointer-events:none;transition:opacity .12s}
+[data-section]:hover>.ed-tools.is-section,[data-section]:focus-within>.ed-tools.is-section{opacity:1;pointer-events:auto}
+.ed-tools.is-block{top:-14px;right:-6px;opacity:0;pointer-events:none}
+[data-block-id]:hover>.ed-tools.is-block,[data-block-id]:focus-within>.ed-tools.is-block{opacity:1;pointer-events:auto}
+.ed-tools .ed-name{padding:0 6px;color:#ff8fa3;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.ed-tools button,.ed-tools select{font:inherit;color:inherit;background:#2a2033;border:1px solid #44374f;border-radius:6px;padding:4px 7px;cursor:pointer}
+.ed-tools button:disabled{opacity:.35;cursor:default}
+.ed-tools button:hover:not(:disabled){background:#44374f}
+.ed-format{position:absolute}
+/* Empty fields show up once somebody works in their block or section. */
+.is-editing [data-section]:not(:focus-within) [data-empty],.is-editing [data-block-id]:not(:focus-within) [data-empty],
+.is-editing [data-section]:not(:focus-within) [data-optional],.is-editing [data-block-id]:not(:focus-within) [data-optional]{display:none}
+/* While somebody types, the formatting tools take the place of the section and block tools. */
+[data-section]:has([data-field]:focus)>.ed-tools.is-section,[data-block-id]:has([data-field]:focus)>.ed-tools.is-block{opacity:0;pointer-events:none}
+.ed-status small{display:inline-block;max-width:60ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.ed-bar{flex-wrap:nowrap}
+.ed-bar>*{flex-shrink:0}
+.ed-bar>.ed-status{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* A question shows its hint and explanation while editing. The answers are plain boxes then. */
+.is-editing .frage-tipp,.is-editing .frage-warum{display:block;margin:12px 0 0;font-size:15px;color:var(--soft)}
+.is-editing .frage-tipp::before{content:"Hinweis nach einer falschen Antwort: ";color:#8f7aa8;font-style:italic}
+.is-editing .frage-warum::before{content:"Warum sie stimmt: ";color:#8f7aa8;font-style:italic}
+.is-editing [data-frage] [data-antwort]{cursor:default}
+.is-editing [data-richtig=a] [data-antwort=a],.is-editing [data-richtig=b] [data-antwort=b],.is-editing [data-richtig=c] [data-antwort=c]{border-color:var(--rb-i)}

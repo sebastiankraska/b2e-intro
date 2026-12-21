@@ -1,0 +1,75 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: vergleich
+sections:
+- id: drei_vergleich-1
+  type: kopf
+  column: full
+  settings:
+    kick: Kennst du, heißt hier
+    titel: Gleich, ähnlich, anders
+    lead: Keine Rangliste. Nur, wo sich die drei wiederfinden und wo nicht.
+  blocks: []
+- id: drei_vergleich-2
+  type: tabelle
+  column: full
+  settings:
+    spalte1: Spring
+    spalte2: NestJS, Next.js
+    spalte3: Rails
+  blocks:
+  - id: drei_vergleich-2-1
+    settings:
+      a: JPA-Entity mit <code>@Entity</code>
+      b: Prisma-Schema oder TypeORM-Entity
+      c: Active-Record-Model, Spalten aus der Tabelle
+  - id: drei_vergleich-2-2
+    settings:
+      a: Flyway oder Liquibase
+      b: Prisma Migrate
+      c: Migration in <code>db/migrate</code>
+  - id: drei_vergleich-2-3
+    settings:
+      a: "<code>@Service</code> per Dependency Injection"
+      b: "<code>@Injectable()</code> in NestJS"
+      c: Methode am Model oder einfaches Ruby-Objekt, kein DI-Container
+  - id: drei_vergleich-2-4
+    settings:
+      a: "<code>@Transactional</code>"
+      b: "<code>prisma.$transaction</code>"
+      c: "<code>transaction do … end</code>"
+  - id: drei_vergleich-2-5
+    settings:
+      a: Bean Validation, <code>@NotNull</code>
+      b: Zod oder class-validator
+      c: "<code>validates :name, presence: true</code>"
+  - id: drei_vergleich-2-6
+    settings:
+      a: Thymeleaf oder eine SPA
+      b: React-Komponenten
+      c: ERB-Templates mit Turbo und Stimulus
+  - id: drei_vergleich-2-7
+    settings:
+      a: Spring AI mit <code>@Tool</code>
+      b: MCP-SDK mit Zod-Schema
+      c: Gem <code>mcp</code>, eine Klasse pro Tool
+  - id: drei_vergleich-2-8
+    settings:
+      a: Der Compiler findet Typfehler
+      b: "<code>tsc</code> findet Typfehler"
+      c: Die Tests finden sie, oder niemand
+- id: drei_vergleich-frage
+  type: frage
+  column: full
+  hidden: false
+  settings:
+    frage: Ein Tippfehler in einem Methodennamen. Wer findet ihn in diesem Shop?
+    a: Der Compiler, wenn das Image für den Deploy gebaut wird.
+    b: RuboCop, weil er die Typen prüft.
+    c: Die Tests in CI, und ohne grüne CI gibt es keinen Deploy.
+    richtig: c
+    warum: Ruby merkt erst beim Ausführen, dass es eine Methode nicht gibt. <code>bin/ci</code> lässt RuboCop, Brakeman und die Tests laufen, und der Deploy verlangt einen grünen CI-Lauf desselben Commits.
+    tipp: Ruby wird nicht kompiliert, und RuboCop prüft den Stil.
+  blocks: []

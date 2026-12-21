@@ -1,0 +1,4 @@
+<%# A diagram as a row of numbered steps: name, subline and an optional note each. %>
+<figure class="flow" aria-label="Diagramm: <%= a["titel"] %>"><figcaption><%= a.field :h3, "titel", style: "margin:0 0 4px" %><%= a.field :span, "text" %></figcaption><ol style="--steps: <%= a.blocks.size %>">
+<% a.blocks.each.with_index(1) do |b, number| %><li<%= b.attributes %>><span class="no"><%= number %></span><%= b.field :b, "name" %><%= b.field :span, "sub", class: "sub" %><%= b.field :p, "notiz" %></li>
+<% end %></ol></figure>

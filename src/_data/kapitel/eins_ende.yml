@@ -1,0 +1,39 @@
+---
+band:
+  tag: section
+  deep: false
+  anchor: ende
+sections:
+- id: eins_ende-1
+  type: kopf
+  column: full
+  settings:
+    kick: Keine Antwort
+    titel: Drei Fragen zum Mitnehmen
+    lead: ''
+  blocks: []
+- id: eins_ende-2
+  type: fazit
+  column: full
+  settings: {}
+  blocks:
+  - id: eins_ende-2-1
+    settings:
+      titel: Kürze
+      text: Hilft kurzer Code beim Prüfen, oder versteckt er, was man prüfen müsste?
+  - id: eins_ende-2-2
+    settings:
+      titel: Agenten
+      text: Wie dünn darf die Schicht zwischen Agent und Applikation sein? Hier sind es Klassen mit meist unter 20 Zeilen.
+  - id: eins_ende-2-3
+    settings:
+      titel: Sprache
+      text: Wird die Wahl des Frameworks mit KI unwichtiger? Oder wichtiger, weil Menschen mehr lesen als schreiben?
+- id: eins_ende-3
+  type: text
+  column: full
+  settings:
+    stil: fussnote
+    titel: ''
+    text: "<p>Shop und Firma sind erfunden. Alle Zahlen stammen aus dem Repository des Shops und aus der Aufnahme der KI-Demo. Code steht wörtlich da, mit Datei und Zeile.</p>"
+  blocks: []

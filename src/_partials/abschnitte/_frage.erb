@@ -1,0 +1,10 @@
+<%# Works with frontend/javascript/fragen.js. Hint and explanation stay hidden until an answer is chosen. %>
+<div class="frage" data-frage="<%= a.id %>" data-richtig="<%= a["richtig"] %>">
+<p class="frage-k">Frage <span class="frage-ok" aria-hidden="true">✓</span></p>
+<%= a.field :h3, "frage", class: "frage-q", id: "#{a.id}-frage" %>
+<div class="frage-a" role="group" aria-labelledby="<%= a.id %>-frage">
+<% %w[a b c].each do |key| %><button type="button" data-antwort="<%= key %>"><%= a.field :span, key %></button><% end %>
+</div>
+<p class="frage-echo" role="status"></p>
+<%= a.field :p, "tipp", class: "frage-tipp" %><%= a.field :p, "warum", class: "frage-warum" %>
+</div>

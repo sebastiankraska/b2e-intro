@@ -1,0 +1,5 @@
+<%= a.field :p, "hinweis", class: "note gal-note" %>
+<div class="gal" tabindex="0" aria-label="<%= a["label"] %>"><% a.blocks.each.with_index(1) do |b, number| %>
+<% unless b["bild"].to_s.empty? %><figure class="shot"<%= b.attributes %>><img src="<%= relative_url b["bild"] %>" alt="<%= b["titel"] %>" loading="lazy"><figcaption><%= b.field :b, "titel" %> <%= b.field :span, "text" %></figcaption></figure>
+<% else %><figure class="ph"<%= b.attributes %>><span class="k"><%= a["art"] %> <%= number %>/<%= a.blocks.size %></span><p><%= b.field :b, "titel" %><br><%= b.field :span, "text" %></p></figure><% end %>
+<% end %></div>

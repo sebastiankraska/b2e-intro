@@ -1,0 +1,82 @@
+#!/bin/sh
+# Builds the public copy of this repository: one commit per run, with the time of the run,
+# the titles of the commits since the last run and GitHub's noreply address. The history
+# before the first run stays private. bin/check-public runs first. Paths in .public-exclude
+# stay private. It never pushes.
+set -eu
+
+cd "$(dirname "$0")/.."
+# --restart drops the public history and starts it again with one commit.
+replace=no restart=no
+while :; do case "${1:-}" in --replace) replace=yes; shift ;; --restart) restart=yes; shift ;; *) break ;; esac; done
+copy=${1:-../b2e-intro}
+fail() { echo "$1" >&2; exit 1; }
+
+bin/check-public
+# Only tracked files are copied, so untracked files and changes to private paths do not matter.
+excluded=$(grep -v -e '^#' -e '^$' .public-exclude 2>/dev/null | sed 's/^/:(exclude)/')
+# shellcheck disable=SC2086
+[ -z "$(git status --porcelain --untracked-files=no -- . $excluded)" ] || fail "Commit your changes first."
+email=${PUBLIC_EMAIL:-$(git config user.email)}
+case "$email" in *@users.noreply.github.com) ;; *) fail "Set PUBLIC_EMAIL to your GitHub noreply address." ;; esac
+name=${PUBLIC_NAME:-$(git config user.name)}
+date=${PUBLIC_DATE:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+
+# The tree to publish: HEAD without the paths in .public-exclude.
+source_tree=$(
+  export GIT_INDEX_FILE="$work/source-index"
+  git read-tree HEAD
+  grep -v -e '^#' -e '^$' .public-exclude 2>/dev/null | xargs -r git rm -r -q --cached --ignore-unmatch --
+  git write-tree
+)
+
+if [ ! -e "$copy" ]; then
+  git init --quiet --initial-branch=main "$copy"
+elif [ ! -f "$copy/.git/clean-copy" ]; then
+  fail "$copy exists, but this script did not create it. Nothing was changed."
+fi
+copy=$(cd "$copy" && pwd)
+
+parent=
+if [ "$restart" = no ] && git -C "$copy" rev-parse --quiet --verify HEAD >/dev/null; then
+  parent=$(git -C "$copy" rev-parse HEAD)
+  [ -z "$(git -C "$copy" status --porcelain)" ] || fail "$copy has uncommitted changes."
+  if [ "$replace" = no ] && [ "$(git -C "$copy" rev-parse 'HEAD^{tree}')" != "$(cat "$copy/.git/clean-copy")" ]; then
+    fail "$copy has newer commits, for example from Dependabot. Bring them over here, then run this with --replace."
+  fi
+  if [ "$(git -C "$copy" rev-parse 'HEAD^{tree}')" = "$source_tree" ]; then
+    echo "$copy is up to date."
+    exit 0
+  fi
+fi
+
+# Only tracked files get this far. Ignored files in either folder stay out.
+mkdir "$work/files"
+git archive "$source_tree" | tar -xf - -C "$work/files"
+tree=$(
+  export GIT_DIR="$copy/.git" GIT_WORK_TREE="$work/files" GIT_INDEX_FILE="$work/index"
+  cd "$work/files"
+  git add --all --force .
+  git write-tree
+)
+[ "$tree" = "$source_tree" ] || fail "The copied files differ from the original. Nothing was committed."
+
+# The newest title on top, the others listed below it.
+last=$(cat "$copy/.git/clean-copy-source" 2>/dev/null || true)
+titles=
+if [ -n "$parent" ] && [ -n "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null; then
+  titles=$(git log --format=%s "$last..HEAD" | awk 'NR == 2 { print "" } { print (NR == 1 ? "" : "- ") $0 }')
+fi
+message=${PUBLIC_MESSAGE:-${titles:-$([ -n "$parent" ] && echo "Update to the current state" || echo "Publish")}}
+printf '%s\n' "$message" | bin/check-public --message || fail "Nothing was committed."
+# Signed like the private commits, with whichever key this git is set to sign with.
+sign=$([ "$(git config --bool commit.gpgsign)" = true ] && echo -S || true)
+commit=$(echo "$message" | env GIT_AUTHOR_NAME="$name" GIT_AUTHOR_EMAIL="$email" GIT_AUTHOR_DATE="$date" \
+  GIT_COMMITTER_NAME="$name" GIT_COMMITTER_EMAIL="$email" GIT_COMMITTER_DATE="$date" \
+  git -C "$copy" commit-tree $sign "$tree" ${parent:+-p "$parent"})
+echo "$tree" > "$copy/.git/clean-copy"
+git rev-parse HEAD > "$copy/.git/clean-copy-source"
+git -C "$copy" reset --quiet --hard "$commit"
+git -C "$copy" log -1 --format="Ready in $copy: %h, %an <%ae>, %aI. Push it with: git -C $copy push"

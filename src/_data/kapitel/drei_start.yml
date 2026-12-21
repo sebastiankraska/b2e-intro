@@ -1,0 +1,32 @@
+---
+band:
+  tag: header
+  deep: false
+  anchor: ''
+sections:
+- id: drei_start-1
+  type: hero
+  column: full
+  settings:
+    titel: Drei Entwickler, <b>ein fremdes Repo.</b>
+    sub: Ein Java-, ein TypeScript- und ein Ruby-Entwickler öffnen den Mitarbeiter-Shop der erfundenen Firma Nordfunk zum ersten Mal. Drei Dateien, drei Gespräche, keine Rangliste.
+    frage: Kann man Code lesen, den man nicht kennt, in einer Sprache, die man nicht spricht?
+    ph_art: Shorts · drei KI-Avatare
+    ph_text: "<p><b>Drei Shorts, je 20 Sekunden, 9:16.</b> Jeder Avatar liest eine Datei vor und sagt, was ihm zuerst auffällt. Java: „Wo ist der Service?“ TypeScript: „Wo sind die Typen?“ Ruby: „Und warum steht der Callback nicht da, wo man ihn sucht?“</p>"
+  blocks:
+  - id: drei_start-1-1
+    settings:
+      wert: '3'
+      text: Dateien
+  - id: drei_start-1-2
+    settings:
+      wert: "≈ 1.400"
+      text: Zeilen Ruby im ganzen Shop
+  - id: drei_start-1-3
+    settings:
+      wert: '3'
+      text: Gems über Rails hinaus
+  - id: drei_start-1-4
+    settings:
+      wert: '0'
+      text: npm-Pakete

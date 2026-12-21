@@ -1,0 +1,6 @@
+<%# One group of MCP tools as tiles: name, what it does, and a note such as „fragt vorher“. %>
+<h3 class="grp"><%= a.field :span, "titel", class: "grp-t" %> <%= a.field :span, "zusatz" %></h3>
+<div class="tools">
+<% a.blocks.each do |b| %><div<%= b.attributes %>><%= b.field :code, "name" %><%= b.field :span, "was", class: "was" %><%= b.field :span, "art", class: "art" %></div>
+<% end %>
+</div>

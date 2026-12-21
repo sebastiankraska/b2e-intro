@@ -1,0 +1,119 @@
+---
+band:
+  tag: section
+  deep: true
+  anchor: rails
+sections:
+- id: entwurf_rails-1
+  type: kopf
+  column: left
+  settings:
+    kick: 2 · Rails
+    titel: Wie Rails funktioniert
+    lead: Rails legt fest, wo was liegt und wie es heißt. Wer das weiß, findet sich in fast jedem Rails-Projekt zurecht.
+  blocks: []
+- id: entwurf_rails-short
+  type: short
+  column: right
+  settings:
+    titel: Eine Bestellung durch Rails, in gut einer Minute
+    video: /videos/short-2
+  blocks: []
+- id: entwurf_rails-3
+  type: ablauf
+  column: full
+  settings:
+    titel: Eine Bestellung durch Rails
+    text: Was ein Klick auf „Jetzt bestellen“ auslöst.
+  blocks:
+  - id: entwurf_rails-3-1
+    settings:
+      name: config/routes.rb
+      sub: POST /checkout
+      notiz: Eine Zeile findet den Controller.
+  - id: entwurf_rails-3-2
+    settings:
+      name: CheckoutsController
+      sub: '#create'
+      notiz: ruft check_out und entscheidet, wohin es danach geht.
+  - id: entwurf_rails-3-3
+    settings:
+      name: User#check_out
+      sub: eine Transaktion
+      notiz: legt die Bestellung an und leert den Warenkorb.
+  - id: entwurf_rails-3-4
+    settings:
+      name: Order
+      sub: Model
+      notiz: prüft, ob die Bestellung gültig ist.
+- id: entwurf_rails-9b
+  type: code
+  column: full
+  settings:
+    titel: 1 · Eine Zeile in den Routes findet den Controller
+    code: 'resource :checkout, only: :create'
+    datei: <a href="shop:config/routes.rb#L11">config/routes.rb</a>
+    text: Diese Zeile schickt <code>POST /checkout</code> an <code>CheckoutsController#create</code>.
+- id: entwurf_rails-8
+  type: text
+  column: full
+  settings:
+    stil: kasten
+    titel: Woher Rails das weiß
+    text: '<p>Alles Weitere leitet Rails aus den Namen ab:</p><ul><li><code>resource :checkout, only: :create</code> legt die Ressource checkout an. Sonst bekäme sie mehrere Aktionen, etwa <code>show</code> zum Anzeigen, <code>update</code> zum Ändern und <code>destroy</code> zum Löschen. <code>only: :create</code> lässt nur <code>create</code> übrig, und die gehört zu <code>POST</code>.</li><li>Aus dem Namen checkout macht Rails die Klasse <code>CheckoutsController</code>, im Plural, auch wenn die Ressource im Singular steht. Die Klasse lädt Rails aus der Datei, die genauso heißt: <code>checkouts_controller.rb</code>.</li><li>Dieselbe Zeile liefert auch <code>checkout_path</code>, die Adresse für den Bestell-Button. Und <code>redirect_to order</code> in <code>create</code> führt danach zu <code>/orders/42</code>.</li></ul>'
+- id: entwurf_rails-c1
+  type: code
+  column: full
+  settings:
+    titel: 2 · Der Controller entscheidet nur, wohin es geht
+    code: "class CheckoutsController < ApplicationController\n  def create\n    order = Current.user.check_out\n    redirect_to order, notice: \"Danke! Deine Bestellung ist eingegangen.\"\n  rescue ActiveRecord::RecordInvalid => invalid\n    redirect_to cart_path, alert: invalid.record.errors.full_messages.to_sentence\n  end\nend"
+    datei: <a href="shop:app/controllers/checkouts_controller.rb">app/controllers/checkouts_controller.rb</a>
+    text: '<code>Current.user</code> ist der angemeldete Mitarbeiter; wer nicht angemeldet ist, kommt gar nicht bis hierher. Der Controller entscheidet nur, wohin es danach geht: zur neuen Bestellung, <code>/orders/42</code>, mit einem Dank. Oder zurück in den Warenkorb, mit dem Grund, warum es nicht ging.'
+- id: entwurf_rails-c2
+  type: code
+  column: full
+  settings:
+    titel: 3 · Der Checkout ist eine Methode im User-Modell
+    code: "# What the administrator orders is always a test: they try the shop, they do not shop.\ndef check_out(test: admin?)\n  transaction do\n    orders.create!(items: cart_items.map(&:to_order_item), test:).tap { cart_items.destroy_all }\n  end\nend"
+    datei: <a href="shop:app/models/user.rb#L18">app/models/user.rb</a>
+    text: Aus jedem Teil im Warenkorb wird eine Position der Bestellung, mit dem Preis von jetzt. Danach ist der Warenkorb leer. <code>transaction</code> sorgt dafür, dass beides passiert oder keins. <code>create!</code> wirft einen Fehler, wenn die Bestellung ungültig ist; den fängt der Controller.
+- id: entwurf_rails-c3
+  type: code
+  column: full
+  settings:
+    titel: 4 · Das Order-Modell prüft, ob die Bestellung gültig ist
+    code: "validates :items, presence: true\nvalidate :items_in_stock, on: :create\n\ndef items_in_stock\n  items.reject(&:in_stock?).each do |item|\n    errors.add :base, \"#{item.product.name}: nur noch #{item.product.inventory_count} auf Lager\"\n  end\nend"
+    datei: <a href="shop:app/models/order.rb#L7">app/models/order.rb</a>
+    text: 'Zwei Regeln: Ohne Positionen gibt es keine Bestellung, die Meldung heißt dann „Warenkorb ist leer“. Und jedes Gerät muss noch auf Lager sein: <code>items_in_stock</code> trägt für jede Position, die nicht mehr reicht, einen Fehler ein. Steht dort ein Fehler, ist die Bestellung ungültig. Die Texte stehen im Model, der Controller zeigt sie nur an.'
+- id: entwurf_rails-tests
+  type: text
+  column: full
+  settings:
+    stil: normal
+    titel: Zwei Tests prüfen den ganzen Weg
+    text: <p>Einmal mit vollem und einmal mit leerem Warenkorb. Beide schicken dieselbe Anfrage wie der Button.</p>
+  blocks: []
+- id: entwurf_rails-c5
+  type: code
+  column: full
+  settings:
+    titel: Test 1 · Der gute Weg
+    code: "test \"an employee orders what is in the cart\" do\n  sign_in_as users(:one)\n\n  assert_difference -> { Order.count } do\n    post checkout_path\n  end\n  assert_redirected_to order_path(Order.last)\nend"
+    datei: <a href="shop:test/controllers/checkouts_controller_test.rb#L4">test/controllers/checkouts_controller_test.rb</a>
+    text: Ein Mitarbeiter mit vollem Warenkorb meldet sich an und schickt <code>POST /checkout</code>, wie der Button im Browser. Der Test erwartet genau eine neue Bestellung und die Weiterleitung zu ihr. Er läuft durch Route, Controller, <code>check_out</code> und die Regeln der Bestellung.
+- id: entwurf_rails-c6
+  type: code
+  column: full
+  settings:
+    titel: Test 2 · Der leere Warenkorb
+    code: "test \"an empty cart sends the employee back with a reason\" do\n  sign_in_as users(:two)\n  post checkout_path\n\n  assert_redirected_to cart_path\n  assert_equal \"Warenkorb ist leer\", flash[:alert]\nend"
+    datei: <a href="shop:test/controllers/checkouts_controller_test.rb#L13">test/controllers/checkouts_controller_test.rb</a>
+    text: 'Dieser Mitarbeiter hat nichts im Warenkorb. Die Regel <code>validates :items, presence: true</code> lehnt die Bestellung ab, der Controller fängt den Fehler und schickt zurück in den Warenkorb. Der Test prüft beides: wohin es geht und welchen Grund der Mitarbeiter liest.'
+- id: entwurf_rails-view
+  type: text
+  column: full
+  settings:
+    stil: normal
+    titel: Und die Seite danach?
+    text: '<p>Nach der Weiterleitung lädt <code>OrdersController#show</code> die Bestellung. Eine Zeile zum Anzeigen steht dort nicht: Rails rendert <code>orders/show.html.erb</code> von selbst, weil die Datei so heißt wie Controller und Methode. So zieht sich die Konvention durch den ganzen Weg, von der Route bis zur Seite.</p>'
+  blocks: []
