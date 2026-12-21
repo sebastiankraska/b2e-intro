@@ -2,7 +2,7 @@
 band:
   tag: section
   deep: false
-  anchor: pruefen
+  anchor: cicd
 sections:
 - id: entwurf_pruefen-1
   type: kopf

@@ -2,7 +2,7 @@
 band:
   tag: section
   deep: true
-  anchor: essay
+  anchor: rails-und-ki
 sections:
 - id: entwurf_essay-1
   type: kopf
