@@ -356,3 +356,7 @@ section.band[id]{background:var(--band,var(--bg))}
 #essay .ev{margin-bottom:14px}
 /* The page's last word. */
 .danke{padding:56px 0 80px;text-align:center;font-size:18px;font-weight:600;color:var(--soft)}
+
+/* A tile that leads to one of the three sites carries that site's icon. The GitHub tiles have theirs above. */
+.direct a.to-intro b::before,.direct a.to-shop b::before,.direct a.to-demo b::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.35em;vertical-align:-.15em;border-radius:.24em;background:var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 32'%3E%3Cpath fill='white' d='M1 26 10 5h6L7 26zm10 0L20 5h6l-9 21zm10 0 9-21h5l-9 21z'/%3E%3C/svg%3E") center/70% no-repeat}
+.to-intro{--mark:#b4134f}.to-shop{--mark:#2f6b4f}.to-demo{--mark:#6e40c9}
