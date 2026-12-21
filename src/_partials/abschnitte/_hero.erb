@@ -12,5 +12,7 @@
 </div>
 <% if !video.empty? %>
 <figure class="short"><%= render "short_video", video:, label: "Short: das ganze Projekt im Überblick", preload: "metadata" %></figure>
+<%# On a desktop the Short moves into this gallery when it starts, and back when it closes. %>
+<dialog class="short-dialog" aria-label="Short: das ganze Projekt im Überblick"><form method="dialog"><button class="close">Schließen</button></form></dialog>
 <% elsif side %><div class="ph short tall"><%= a.field :span, "ph_art", class: "k" %><%= a.field :div, "ph_text" %></div><% end %>
 </div>
