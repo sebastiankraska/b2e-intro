@@ -248,6 +248,8 @@ nav .wrap{flex:1}
 /* The shop and the KI demo side by side, the code below them. */
 .links>div:last-child{grid-column:1/-1}
 @media(min-width:901px){.links>div:last-child .direct{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* On a phone the shop and KI tiles say a lot, so they stack. */
+@media(max-width:600px){.links>div:not(:last-child) .direct{grid-template-columns:1fr}}
 /* The shop and the KI demo are what to try first, so they are filled. */
 .direct a.main{background:var(--rose);border-color:var(--rose);color:var(--bg)}
 .direct a.main b::after,.direct a.main span{color:inherit}
