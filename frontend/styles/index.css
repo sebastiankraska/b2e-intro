@@ -244,7 +244,10 @@ nav .wrap{flex:1}
 .drehbuch .heygen{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 0;color:var(--soft);font-size:14px}
 .drehbuch .heygen button{font:600 15px Inter,sans-serif;color:var(--bg);background:var(--rose);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
 @media(max-width:700px){.szene{grid-template-columns:1fr}.szene.is-kopf{display:none}.szene [data-l]::before{content:attr(data-l);display:block;color:var(--soft);font:400 13px Inter,sans-serif;font-style:normal}}
-.links{align-items:start;display:grid;grid-template-columns:2fr 2fr 3fr;gap:14px 24px;margin-top:8px}
+.links{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:8px}
+/* The shop and the KI demo side by side, the code below them. */
+.links>div:last-child{grid-column:1/-1}
+@media(min-width:901px){.links>div:last-child .direct{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* The shop and the KI demo are what to try first, so they are filled. */
 .direct a.main{background:var(--rose);border-color:var(--rose);color:var(--bg)}
 .direct a.main b::after,.direct a.main span{color:inherit}
