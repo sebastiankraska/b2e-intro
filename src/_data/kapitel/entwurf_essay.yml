@@ -44,7 +44,7 @@ sections:
   - id: entwurf_essay-p-4
     settings:
       titel: Einer der größten eCommerce-Anbieter lebt davon, dass sein Rails-Monolith schnell läuft und entwickelt ihn weiter
-      text: '<p><b>Pro</b>Shopify lebt von einem der <a href="https://shopify.engineering/shopify-monolith">größten Rails-Monolithen</a>. Rails wird also weiter gepflegt.</p><p><b>Contra</b>Dann hängt Rails an wenigen Firmen, vor allem an 37signals und Shopify.</p><p><b>Pro</b>Und es trägt: Am Black Friday 2025 kamen <a href="https://blog.bytebytego.com/p/how-shopify-prepares-for-black-friday">rund 8 Mio. Anfragen pro Sekunde</a> an Shopifys Edge an.</p><p><b>Contra</b>Wo es auf Tempo ankam, hat Shopify Ruby ersetzt: Agenten schrieben den Storefront Renderer <a href="https://tldr.tech/dev/2026-12-09">in 90 Tagen nach Rust</a> um.</p>'
+      text: '<p><b>Pro</b>Shopify lebt von einem der <a href="https://shopify.engineering/shopify-monolith">größten Rails-Monolithen</a>. Rails wird also weiter gepflegt.</p><p><b>Contra</b>Dann hängt Rails an wenigen Firmen, vor allem an 37signals und Shopify.</p><p><b>Pro</b>Und es trägt: Am Black Friday 2025 kamen <a href="https://blog.bytebytego.com/p/how-shopify-prepares-for-black-friday">rund 8 Mio. Anfragen pro Sekunde</a> an Shopifys Edge an.</p><p><b>Contra</b>Wo es auf Tempo ankam, hat Shopify Ruby ersetzt: Agenten schrieben den Storefront Renderer <a href="https://shopify.engineering/rust">in 90 Tagen nach Rust</a> um.</p>'
       notiz: ✅ <b>Fazit:</b> Rails bleibt gepflegt, weil große Firmen davon leben. Und wird ein Teil zu langsam, kann ein Agent genau dieses Teil umschreiben.
   - id: entwurf_essay-p-5
     settings:
