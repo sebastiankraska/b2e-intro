@@ -314,7 +314,9 @@ header .q p{margin:0}header .q p+p{margin-top:.5em}
 .short-dialog figure.short video{width:auto;height:calc(100svh - 120px);max-width:92vw;aspect-ratio:9/16;object-fit:contain;border-radius:16px;background:#000}
 .short-dialog figure.short figcaption{color:#ddd;text-align:center;max-width:min(640px,92vw);margin:0;font-size:14px}
 .short-dialog form{display:flex;justify-content:center;margin:0}
-.short-dialog .close{padding:8px 18px;border:1px solid #fff6;border-radius:999px;background:none;color:#fff;font:inherit;cursor:pointer}
+/* The veil is always dark, so the button keeps the dark theme's rose in both themes. */
+.short-dialog .close{padding:8px 18px;border:2px solid #ff8fa3;border-radius:999px;background:none;color:#fff;font:inherit;cursor:pointer}
+.short-dialog .close:hover{background:rgb(255 143 163 / .15)}
 .ph.short-card{width:220px;aspect-ratio:9/16;min-height:0;box-sizing:border-box}
 .minute h2{max-width:none}
 .kacheln{margin-bottom:32px}
