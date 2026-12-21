@@ -10,7 +10,7 @@ sections:
   settings:
     kick: 4 · MCP
     titel: Was die MCP-Anbindung bringt
-    lead: Mit 12 MCP-Tools prüft und bedient ein KI-Agent den Shop. Das Token dafür gibt es im Shop unter „KI-Zugang“.
+    lead: Mit 12 MCP-Tools prüft und bedient ein KI-Agent den Shop. Das Token dafür gibt es im Shop unter „KI-Zugang“ – oder du siehst es dir in der KI-Demo an.
   blocks: []
 - id: entwurf_agent-short
   type: short
