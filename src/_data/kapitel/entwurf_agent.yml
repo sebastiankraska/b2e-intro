@@ -60,37 +60,37 @@ sections:
   - id: entwurf_agent-tools-1
     settings:
       name: shop_health
-      was: Wie schnell Seiten und Schreiben gerade sind, dazu Fehler, Tests, Import und Version.
+      was: 🩺 Wie schnell Seiten und Schreiben gerade sind, dazu Fehler, Tests, Import und Version.
       art: ''
   - id: entwurf_agent-tools-2
     settings:
       name: recent_errors
-      was: Die letzten Fehler, ohne E-Mail-Adressen und Schlüssel.
+      was: 🐞 Die letzten Fehler, ohne E-Mail-Adressen und Schlüssel.
       art: ''
   - id: entwurf_agent-tools-3
     settings:
       name: list_imports
-      was: Die Importe des Lieferanten, mit Zeilen und Tempo.
+      was: 📦 Die Importe des Lieferanten, mit Zeilen und Tempo.
       art: ''
   - id: entwurf_agent-tools-4
     settings:
       name: import_changes
-      was: Was ein Import an Preisen und Bestand geändert hat.
+      was: 🔍 Was ein Import an Preisen und Bestand geändert hat.
       art: ''
   - id: entwurf_agent-tools-5
     settings:
       name: list_all_orders
-      was: Die Bestellungen aller Mitarbeiter.
+      was: 🧾 Die Bestellungen aller Mitarbeiter.
       art: ''
   - id: entwurf_agent-tools-6
     settings:
       name: list_low_stock
-      was: Geräte, von denen nur noch wenige da sind.
+      was: 📉 Geräte, von denen nur noch wenige da sind.
       art: ''
   - id: entwurf_agent-tools-7
     settings:
       name: load_test_result
-      was: p50, p95 und Fehler eines Lasttests.
+      was: 📊 p50, p95 und Fehler eines Lasttests.
       art: ''
 - id: entwurf_agent-tools-pruefen
   type: tools
@@ -102,12 +102,12 @@ sections:
   - id: entwurf_agent-tools-8
     settings:
       name: run_order_test
-      was: Ein Test-Mitarbeiter bestellt und storniert gleich wieder.
+      was: 🛒 Ein Test-Mitarbeiter bestellt und storniert gleich wieder.
       art: ''
   - id: entwurf_agent-tools-9
     settings:
       name: run_load_test
-      was: Ein kurzer Lasttest mit Aufrufen und Bestellungen.
+      was: 🏋️ Ein kurzer Lasttest mit Aufrufen und Bestellungen.
       art: ''
 - id: entwurf_agent-tools-schreiben
   type: tools
@@ -119,17 +119,17 @@ sections:
   - id: entwurf_agent-tools-10
     settings:
       name: stop_import
-      was: Stoppt einen laufenden Import nach dem aktuellen Block.
+      was: ⏹️ Stoppt einen laufenden Import nach dem aktuellen Block.
       art: fragt vorher
   - id: entwurf_agent-tools-11
     settings:
       name: undo_import
-      was: Setzt Preise und Bestand eines Imports zurück.
+      was: ↩️ Setzt Preise und Bestand eines Imports zurück.
       art: fragt vorher
   - id: entwurf_agent-tools-12
     settings:
       name: update_order_status
-      was: Versendet oder storniert eine Bestellung.
+      was: 🚚 Versendet oder storniert eine Bestellung.
       art: fragt vorher
 - id: entwurf_agent-5
   type: code
