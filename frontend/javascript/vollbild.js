@@ -63,7 +63,7 @@ export function vollbild() {
 
   pause.addEventListener("click", () => small.video.paused ? small.video.play() : small.video.pause())
   bar.querySelector(".stop").addEventListener("click", stop)
-  for (const big of [screen, bar.querySelector(".big")]) big.addEventListener("click", () => unshrink().open())
+  for (const big of [screen, bar.querySelector(".big")]) big.addEventListener("click", () => small.open())
 
   document.addEventListener("play", ({ target }) => {
     if (small && small.video !== target) stop()
@@ -71,8 +71,13 @@ export function vollbild() {
   }, true)
 
   // A Short opens with open(). Its gallery closes with „Minimieren“ (returnValue "klein") or stops it.
+  // Opening a Short that plays small takes it back from the bar first.
   const add = (video, dialog, open) => {
-    const short = { video, open, title: video.ariaLabel.replace("Short: ", "") }
+    const short = { video, title: video.ariaLabel.replace("Short: ", "") }
+    short.open = () => {
+      if (small === short) unshrink()
+      open()
+    }
     shorts.push(short)
     const leave = () => {
       if (!phone.matches) return
