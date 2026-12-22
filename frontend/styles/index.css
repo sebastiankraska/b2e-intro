@@ -203,10 +203,11 @@ nav a[aria-current] span{color:var(--rose)}
 nav{display:flex;align-items:center}
 nav .wrap{flex:1}
 .theme{flex:none;margin-right:max(5vw,16px);font:600 14px Inter,sans-serif;color:var(--soft);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
-.theme:hover{color:var(--rose);border-color:var(--rose)}
+@media(hover:hover){.theme:hover{color:var(--rose);border-color:var(--rose)}}
 .theme::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.4em;vertical-align:-.05em;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .theme[data-state=light]::before{background:none}
 .theme[data-state=dark]::before{background:currentColor}
+@media(max-width:600px){.theme{display:grid;place-items:center;width:32px;height:32px;padding:0}.theme span{display:none}.theme::before{margin:0;width:.9em;height:.9em}}
 
 /* Questions at the end of a section: big answers to tap with a thumb, one above the other */
 .frage{max-width:640px;margin:48px 0 0;padding:20px clamp(16px,3vw,26px) 22px;background:var(--card);border-radius:18px}

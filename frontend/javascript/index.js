@@ -52,6 +52,7 @@ function followChapters() {
 followChapters()
 
 // Auto follows the system. Light and dark stay in this browser until somebody switches back.
+// On a phone only the circle shows; the label still names the scheme.
 function themeToggle() {
   const button = document.querySelector("[data-theme-toggle]")
   if (!button) return
@@ -60,7 +61,7 @@ function themeToggle() {
   let theme = document.documentElement.dataset.theme || "auto"
 
   const show = () => {
-    button.textContent = names[theme]
+    button.firstElementChild.textContent = names[theme]
     button.dataset.state = theme
     button.setAttribute("aria-label", `Farbschema: ${names[theme]}. Klick wechselt zu ${names[next[theme]]}.`)
   }
